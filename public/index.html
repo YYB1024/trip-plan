@@ -433,6 +433,56 @@
       backdrop-filter: blur(6px);
     }
     .back-top.show { display: inline-flex; align-items: center; gap: 4px; }
+    .modal-mask {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(18, 22, 32, 0.56);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-mask.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px 18px 16px;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.22);
+      color: var(--ink);
+    }
+    .modal-card h3 { margin: 0 0 8px; font-size: 17px; }
+    .modal-card p { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+    .modal-btns { display: flex; flex-direction: column; gap: 8px; }
+    .m-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: #faf8f5;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .m-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .m-btn.teal { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .m-toast {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: #276749;
+      font-weight: 600;
+      text-align: center;
+      min-height: 18px;
+    }
 
     /* 移动端深度适配（手机屏幕 ≤ 640px） */
     @media (max-width: 640px) {
@@ -585,7 +635,8 @@
         <span class="badge verified">✓ 高德 & 12306 已核验</span>
       </div>
       <div class="hero-actions">
-        <a class="hero-btn" href="./zhengzhou_newyear_2026_reminders.ics" download="郑州开封元旦抢票提醒.ics">📅 一键导入 9 个抢票日历闹钟 (.ics)</a>
+        <a class="hero-btn" id="ics-btn" href="./zhengzhou_newyear_2026_reminders.ics">📅 一键导入 9 个抢票日历闹钟 (.ics)</a>
+        <button class="hero-btn secondary" type="button" onclick="openCalModal()">📱 无法导入？看方法 / 复制提醒</button>
         <button class="hero-btn secondary" type="button" onclick="window.print()">🖨️ 导出 PDF / 打印全行程</button>
       </div>
       <div class="quick-strip">
@@ -1185,7 +1236,78 @@
 
   <button class="back-top" id="back-top" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部切日程</button>
 
+  <div class="modal-mask" id="cal-modal" onclick="if(event.target===this)closeCalModal()">
+    <div class="modal-card">
+      <h3>📅 手机导入抢票日历小贴士</h3>
+      <p id="cal-modal-desc">
+        <strong>① 微信内打开：</strong>微信不支持直接唤起系统日历，请点右上角 <strong>「•••」→ 在默认浏览器 / Safari 中打开</strong>（或点下方复制网址粘贴到浏览器），再点导入即可直接弹出苹果/系统日历！<br>
+        <strong>② 安卓 / 鸿蒙手机：</strong>点击直接打开 `.ics` 后若变成下载文件，请到手机「文件管理 → 下载」里找到该文件，选择用<strong>系统日历</strong>打开即可一键导入 9 个闹钟。
+      </p>
+      <div class="modal-btns">
+        <a class="m-btn primary" href="./zhengzhou_newyear_2026_reminders.ics">⬇️ 直接打开 / 下载 .ics 日历文件</a>
+        <button class="m-btn teal" type="button" onclick="copyPageUrl()">🔗 一键复制当前网址（粘贴到 Safari / 浏览器）</button>
+        <button class="m-btn" type="button" onclick="copyReminderText()">📋 一键复制 9 条抢票提醒文本（存备忘录）</button>
+        <button class="m-btn" type="button" onclick="closeCalModal()">关闭</button>
+      </div>
+      <div class="m-toast" id="modal-toast"></div>
+    </div>
+  </div>
+
   <script>
+    const isWeChat = /MicroMessenger/i.test(navigator.userAgent);
+    const icsBtn = document.getElementById('ics-btn');
+    if (icsBtn) {
+      icsBtn.addEventListener('click', (e) => {
+        if (isWeChat) {
+          e.preventDefault();
+          openCalModal('检测到你正在微信内打开：微信内置浏览器无法直接选择系统浏览器或唤起日历，请点下方「复制网址」后粘贴到手机 Safari / 系统浏览器打开，再点导入就能直接添加到日历！');
+        }
+      });
+    }
+
+    function openCalModal(customText) {
+      if (customText) {
+        document.getElementById('cal-modal-desc').innerHTML = customText;
+      }
+      document.getElementById('modal-toast').textContent = '';
+      document.getElementById('cal-modal').classList.add('open');
+    }
+    function closeCalModal() {
+      document.getElementById('cal-modal').classList.remove('open');
+    }
+    async function copyText(str, okMsg) {
+      const toast = document.getElementById('modal-toast');
+      try {
+        await navigator.clipboard.writeText(str);
+        toast.textContent = okMsg;
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = str;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        toast.textContent = okMsg;
+      }
+    }
+    function copyPageUrl() {
+      copyText(window.location.href, '✅ 网址已复制！去手机 Safari / 系统浏览器粘贴打开即可一键导入');
+    }
+    function copyReminderText() {
+      const lines = [
+        '【郑州+开封元旦3天2晚 抢票与行前闹钟】',
+        '1. 现在就做：锁2晚郑州东站西广场可免费取消酒店（桔子/如家精选/汉庭）',
+        '2. 12月17日 08:00：12306抢 12.31 西安北→郑州东 高铁（G92/G366）',
+        '3. 12月18日 08:00：12306锁 1.1 郑开城际往返 + 盯方特欢乐世界12.31跨年早鸟票',
+        '4. 12月19日 08:00：12306抢 1.2 郑州东→西安北 返程高铁（G367/G3165）',
+        '5. 12月24日 10:00：买好 1.1 开封万岁山武侠城门票（100元/人）',
+        '6. 12月28日 16:25：提前进河南博物院小程序核对1.2放票日历',
+        '7. 12月29日 16:30：【TOP1最难抢】准点抢1.2上午场河南博物院免费票',
+        '8. 12月30日 20:00：查郑州地铁12.31 8号线是否延时 + 约零点方特回东站网约车',
+        '9. 12月31日 07:50：出发前往西安北站（带身份证、羽绒服、暖宝宝、保温杯）'
+      ].join('\n');
+      copyText(lines, '✅ 9 条抢票提醒已复制，可直接粘贴到备忘录或发给对象！');
+    }
     // 自动给表格单元格注入列标题 data-label，用于手机端卡片化展示
     document.querySelectorAll('table').forEach(tbl => {
       const headers = Array.from(tbl.querySelectorAll('thead th')).map(th => th.textContent.trim());
