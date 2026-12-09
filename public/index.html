@@ -602,7 +602,7 @@
       <button class="tab-btn" data-tab="day2">Day 2 · 1.1 开封打铁花</button>
       <button class="tab-btn" data-tab="day3">Day 3 · 1.2 轻松博物院</button>
       <button class="tab-btn" data-tab="tips">🛡️ 避坑 & 实用技巧</button>
-      <button class="tab-btn" data-tab="checklist">行前清单 & 美食</button>
+      <button class="tab-btn" data-tab="checklist">清单·物品·美食</button>
     </nav>
 
     <!-- 总览 -->
@@ -1111,15 +1111,24 @@
       </div>
     </section>
 
-    <!-- 清单与美食 -->
+    <!-- 清单、必备物品与美食 -->
     <section id="tab-checklist" class="panel">
       <div class="card">
         <div class="check-header">
-          <h2 style="margin:0;">✅ 行前预约 & 打包清单（自动本地保存）</h2>
-          <span id="check-stat" style="font-size:13px; font-weight:700; color:var(--accent);">0 / 11</span>
+          <h2 style="margin:0;">✅ 行前订房 & 抢票清单（自动本地保存）</h2>
+          <span id="check-stat" style="font-size:13px; font-weight:700; color:var(--accent);">0 / 9</span>
         </div>
         <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
         <div id="checklist-box"></div>
+      </div>
+
+      <div class="card">
+        <div class="check-header">
+          <h2 style="margin:0;">🎒 必备物品打包清单（冬季跨年专属 · 可勾选）</h2>
+          <span id="pack-stat" style="font-size:13px; font-weight:700; color:var(--teal);">0 / 15</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="pack-progress-fill" style="background:linear-gradient(90deg, var(--teal), #38a3a5);"></div></div>
+        <div id="packing-box"></div>
       </div>
 
       <div class="card">
@@ -1261,13 +1270,52 @@
       { id: 't6', date: '12月24日前', text: '买好 1月1日 开封【万岁山武侠城】门票（100元/人），提前关注官方小程序查看元旦打铁花时间' },
       { id: 't7', date: '12月29日 16:30', text: '【TOP1 最难抢】微信公众号免费实名抢 1.2 上午场【河南博物院】（提前5天含当天放票，12.28 16:25先核对日历，提前录好两人身份证）' },
       { id: 't8', date: '12月30日晚', text: '查「郑州地铁」公众号确认 12.31 地铁 8 号线是否延时；未延时则提前约好方特零点返程网约车' },
-      { id: 't9', date: '1月1日入园瞬间', text: '刷身份证进万岁山武侠城后，第一时间在官方小程序预约《三打祝家庄》和 20:00 场《神州铁花》' },
-      { id: 't10', date: '行前打包', text: '双方身份证、防风羽绒服、帽子围巾手套、暖宝宝（方特跨年+开封夜看打铁花必备）' },
-      { id: 't11', date: '行前准备', text: '保温杯、满电充电宝、郑州地铁乘车码、「方特旅游」App' }
+      { id: 't9', date: '1月1日入园瞬间', text: '刷身份证进万岁山武侠城后，第一时间在官方小程序预约《三打祝家庄》和 20:00 场《神州铁花》' }
+    ];
+
+    const PACK_STORE_KEY = 'zz_kf_newyear_2026_packing_v1';
+    const packingGroups = [
+      {
+        title: '🪪 证件与手机准备',
+        items: [
+          { id: 'p1', text: '双方二代身份证原件（高铁、酒店、方特、万岁山、河南博物院全需刷原件！）' },
+          { id: 'p2', text: '学生证 / 其他优待证件（如有，万岁山可享半价）' },
+          { id: 'p3', text: '提前下载并登录：铁路12306、方特旅游 App；微信收藏万岁山/河南博物院小程序；开通郑州地铁乘车码' }
+        ]
+      },
+      {
+        title: '🧣 冬季跨年防寒保命（两晚室外必备）',
+        items: [
+          { id: 'p4', text: '防风羽绒服 + 保暖内衣/毛衣（洋葱式叠穿，进博物院/室内剧场好脱）' },
+          { id: 'p5', text: '帽子 + 围巾 + 手套（方特跨年与开封夜看打铁花室外吹风极冷）' },
+          { id: 'p6', text: '暖宝宝贴 10–15 片（贴腰背脚底，再给手机背面贴一片防低温掉电关机）' },
+          { id: 'p7', text: '防滑保暖轻便运动鞋 + 厚袜子（别穿硬底靴子，日均步数较多）' },
+          { id: 'p8', text: '2 套换洗贴身衣物与睡衣' }
+        ]
+      },
+      {
+        title: '🔋 电子与出行好物',
+        items: [
+          { id: 'p9', text: '满电大容量充电宝 + 数据线 + 充电头（低温+拍跨年打铁花耗电极快）' },
+          { id: 'p10', text: '保温杯（高铁站、方特、万岁山、博物院都能接热水，冬天超救命）' },
+          { id: 'p11', text: '轻便双肩包或斜挎包（Day 2 去开封轻装只背小包，装水杯手套零食）' },
+          { id: 'p12', text: '抗噪耳塞（可选，浅眠人群住高铁站旁睡得更香）' }
+        ]
+      },
+      {
+        title: '🧴 护肤洗漱与应急小物',
+        items: [
+          { id: 'p13', text: '润唇膏 + 护手霜 + 保湿面霜（北方干冷+酒店暖气极易干燥起皮）' },
+          { id: 'p14', text: '随身纸巾、湿巾 + 少量独立包装小零食/巧克力（乐园排队垫肚子）' },
+          { id: 'p15', text: '常用应急药（感冒冲剂、肠胃药、创可贴）+ 个人洗漱/卸妆用品' }
+        ]
+      }
     ];
 
     let saved = {};
     try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (e) {}
+    let packSaved = {};
+    try { packSaved = JSON.parse(localStorage.getItem(PACK_STORE_KEY) || '{}'); } catch (e) {}
 
     function renderChecklist() {
       const box = document.getElementById('checklist-box');
@@ -1292,7 +1340,39 @@
         });
       });
     }
+
+    function renderPacking() {
+      const box = document.getElementById('packing-box');
+      const allItems = packingGroups.flatMap(g => g.items);
+      box.innerHTML = packingGroups.map(g => `
+        <div style="margin-bottom:12px;">
+          <div style="font-size:13.5px; font-weight:700; color:var(--teal); background:var(--teal-soft); padding:5px 10px; border-radius:8px; margin-bottom:4px;">${g.title}</div>
+          ${g.items.map(it => {
+            const checked = !!packSaved[it.id];
+            return `
+              <label class="check-item ${checked ? 'done' : ''}">
+                <input type="checkbox" data-pack-id="${it.id}" ${checked ? 'checked' : ''} />
+                <span>${it.text}</span>
+              </label>
+            `;
+          }).join('')}
+        </div>
+      `).join('');
+      const doneCount = allItems.filter(it => packSaved[it.id]).length;
+      document.getElementById('pack-stat').textContent = `${doneCount} / ${allItems.length}`;
+      document.getElementById('pack-progress-fill').style.width = `${Math.round((doneCount / allItems.length) * 100)}%`;
+
+      box.querySelectorAll('input[type="checkbox"]').forEach(inp => {
+        inp.addEventListener('change', () => {
+          packSaved[inp.dataset.packId] = inp.checked;
+          try { localStorage.setItem(PACK_STORE_KEY, JSON.stringify(packSaved)); } catch (e) {}
+          renderPacking();
+        });
+      });
+    }
+
     renderChecklist();
+    renderPacking();
   </script>
 </body>
 </html>
