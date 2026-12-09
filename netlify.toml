@@ -1,0 +1,5 @@
+# Static site: no framework, no package manager, no build step.
+# The site is served as-is from the public/ folder.
+[build]
+  publish = "public"
+  command = ""
