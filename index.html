@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>西安 → 郑州+开封 元旦 3天2晚最终定稿攻略</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --card: #ffffff;
+      --ink: #1f2428;
+      --muted: #646c75;
+      --accent: #b85d2b;
+      --accent-soft: #fdf2eb;
+      --teal: #1f6f78;
+      --teal-soft: #eaf5f6;
+      --border: #e8e2d9;
+      --warn-bg: #fff8e6;
+      --warn-border: #f0c36d;
+      --shadow: 0 4px 16px rgba(31, 36, 40, 0.06);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1d2236 0%, #3d2c4a 50%, #994328 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 26px 24px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.3;
+      letter-spacing: 0.3px;
+    }
+    .hero-sub {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.88);
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fff;
+    }
+    .badge.verified {
+      background: rgba(56, 178, 172, 0.24);
+      border-color: rgba(129, 230, 217, 0.45);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #fff;
+      color: #7c351e;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .hero-btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .hero-btn.secondary {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.28);
+      box-shadow: none;
+      cursor: pointer;
+    }
+    .quick-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.16);
+      font-size: 13px;
+    }
+    .quick-strip div strong {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 2px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 2px 10px;
+      margin-bottom: 14px;
+      position: sticky;
+      top: 0;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(8px);
+      z-index: 20;
+    }
+    .tab-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 3px 10px rgba(184, 93, 43, 0.26);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .alert {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-left: 4px solid #d9822b;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      margin-bottom: 14px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .mini-box {
+      background: #fcfbfa;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+    }
+    .mini-box h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: var(--accent);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: #f5f1eb;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .timeline {
+      position: relative;
+      padding-left: 18px;
+      border-left: 2px solid #e6d7c8;
+      margin-left: 6px;
+    }
+    .stop {
+      position: relative;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .stop::before {
+      content: "";
+      position: absolute;
+      left: -25px;
+      top: 18px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+    }
+    .stop-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .stop-time {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .stop-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .stop-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .stop-body {
+      font-size: 13.8px;
+      margin: 0;
+    }
+    .transit {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: -4px 0 12px 2px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    details.planb {
+      background: #f7f9fa;
+      border: 1px dashed #b9cdd0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-top: 8px;
+      font-size: 13.5px;
+    }
+    details.planb summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--teal);
+    }
+    .check-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .progress-bar {
+      height: 8px;
+      background: #ece6dd;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #e08e45);
+      transition: width 0.2s ease;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 10px;
+      border-bottom: 1px solid #f2ede6;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-item input {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .check-item.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .pill-date {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-right: 6px;
+    }
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .seg button {
+      border: none;
+      background: #fff;
+      padding: 6px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .seg button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .bar-row { margin-bottom: 10px; }
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      margin-bottom: 4px;
+    }
+    .bar-track {
+      height: 10px;
+      background: #f0ebe3;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-val {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+    .food-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #eef7ee;
+      color: #276749;
+      font-weight: 600;
+      margin-left: 4px;
+    }
+    .footer-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 24px;
+    }
+    @media print {
+      body { background: #fff; }
+      .tabs, .seg { display: none !important; }
+      .panel { display: block !important; }
+      .card, .stop { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>西安 → 郑州 + 开封 · 元旦 3天2晚最终定稿</h1>
+      <p class="hero-sub">2026.12.31（周四）— 2027.1.2（周六）· 方特跨年 + 开封万岁山打铁花 + 河南博物院轻松收尾 · 2晚连住不拖行李</p>
+      <div class="badges">
+        <span class="badge">🎆 12.31 方特跨年</span>
+        <span class="badge">🔥 1.1 万岁山非遗打铁花</span>
+        <span class="badge">🏛️ 1.2 仅逛河南博物院</span>
+        <span class="badge">🧳 2晚连住零换房</span>
+        <span class="badge">🍜 老字号 · 清淡少辣</span>
+        <span class="badge verified">✓ 高德 & 12306 已核验</span>
+      </div>
+      <div class="hero-actions">
+        <a class="hero-btn" href="./zhengzhou_newyear_2026_reminders.ics" download="郑州开封元旦抢票提醒.ics">📅 一键导入 9 个抢票日历闹钟 (.ics)</a>
+        <button class="hero-btn secondary" type="button" onclick="window.print()">🖨️ 导出 PDF / 打印全行程</button>
+      </div>
+      <div class="quick-strip">
+        <div><strong>去程 / 返程参考高铁</strong>G92(08:51) / G367(16:35)</div>
+        <div><strong>郑开城际（1.1轻装往返）</strong>去21–28分 · 返C2893(21:24)</div>
+        <div><strong>2晚连住锚点</strong>郑州东站西广场（1/5/8号线）</div>
+        <div><strong>双人预算预估</strong>¥2,520–¥3,250（夜场版3000内）</div>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="overview">总览 & 酒店预算</button>
+      <button class="tab-btn" data-tab="day1">Day 1 · 12.31 方特跨年</button>
+      <button class="tab-btn" data-tab="day2">Day 2 · 1.1 开封打铁花</button>
+      <button class="tab-btn" data-tab="day3">Day 3 · 1.2 轻松博物院</button>
+      <button class="tab-btn" data-tab="tips">🛡️ 避坑 & 实用技巧</button>
+      <button class="tab-btn" data-tab="checklist">行前清单 & 美食</button>
+    </nav>
+
+    <!-- 总览 -->
+    <section id="tab-overview" class="panel active">
+      <div class="alert">
+        <strong>⚠️ 三个必看核心防坑点：</strong><br>
+        1）<strong>方特选园</strong>：郑州方特梦幻王国冬季闭园不开，务必买<strong>【郑州方特欢乐世界】</strong>（12月中旬盯「方特旅游」App 官宣抢跨年夜场早鸟票）；<br>
+        2）<strong>万岁山打铁花抢座</strong>：1月1日<strong>刷身份证入园万岁山武侠城后，第一时间在官方小程序预约《神州铁花》打铁花与《三打祝家庄》</strong>；<br>
+        3）<strong>连住不换房</strong>：2晚均住郑州东站西广场，去方特、坐城际去开封、最后回西安车次全在同一个枢纽，省心不拖行李！
+      </div>
+
+      <div class="card">
+        <h2>📅 3天2晚最终行程总览（三种体验零重样）</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>日期</th>
+              <th>核心主题</th>
+              <th>游玩内容</th>
+              <th>少辣老字号美食</th>
+              <th>节奏</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Day 1</strong><br>12.31 周四</td>
+              <td>抵郑午休 → 方特跨年</td>
+              <td>高铁抵郑州东 → 午休充电 → <strong>郑州方特欢乐世界跨年</strong></td>
+              <td>萧记三鲜烩面 + 园内热饮简餐</td>
+              <td>先松后嗨</td>
+            </tr>
+            <tr>
+              <td><strong>Day 2</strong><br>1.1 周五</td>
+              <td>轻装开封 · 武侠打铁花</td>
+              <td>睡自然醒 → 21分城际抵宋城路 → <strong>万岁山武侠城</strong>（演艺+20:00打铁花）→ 21:24城际回</td>
+              <td>第一楼/黄家老店灌汤包、酸甜鲤鱼焙面、杏仁茶</td>
+              <td>充实不累</td>
+            </tr>
+            <tr>
+              <td><strong>Day 3</strong><br>1.2 周六</td>
+              <td>极简松弛 · 单点博物院</td>
+              <td>睡自然醒 → <strong>河南博物院</strong>（全行程唯一博物馆）→ 慢午餐喝茶 → 16:35 高铁返西安</td>
+              <td>合记烩面（免辣）或 老蔡记蒸饺</td>
+              <td>极度松弛</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>🏨 2 晚连住推荐酒店（郑州东站西广场，高德实测步行 ≤9 分钟）</h2>
+        <table style="margin-bottom:12px;">
+          <thead>
+            <tr>
+              <th>酒店名称（高德已核验）</th>
+              <th>到西进站口步行</th>
+              <th>特点 & 参考价 *(元旦以App实时为准)*</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>🥇 桔子酒店(郑州东站西广场店)</strong><br><span style="font-size:12px;color:var(--muted);">心怡路与东站北街交叉口向西50米</span></td>
+              <td><strong>527 米</strong><br>约 8–9 分钟</td>
+              <td>高德 4.4 分，华住中端品牌，装修新、隔音好；平时 200–300 元</td>
+            </tr>
+            <tr>
+              <td><strong>🥈 如家精选酒店(郑州东站店)</strong><br><span style="font-size:12px;color:var(--muted);">心怡路与东站南街交叉口西南角</span></td>
+              <td><strong>471 米</strong><br>约 7–8 分钟</td>
+              <td>高德 4.2 分，三家里离西进站口最近，进出东站/地铁最省脚；平时 180–260 元</td>
+            </tr>
+            <tr>
+              <td><strong>🥉 汉庭酒店(郑州火车东站店)</strong><br><span style="font-size:12px;color:var(--muted);">升龙广场 2 号楼 A 座</span></td>
+              <td><strong>516 米</strong><br>约 8 分钟</td>
+              <td>高德 4.2 分，楼下升龙广场餐饮便利店多，最易稳控预算；平时 160–240 元</td>
+            </tr>
+            <tr>
+              <td><strong>💰 跨年防溢价备选：汉庭(会展中心商鼎路地铁站店)</strong><br><span style="font-size:12px;color:var(--muted);">商鼎路地铁站 A 口步行 10 米</span></td>
+              <td>地铁 1 号线 3 站<br>约 10 分钟到东站</td>
+              <td>高德 4.4 分，若 12.31 东站正门口涨超 350 元，选这里常便宜 80–120 元</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="mini-box">
+          <strong>💡 订房避坑技巧：</strong>① 桔子/汉庭优先在「华住会」App 比价，如家去「首旅如家」，务必选<strong>可免费取消</strong>；② 下单备注或致电前台<strong>“安排不临街、远离电梯的高楼层安静房”</strong>；③ 避开 100 出头的无牌私人日租公寓（隔音卫生落差大）；④ 郑州东站东西广场不通，检票口规律：<strong>1–15号靠西，15–32号靠东</strong>。
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="toggle-row">
+          <h2 style="margin:0;">💰 最终预算明细（方特选夜场早鸟可稳控 3000 内）</h2>
+          <div class="seg">
+            <button id="btn-pair" class="active" onclick="setBudgetMode('pair')">双人总计</button>
+            <button id="btn-single" onclick="setBudgetMode('single')">人均</button>
+          </div>
+        </div>
+        <div id="budget-bars"></div>
+        <p style="margin:12px 0 0; font-size:14px; font-weight:700; color:var(--accent);" id="budget-total"></p>
+      </div>
+    </section>
+
+    <!-- Day 1 -->
+    <section id="tab-day1" class="panel">
+      <div class="card">
+        <h2>Day 1（12月31日 周四）｜抵郑午休充电 → 郑州方特欢乐世界跨年</h2>
+        <div class="timeline">
+          <div class="stop">
+            <div class="stop-head">
+              <span class="stop-title">西安北 → 郑州东（酒店放行李）</span>
+              <span class="stop-time">08:51 – 11:30</span>
+            </div>
+            <div class="stop-meta">12306 参考车次：G92（08:51–10:40，1h49m）或 G366（09:10–10:58，1h48m）</div>
+            <p class="stop-body">二等座约 238–257 元/人。抵达郑州东站后步行或 1 站地铁至东站西广场酒店放行李办入住。</p>
+          </div>
+
+          <div class="stop">
+            <div class="stop-head">
+              <span class="stop-title">热乎午餐 + 回房小睡充电</span>
+              <span class="stop-time">11:45 – 14:45</span>
+            </div>
+            <div class="stop-meta">人均 35–45 元 <span class="food-tag">清淡鲜甜</span></div>
+            <p class="stop-body">在东站附近吃一碗<strong>萧记三鲜烩面</strong>（海参鱿鱼提鲜、完全不辣）或清淡简餐；随后回房小睡 1–1.5 小时，穿好防风羽绒服、贴上暖宝宝、装满保温杯热水再出发。</p>
+          </div>
+          <div class="transit">🚇 首选地铁 8 号线（郑州东站 → 绿博园站 8 站约 22 分钟，C/D 口步行 669m 约 10 分钟直达检票口，比打车快且不堵！）</div>
+
+          <div class="stop">
+            <div class="stop-head">
+              <span class="stop-title">郑州方特欢乐世界 · 跨年狂欢</span>
+              <span class="stop-time">16:00 – 00:00（全天票可 13:30 入园）</span>
+            </div>
+            <div class="stop-meta">夜场早鸟参考 99–199 元/人（全天票 260–280 元/人）· 仅限当天单次入园</div>
+            <p class="stop-body">
+              <strong>跨年夜室内优先路线：</strong>进园立刻用「方特旅游」App 查排队 → 先刷室内球幕王牌 <strong>《飞越极限》</strong> → 室内 4D <strong>《恐龙危机》</strong> → 室内唯美演艺 <strong>《聊斋》</strong>；室外视耐寒刷《暴风眼》/《极地快车》+ 城堡、飘雪街区拍照，参加晚间巡游与零点跨年倒计时。
+            </p>
+          </div>
+          <div class="transit">🚗 零点散场：提前查 8 号线是否延时，未延时则提前预约网约车回东站酒店（约 35–40 分钟）</div>
+        </div>
+        <details class="planb">
+          <summary>🔄 Plan B：若 12 月中旬官宣方特 12.31 不开夜场或遇极寒天气</summary>
+          <p style="margin:8px 0 0;">Day 1 下午轻松逛东区/二七老城吃老字号，晚上去免费又开阔的<strong>【如意湖 & 大玉米楼】</strong>看跨年灯光秀（距东站地铁仅 3 站），预算立省 200–500 元！</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Day 2 -->
+    <section id="tab-day2" class="panel">
+      <div class="card">
+        <h2>Day 2（1月1日 周五）｜轻装开封一日游 · 万岁山武侠城 & 非遗打铁花</h2>
+        <div class="timeline">
+          <div class="stop">
+            <div class="stop-head">
+              <span class="stop-title">睡到自然醒 → 21–28 分钟郑开城际直达开封</span>
+              <span class="stop-time">09:40 – 10:30</span>
+            </div>
+            <div class="stop-meta">12306 实测参考：C2936（09:44–10:11，27m）或 C2854（09:55–10:23，28m）· 郑州东 → 宋城路，约 18 元/人</div>
+            <p class="stop-body">跨年熬夜后不赶早！轻装只背个小包（带暖宝宝、保温杯、充电宝），步行进郑州东站坐城际，半小时不到就到开封宋城路站。</p>
+          </div>
+          <div class="transit">🚕 宋城路站打车吃开封老字号早午餐（约 10–15 分钟，10–15 元）</div>
+
+          <div class="stop">
+            <div class="stop-head">
+              <span class="stop-title">开封地道少辣午餐：第一楼 / 黄家老店</span>
+              <span class="stop-time">11:00 – 12:15</span>
+            </div>
+            <div class="stop-meta">人均 45–60 元 <span class="food-tag">鲜美酸甜 · 完全不辣</span></div>
+            <p class="stop-body">必点<strong>开封灌汤包</strong>（小笼鲜肉汤汁满满，完全不辣，记住“轻轻提、慢慢移、先开窗、后喝汤”）、<strong>糖醋软溜鲤鱼焙面</strong>（外酥里嫩酸甜口），可再来一碗温润的<strong>杏仁茶</strong>。</p>
+          </div>
+          <div class="transit">🚕 打车前往万岁山武侠城（约 10 分钟，约 10 元）</div>
+
+          <div class="stop">
+            <div class="stop-head">
+              <span class="stop-title">万岁山武侠城 · 实景江湖演艺 + 非遗《神州铁花》</span>
+              <span class="stop-time">12:30 – 20:40</span>
+            </div>
+            <div class="stop-meta">东京大道中段 · 成人票约 100 元/人 · 全天上百场实景武侠剧</div>
+            <p class="stop-body">
+              <strong>🔥 入园第一件事（极重要！）：</strong>刷身份证进园后，<strong>立刻打开「万岁山武侠城」官方小程序预约抢座</strong>——锁定下午王牌实景马战剧<strong>《三打祝家庄》</strong>和晚上<strong>20:00 场非遗打铁花《神州铁花》</strong>！<br>
+              下午按小程序节目单穿梭水浒街、城寨沙场、仙侠区看武侠实景演出和 NPC 互动；傍晚园内灯笼全亮氛围拉满，晚上看漫天金雨般的非遗打铁花，震撼到失语！
+            </p>
+          </div>
+          <div class="transit">🚕 20:40 出园打车回宋城路站（约 10 分钟）→ 🚄 郑开城际 29 分钟回郑州东站</div>
+
+          <div class="stop">
+            <div class="stop-head">
+              <span class="stop-title">从容返郑回酒店躺平</span>
+              <span class="stop-time">21:24 – 21:53（兜底 21:55）</span>
+            </div>
+            <div class="stop-meta">12306 实测参考：C2893（21:24 宋城路 → 21:53 郑州东，29m）· 兜底 C2991（21:55 → 22:25，30m）</div>
+            <p class="stop-body">如果看完 20:00 场打铁花稍早出园，甚至能坐 20:51 的 C2959；正常不急不赶坐 21:24 的 C2893，不到 10 点就舒舒服服回到东站酒店！</p>
+          </div>
+        </div>
+        <details class="planb">
+          <summary>🏮 备选：如果当天更偏爱宋风古建+水乡灯会拍照</summary>
+          <p style="margin:8px 0 0;">可以把下午换成<strong>【清明上河园】</strong>（门票约 120 元/人，距宋城路站打车约 15–20 分钟），同样看全天街头实景演艺与汴河璀璨夜景，返程城际时刻完全一致。</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Day 3 -->
+    <section id="tab-day3" class="panel">
+      <div class="card">
+        <h2>Day 3（1月2日 周六）｜极简松弛返程日 · 只逛河南博物院 + 慢午餐</h2>
+        <div class="timeline">
+          <div class="stop">
+            <div class="stop-head">
+              <span class="stop-title">睡到自然醒 · 早餐退房寄存行李</span>
+              <span class="stop-time">09:00 – 09:50</span>
+            </div>
+            <div class="stop-meta">高德实测东站 → 河南博物院 13.4 km · 打车约 27 分钟（省心不换乘）</div>
+            <p class="stop-body">彻底告别早起赶场！吃顿热乎早餐（豆腐脑、油馍头或酒店早餐），行李免费寄存在东站酒店前台，直接打车去河南博物院。</p>
+          </div>
+
+          <div class="stop">
+            <div class="stop-head">
+              <span class="stop-title">河南博物院（全行程唯一博物馆，慢慢看）</span>
+              <span class="stop-time">10:15 – 12:45</span>
+            </div>
+            <div class="stop-meta">农业路8号 · 冬季 09:00–17:00（免费实名预约）· 建议 2.5 小时</div>
+            <p class="stop-body">
+              <strong>必看镇馆之宝：</strong>贾湖骨笛、妇好鸮尊、莲鹤方壶、武则天金简、云纹铜禁、四神云气图。<br>
+              租个官方语音导览（约 20 元）或现场拼人工讲解（30–50 元/人）；离馆前在一楼文创店挑个<strong>考古盲盒</strong>、盖纪念章留念。
+            </p>
+          </div>
+          <div class="transit">🚕 打车吃顿清淡老字号慢午餐（约 10–15 分钟）</div>
+
+          <div class="stop">
+            <div class="stop-head">
+              <span class="stop-title">老字号慢午餐 + 喝茶歇脚整理照片</span>
+              <span class="stop-time">13:00 – 14:45</span>
+            </div>
+            <div class="stop-meta">人均 35–45 元 <span class="food-tag">醇厚不辣</span></div>
+            <p class="stop-body">推荐打卡<strong>合记烩面（人民路总店）</strong>（羊骨高汤，不加桌上辣椒油就是纯白鲜汤）或<strong>老蔡记蒸饺</strong>（松针三鲜蒸饺蘸香醋）或<strong>葛记焖饼+红豆粥</strong>；饭后就近找家茶饮/咖啡馆坐着聊天修图，不赶路。</p>
+          </div>
+          <div class="transit">🚇 地铁 1 号线 / 打车回郑州东站取行李（约 25 分钟）</div>
+
+          <div class="stop">
+            <div class="stop-head">
+              <span class="stop-title">郑州东 → 西安北（轻松返程，车次极多）</span>
+              <span class="stop-time">15:46 / 16:35 发车</span>
+            </div>
+            <div class="stop-meta">12306 实测参考：G367（16:35–18:30，1h55m）或更早的 G3165（15:46–17:47，2h01m）</div>
+            <p class="stop-body">提前 50 分钟到站安检，傍晚 6 点多回到西安北站，体力满格回家吃晚饭！</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 避坑与技巧 -->
+    <section id="tab-tips" class="panel">
+      <div class="card">
+        <h2>🔥 抢票难度排行 & 精准放票时间（照表定闹钟）</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>难度</th>
+              <th>项目</th>
+              <th>放票 / 抢座时间</th>
+              <th>必胜技巧</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong style="color:#c53030;">★★★★★<br>TOP 1</strong></td>
+              <td><strong>河南博物院</strong><br>（1.2 上午场免费票）</td>
+              <td><strong>提前 5 天（含当天）16:30</strong><br>即 <strong>12 月 29 日 16:30</strong><br><span style="font-size:12px;color:var(--muted);">（建议 12.28 16:25 先查日历核对）</span></td>
+              <td>提前 5 分钟在官方公众号/小程序录好两人身份证号，1 个号可约 2 人；若秒光，放票后 5–15 分钟及 1.1 晚间多刷退票回流，<strong>拒买黄牛</strong></td>
+            </tr>
+            <tr>
+              <td><strong style="color:#c05621;">★★★★☆<br>TOP 2</strong></td>
+              <td><strong>万岁山演出预约座</strong><br>（打铁花 + 三打祝家庄）</td>
+              <td><strong>1 月 1 日刷身份证入园后</strong><br>立刻在小程序开抢</td>
+              <td>100 元大门票好买，难的是进园后的免费预约座！坐城际时先把官方小程序登录好放微信浮窗，<strong>过闸机第一秒先抢 20:00 场《神州铁花》和《三打祝家庄》</strong></td>
+            </tr>
+            <tr>
+              <td><strong style="color:#b7791f;">★★★☆☆<br>TOP 3</strong></td>
+              <td><strong>12.31 黄金快车 &amp; 方特早鸟夜场票</strong></td>
+              <td>高铁：<strong>12.17</strong>（抢12.31）/ <strong>12.19</strong>（抢1.2）<br>方特：12 月中旬官宣日</td>
+              <td>12306 提前用「购票信息预填」卡点抢 G92/G366 和 G367，未抢到立刻顺手候补；方特 99–139 元限量早鸟夜场票官宣当天早下手</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#276749;">★★☆☆☆<br>好买</strong></td>
+              <td><strong>郑开城际 &amp; 万岁山大门票</strong></td>
+              <td>郑开城际：<strong>12 月 18 日</strong>顺手锁座<br>大门票：提前 3–7 天</td>
+              <td>郑开城际每天 240+ 趟，但元旦当天提前锁座防买成站票（返程锁 C2893 21:24 或 C2991 21:55）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>🛡️ 门票 & 景区避坑指南</h2>
+        <div class="grid-2">
+          <div class="mini-box">
+            <h3>🎡 郑州方特：防买错园 & 票种规则</h3>
+            <p>• <strong>千万别买梦幻王国</strong>：梦幻王国 2026.11.16 起冬季闭园（水上乐园同样闭园），元旦请认准<strong>【郑州方特欢乐世界】</strong>。<br>
+            • <strong>不能跨天二次入园</strong>：12.31 单日票或跨年夜场票仅限当天单次有效，次日（1.1）无法再进。<br>
+            • <strong>提前确认官宣</strong>：12 月中旬盯「方特旅游」App 抢跨年早鸟夜场票（或致电官方客服 <code>400-166-0006</code>）；涉水项《逃出恐龙岛》冬季常停运。</p>
+          </div>
+          <div class="mini-box">
+            <h3>🔥 开封万岁山：打铁花抢座防踏空</h3>
+            <p>• <strong>入园秒抢座</strong>：《神州铁花》打铁花与《三打祝家庄》<strong>必须刷身份证入园后</strong>，才能在官方小程序预约抢座！进门前先把小程序加入微信浮窗。<br>
+            • <strong>占位保暖</strong>：晚间室外看打铁花风大且需站立等待，务必提前贴好暖宝宝、戴帽子手套，给手机背面也贴一片防低温关机。</p>
+          </div>
+          <div class="mini-box">
+            <h3>🏛️ 河南博物院：预约与讲解</h3>
+            <p>• <strong>免费但极抢手</strong>：实行实名预约制（常规周一闭馆，法定节假日除外），元旦假期务必提前 3–5 天盯官方公众号/小程序放票。<br>
+            • <strong>讲解别乱花钱</strong>：租官方 20 元语音导览或现场拼团人工讲解（30–50 元/人）性价比最高；文创考古盲盒认准馆内官方一楼文创店。</p>
+          </div>
+          <div class="mini-box">
+            <h3>🚇 郑州东站 & 交通防踩坑</h3>
+            <p>• <strong>东站认清东西侧</strong>：东西广场无法平视直穿！检票口<strong>1–15号靠西，15–32号靠东</strong>；地铁 5 号线 H/I 口出西广场，1 号线 E/D 口有免安检快速进站通道。<br>
+            • <strong>12.31 跨年零点散场</strong>：地铁 8 号线平时末班约 23:00，去程坐 8 号线最爽（22 分钟+步行 669m）；若零点散场未延时，提前约网约车或在倒计时结束前 5–10 分钟微错峰往出口走。<br>
+            • <strong>郑开城际提前买</strong>：12.18 提前在 12306 锁 1.1 往返城际票（返程选 C2893 21:24 或兜底 C2991 21:55），防元旦临时买成无座。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🍜 吃喝避辣 & 冬季穿衣小技巧</h2>
+        <div class="grid-2">
+          <div class="mini-box">
+            <h3>🥢 少辣/清淡点单防踩雷</h3>
+            <p>• <strong>烩面</strong>：合记/萧记本身都是不辣的骨汤/三鲜汤，<strong>别主动加桌上的红油辣椒</strong>即可。<br>
+            • <strong>葛记焖饼</strong>：完全不辣但偏酱香油润，<strong>必配一碗手工红豆粥</strong>解腻。<br>
+            • <strong>避坑胡辣汤</strong>：河南胡辣汤胡椒味偏辛辣，早餐不习惯可直接选<strong>豆腐脑、咸豆浆、油馍头、肉盒</strong>。<br>
+            • <strong>开封灌汤包</strong>：小心烫嘴！记住“轻轻提、慢慢移、先开窗、后喝汤”，搭酸甜口鲤鱼焙面完全不辣。</p>
+          </div>
+          <div class="mini-box">
+            <h3>🧣 跨年防寒保命四件套</h3>
+            <p>• 郑州/开封 12 月底–1 月初典型气温 <strong>-2℃ ~ 7℃ 干冷有风</strong>，连着两晚都有室外夜游（方特跨年 + 万岁山打铁花）。<br>
+            • 必带：<strong>防风羽绒服 + 帽子围巾手套 + 暖宝宝（身体+手机各备几片）+ 保温杯</strong>（景区和地铁站装热水超救命）。<br>
+            • 穿一双防滑保暖的轻便运动鞋，别穿硬底靴子或高跟鞋。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 清单与美食 -->
+    <section id="tab-checklist" class="panel">
+      <div class="card">
+        <div class="check-header">
+          <h2 style="margin:0;">✅ 行前预约 & 打包清单（自动本地保存）</h2>
+          <span id="check-stat" style="font-size:13px; font-weight:700; color:var(--accent);">0 / 11</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <div id="checklist-box"></div>
+      </div>
+
+      <div class="card">
+        <h2>🍜 郑州 + 开封 清淡少辣老字号速查表</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>城市 / 店名</th>
+              <th>招牌推荐</th>
+              <th>清淡少辣贴士</th>
+              <th>人均</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>郑州 · 萧记三鲜烩面</strong></td>
+              <td>三鲜烩面、爽口凉菜</td>
+              <td>海参鱿鱼羊骨汤，清甜不辣（Day 1 午饭推荐）</td>
+              <td>35–45 元</td>
+            </tr>
+            <tr>
+              <td><strong>开封 · 第一楼 / 黄家老店</strong></td>
+              <td>小笼灌汤包、糖醋鲤鱼焙面、杏仁茶</td>
+              <td>鲜美+酸甜口，全程零辣感，超契合口味</td>
+              <td>45–60 元</td>
+            </tr>
+            <tr>
+              <td><strong>郑州 · 合记烩面（人民路）</strong></td>
+              <td>优质羊肉滋补烩面、糖蒜</td>
+              <td>不倒红油辣椒就是纯白高汤，浓香暖胃</td>
+              <td>30–40 元</td>
+            </tr>
+            <tr>
+              <td><strong>郑州 · 老蔡记蒸饺</strong></td>
+              <td>松针三鲜蒸饺、鸡丝馄饨</td>
+              <td>完全不辣，皮薄原汤爆汁，蘸香醋绝配</td>
+              <td>30–35 元</td>
+            </tr>
+            <tr>
+              <td><strong>郑州 · 葛记焖饼</strong></td>
+              <td>坛子肉焖饼 + 手工红豆粥</td>
+              <td>酱香不辣，配红豆粥刚好解腻</td>
+              <td>35–45 元</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      信息核验日期：2026-12-09 · 地理坐标、冬季开闭园与车程由高德地图 MCP 核验；西安↔郑州及郑州↔开封所有车次由 12306 实时同星期查询核验（开票日请以 12306 实时为准）。
+    </p>
+  </div>
+
+  <script>
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    const budgetItems = [
+      { name: '🚄 西安↔郑州 往返高铁二等座', min: 970, max: 1030, color: '#b85d2b' },
+      { name: '🚆 郑州东↔开封宋城路 往返城际', min: 70, max: 80, color: '#8c4a27' },
+      { name: '🎟️ 门票（12.31方特夜场/全天 + 万岁山200 + 博物院0元）', min: 420, max: 760, color: '#d4823a' },
+      { name: '🏨 2晚郑州东站地铁酒店（连住不换房）', min: 470, max: 600, color: '#1f6f78' },
+      { name: '🍜 3天郑州+开封老字号餐饮 & 茶咖', min: 450, max: 580, color: '#4f8a5b' },
+      { name: '🚕 两地地铁 & 短途打车（含方特/开封接驳）', min: 140, max: 200, color: '#6b7280' }
+    ];
+
+    function setBudgetMode(mode) {
+      document.getElementById('btn-pair').classList.toggle('active', mode === 'pair');
+      document.getElementById('btn-single').classList.toggle('active', mode === 'single');
+      const div = mode === 'pair' ? 1 : 2;
+      const totalMin = budgetItems.reduce((s, x) => s + x.min, 0) / div;
+      const totalMax = budgetItems.reduce((s, x) => s + x.max, 0) / div;
+      const box = document.getElementById('budget-bars');
+      box.innerHTML = budgetItems.map(item => {
+        const mn = Math.round(item.min / div);
+        const mx = Math.round(item.max / div);
+        const pct = Math.round((item.max / 3250) * 100);
+        return `
+          <div class="bar-row">
+            <div class="bar-label">
+              <span>${item.name}</span>
+              <strong>¥${mn} – ¥${mx}</strong>
+            </div>
+            <div class="bar-track">
+              <div class="bar-val" style="width:${pct}%; background:${item.color};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      const label = mode === 'pair' ? '双人 3 天 2 晚总计预估' : '人均 3 天 2 晚预估';
+      document.getElementById('budget-total').textContent = `${label}：¥${Math.round(totalMin)} – ¥${Math.round(totalMax)}（12.31 方特买跨年夜场早鸟票时，双人总价稳控 ¥2,520–¥2,950，3000 内完美拿下！）`;
+    }
+    setBudgetMode('pair');
+
+    const STORE_KEY = 'zz_kf_newyear_2026_final_v3';
+    const tasks = [
+      { id: 't1', date: '现在就做', text: '锁定 12.31–1.2 郑州东站西广场「2晚连住、可免费取消」酒店（470–600元）' },
+      { id: 't2', date: '12月17日 08:00', text: '12306 抢 12月31日 西安北→郑州东 去程高铁（推荐 G92 / G366）' },
+      { id: 't3', date: '12月18日 08:00', text: '12306 锁 1月1日 郑开城际往返（去程约10:00抵宋城路，返程 C2893 21:24 或 C2991 21:55）' },
+      { id: 't4', date: '12月18日前后', text: '盯「方特旅游」App 官宣，抢【郑州方特欢乐世界】12.31 跨年夜场早鸟票或全天票' },
+      { id: 't5', date: '12月19日 08:00', text: '12306 抢 1月2日 郑州东→西安北 返程高铁（推荐 G367 16:35 或 G3165 15:46）' },
+      { id: 't6', date: '12月24日前', text: '买好 1月1日 开封【万岁山武侠城】门票（100元/人），提前关注官方小程序查看元旦打铁花时间' },
+      { id: 't7', date: '12月29日 16:30', text: '【TOP1 最难抢】微信公众号免费实名抢 1.2 上午场【河南博物院】（提前5天含当天放票，12.28 16:25先核对日历，提前录好两人身份证）' },
+      { id: 't8', date: '12月30日晚', text: '查「郑州地铁」公众号确认 12.31 地铁 8 号线是否延时；未延时则提前约好方特零点返程网约车' },
+      { id: 't9', date: '1月1日入园瞬间', text: '刷身份证进万岁山武侠城后，第一时间在官方小程序预约《三打祝家庄》和 20:00 场《神州铁花》' },
+      { id: 't10', date: '行前打包', text: '双方身份证、防风羽绒服、帽子围巾手套、暖宝宝（方特跨年+开封夜看打铁花必备）' },
+      { id: 't11', date: '行前准备', text: '保温杯、满电充电宝、郑州地铁乘车码、「方特旅游」App' }
+    ];
+
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (e) {}
+
+    function renderChecklist() {
+      const box = document.getElementById('checklist-box');
+      box.innerHTML = tasks.map(t => {
+        const checked = !!saved[t.id];
+        return `
+          <label class="check-item ${checked ? 'done' : ''}">
+            <input type="checkbox" data-id="${t.id}" ${checked ? 'checked' : ''} />
+            <span><em class="pill-date">${t.date}</em>${t.text}</span>
+          </label>
+        `;
+      }).join('');
+      const doneCount = tasks.filter(t => saved[t.id]).length;
+      document.getElementById('check-stat').textContent = `${doneCount} / ${tasks.length}`;
+      document.getElementById('progress-fill').style.width = `${Math.round((doneCount / tasks.length) * 100)}%`;
+
+      box.querySelectorAll('input[type="checkbox"]').forEach(inp => {
+        inp.addEventListener('change', () => {
+          saved[inp.dataset.id] = inp.checked;
+          try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch (e) {}
+          renderChecklist();
+        });
+      });
+    }
+    renderChecklist();
+  </script>
+</body>
+</html>
