@@ -3,7 +3,8 @@ VERSION:2.0
 PRODID:-//Antigravity//China Travel Planner//ZH
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:郑州+开封元旦3天2晚（全流程精准闹钟）
+X-WR-CALNAME:郑州+开封元旦3天2晚（已定锦江之星·精准闹钟
+ ）
 X-WR-TIMEZONE:Asia/Shanghai
 BEGIN:VTIMEZONE
 TZID:Asia/Shanghai
@@ -16,36 +17,11 @@ DTSTART:19700101T000000
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:c441bf9aa4d0da8b93079322@china-travel-planner
-DTSTAMP:20261209T105552Z
-DTSTART;TZID=Asia/Shanghai:20261210T100000
-DTEND;TZID=Asia/Shanghai:20261210T103000
-SUMMARY:① 订房提醒：2晚连住郑州东站西广场（可免费取
- 消）
-LOCATION:华住会/首旅如家/携程
-DESCRIPTION:推荐：桔子西广场店(527m)、如家精选郑州东站店
- (471m)、汉庭郑州火车东站店(516m)；跨年防溢价备选汉庭
- 商鼎路地铁站店(A口10m)。务必选可免费取消并备注：不
- 临街、远离电梯的高楼层安静房。
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:① 订房提醒：2晚连住郑州东站西广场（可免费
- 取消）
-TRIGGER:-PT60M
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:① 订房提醒：2晚连住郑州东站西广场（可免费
- 取消）
-TRIGGER:-PT10M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:63264b74b012d4a7cd521eff@china-travel-planner
-DTSTAMP:20261209T105552Z
+UID:5876441159d3d85e2ea8119d@china-travel-planner
+DTSTAMP:20261211T080603Z
 DTSTART;TZID=Asia/Shanghai:20261213T100000
 DTEND;TZID=Asia/Shanghai:20261213T102000
-SUMMARY:② 盯官宣：郑州方特欢乐世界 12.31 跨年早鸟夜场
+SUMMARY:① 盯官宣：郑州方特欢乐世界 12.31 跨年早鸟夜场
  票
 LOCATION:郑州方特公众号 / 抖音 / 方特旅游 App
 DESCRIPTION:12.12-12.18是第一波跨年早鸟夜场票常见放票期（
@@ -54,23 +30,23 @@ DESCRIPTION:12.12-12.18是第一波跨年早鸟夜场票常见放票期（
  开，勿买错！
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:② 盯官宣：郑州方特欢乐世界 12.31 跨年早鸟夜
+DESCRIPTION:① 盯官宣：郑州方特欢乐世界 12.31 跨年早鸟夜
  场票
 TRIGGER:-PT30M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:② 盯官宣：郑州方特欢乐世界 12.31 跨年早鸟夜
+DESCRIPTION:① 盯官宣：郑州方特欢乐世界 12.31 跨年早鸟夜
  场票
 TRIGGER:-PT5M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:c900d669a5baa9d41ecc446e@china-travel-planner
-DTSTAMP:20261209T105552Z
+UID:dde4d128a3cdd47fa9cf2435@china-travel-planner
+DTSTAMP:20261211T080603Z
 DTSTART;TZID=Asia/Shanghai:20261217T103000
 DTEND;TZID=Asia/Shanghai:20261217T105000
-SUMMARY:③ 【TOP3】12306抢票：12.31 西安北→郑州东（10:30起
+SUMMARY:② 【TOP3】12306抢票：12.31 西安北→郑州东（10:30起
  售）
 LOCATION:铁路12306 App
 DESCRIPTION:西安北站常规10:30起售（建议提前在12306 App「我
@@ -79,23 +55,23 @@ DESCRIPTION:西安北站常规10:30起售（建议提前在12306 App「我
  候补。
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:③ 【TOP3】12306抢票：12.31 西安北→郑州东（10:30
+DESCRIPTION:② 【TOP3】12306抢票：12.31 西安北→郑州东（10:30
  起售）
 TRIGGER:-PT30M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:③ 【TOP3】12306抢票：12.31 西安北→郑州东（10:30
+DESCRIPTION:② 【TOP3】12306抢票：12.31 西安北→郑州东（10:30
  起售）
 TRIGGER:-PT5M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:1765b2dde1563183dd12bb27@china-travel-planner
-DTSTAMP:20261209T105552Z
+UID:4109980566c2c0492ae00130@china-travel-planner
+DTSTAMP:20261211T080603Z
 DTSTART;TZID=Asia/Shanghai:20261218T141500
 DTEND;TZID=Asia/Shanghai:20261218T150500
-SUMMARY:④ 12306锁票：1.1 郑开城际往返（东站14:15 / 宋城路1
+SUMMARY:③ 12306锁票：1.1 郑开城际往返（东站14:15 / 宋城路1
  5:00起售）
 LOCATION:铁路12306 App
 DESCRIPTION:14:15 锁去程【郑州东→宋城路】（如 C2936 09:44-10
@@ -104,46 +80,46 @@ DESCRIPTION:14:15 锁去程【郑州东→宋城路】（如 C2936 09:44-10
  旦买成站票！
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:④ 12306锁票：1.1 郑开城际往返（东站14:15 / 宋城
+DESCRIPTION:③ 12306锁票：1.1 郑开城际往返（东站14:15 / 宋城
  路15:00起售）
 TRIGGER:-PT15M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:④ 12306锁票：1.1 郑开城际往返（东站14:15 / 宋城
+DESCRIPTION:③ 12306锁票：1.1 郑开城际往返（东站14:15 / 宋城
  路15:00起售）
 TRIGGER:-PT5M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:7a3d38e62c05b0359622723d@china-travel-planner
-DTSTAMP:20261209T105552Z
+UID:f9ffebebea1f4c9b55a45e76@china-travel-planner
+DTSTAMP:20261211T080603Z
 DTSTART;TZID=Asia/Shanghai:20261219T141500
 DTEND;TZID=Asia/Shanghai:20261219T143500
-SUMMARY:⑤ 【TOP3】12306抢票：1.2 郑州东→西安北返程（14:15
+SUMMARY:④ 【TOP3】12306抢票：1.2 郑州东→西安北返程（14:15
  起售）
 LOCATION:铁路12306 App
 DESCRIPTION:郑州东站常规14:15起售！提前做好预填单，首选 
  G367 (16:35-18:30\, 1h55m) 或更早的 G3165 (15:46-17:47\, 2h01m)。
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⑤ 【TOP3】12306抢票：1.2 郑州东→西安北返程（1
+DESCRIPTION:④ 【TOP3】12306抢票：1.2 郑州东→西安北返程（1
  4:15起售）
 TRIGGER:-PT30M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⑤ 【TOP3】12306抢票：1.2 郑州东→西安北返程（1
+DESCRIPTION:④ 【TOP3】12306抢票：1.2 郑州东→西安北返程（1
  4:15起售）
 TRIGGER:-PT5M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:818586f8337f67eabee9afa4@china-travel-planner
-DTSTAMP:20261209T105552Z
+UID:049064ea0a2c0c8038401bc7@china-travel-planner
+DTSTAMP:20261211T080603Z
 DTSTART;TZID=Asia/Shanghai:20261224T100000
 DTEND;TZID=Asia/Shanghai:20261224T102000
-SUMMARY:⑥ 购票核实：1.1 开封【万岁山武侠城】大门票(100
+SUMMARY:⑤ 购票核实：1.1 开封【万岁山武侠城】大门票(100
  元/人)
 LOCATION:万岁山武侠城官方小程序
 DESCRIPTION:100元大门票不难买；提前查看元旦节目单确认《
@@ -151,23 +127,23 @@ DESCRIPTION:100元大门票不难买；提前查看元旦节目单确认《
  方小程序备用。
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⑥ 购票核实：1.1 开封【万岁山武侠城】大门票(
+DESCRIPTION:⑤ 购票核实：1.1 开封【万岁山武侠城】大门票(
  100元/人)
 TRIGGER:-PT30M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⑥ 购票核实：1.1 开封【万岁山武侠城】大门票(
+DESCRIPTION:⑤ 购票核实：1.1 开封【万岁山武侠城】大门票(
  100元/人)
 TRIGGER:-PT5M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:b2f0b5315b315e8251da06b5@china-travel-planner
-DTSTAMP:20261209T105552Z
+UID:b2a7d50f1cc6924a4c96ab48@china-travel-planner
+DTSTAMP:20261211T080603Z
 DTSTART;TZID=Asia/Shanghai:20261228T162500
 DTEND;TZID=Asia/Shanghai:20261228T164000
-SUMMARY:⑦ 提前核对：河南博物院 1.2 放票日历（防元旦调
+SUMMARY:⑥ 提前核对：河南博物院 1.2 放票日历（防元旦调
  规）
 LOCATION:河南博物院微信公众号/智慧导览小程序
 DESCRIPTION:河南博物院为【TOP1最难抢】，常规提前5天(含当
@@ -176,23 +152,23 @@ DESCRIPTION:河南博物院为【TOP1最难抢】，常规提前5天(含当
  。
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⑦ 提前核对：河南博物院 1.2 放票日历（防元旦
+DESCRIPTION:⑥ 提前核对：河南博物院 1.2 放票日历（防元旦
  调规）
 TRIGGER:-PT15M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⑦ 提前核对：河南博物院 1.2 放票日历（防元旦
+DESCRIPTION:⑥ 提前核对：河南博物院 1.2 放票日历（防元旦
  调规）
 TRIGGER:-PT5M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:dbeb4e9a9175f3a75118f1f4@china-travel-planner
-DTSTAMP:20261209T105552Z
+UID:072a707348e02b767359f5a1@china-travel-planner
+DTSTAMP:20261211T080603Z
 DTSTART;TZID=Asia/Shanghai:20261229T163000
 DTEND;TZID=Asia/Shanghai:20261229T165000
-SUMMARY:⑧ 【TOP1 最难抢】河南博物院 1.2 上午场准点放票
+SUMMARY:⑦ 【TOP1 最难抢】河南博物院 1.2 上午场准点放票
  ！
 LOCATION:河南博物院微信公众号/智慧导览小程序
 DESCRIPTION:16:30准点抢1月2日上午场免费票（1个号可约2人）
@@ -200,72 +176,72 @@ DESCRIPTION:16:30准点抢1月2日上午场免费票（1个号可约2人）
  三方黄牛。
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⑧ 【TOP1 最难抢】河南博物院 1.2 上午场准点放
+DESCRIPTION:⑦ 【TOP1 最难抢】河南博物院 1.2 上午场准点放
  票！
 TRIGGER:-PT30M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⑧ 【TOP1 最难抢】河南博物院 1.2 上午场准点放
+DESCRIPTION:⑦ 【TOP1 最难抢】河南博物院 1.2 上午场准点放
  票！
 TRIGGER:-PT5M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:e5eef0a097b05e3f247c0b38@china-travel-planner
-DTSTAMP:20261209T105552Z
+UID:68da32d3b785b190f7f659f0@china-travel-planner
+DTSTAMP:20261211T080603Z
 DTSTART;TZID=Asia/Shanghai:20261230T200000
 DTEND;TZID=Asia/Shanghai:20261230T203000
-SUMMARY:⑨ 行前终检：查天气、打包必备物品 + 核实12.31地
- 铁8号线延时
-LOCATION:郑州地铁公众号 / 滴滴高德App
-DESCRIPTION:1) 查郑州/开封元旦3天实时天气；2) 对照网页15
- 项打包清单核对双方身份证原件、羽绒服、帽子围巾手
- 套、暖宝宝(10-15片)、保温杯、满电充电宝；3) 查「郑州
- 地铁」官微12.31 8号线是否延时，未延时提前约好方特零
- 点回东站网约车。
+SUMMARY:⑧ 行前终检：查天气、打包必备物品 + 备注酒店高
+ 楼层 + 查8号线延时
+LOCATION:锦江之星(郑东万象城店) / 郑州地铁公众号
+DESCRIPTION:1) 致电锦江之星(农业南路106号)备注：安排高楼
+ 层不临农业南路安静房；2) 对照网页15项清单核对身份证
+ 原件、羽绒服、暖宝宝、保温杯、充电宝；3) 查「郑州
+ 地铁」官微12.31 8号线是否延时，未延时约好零点方特回
+ 酒店网约车。
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⑨ 行前终检：查天气、打包必备物品 + 核实12.31
- 地铁8号线延时
+DESCRIPTION:⑧ 行前终检：查天气、打包必备物品 + 备注酒
+ 店高楼层 + 查8号线延时
 TRIGGER:-PT30M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⑨ 行前终检：查天气、打包必备物品 + 核实12.31
- 地铁8号线延时
+DESCRIPTION:⑧ 行前终检：查天气、打包必备物品 + 备注酒
+ 店高楼层 + 查8号线延时
 TRIGGER:-PT5M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:2a0149c879c54e856ff0da1f@china-travel-planner
-DTSTAMP:20261209T105552Z
+UID:4c8c947010eedcfa4eb2bc57@china-travel-planner
+DTSTAMP:20261211T080603Z
 DTSTART;TZID=Asia/Shanghai:20261231T075000
 DTEND;TZID=Asia/Shanghai:20261231T085000
-SUMMARY:⑩ Day 1 出发：西安北→郑州东（提前50分钟到站）
+SUMMARY:⑨ Day 1 出发：西安北→郑州东（提前50分钟到站）
 LOCATION:西安北站
-DESCRIPTION:确认带好双方身份证原件！到郑州东站西广场放
- 行李吃午饭+午休充电，15:00左右坐地铁8号线(22分+走10分)
- 去方特欢乐世界跨年！
+DESCRIPTION:确认带好双方身份证原件！到郑州东站坐地铁1
+ 号线2站到农业南路C口步行370m入住锦江之星，万象城吃
+ 午饭+午休充电，14:50左右坐地铁1换8号线去方特跨年！
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⑩ Day 1 出发：西安北→郑州东（提前50分钟到站
+DESCRIPTION:⑨ Day 1 出发：西安北→郑州东（提前50分钟到站
  ）
 TRIGGER:-PT60M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⑩ Day 1 出发：西安北→郑州东（提前50分钟到站
+DESCRIPTION:⑨ Day 1 出发：西安北→郑州东（提前50分钟到站
  ）
 TRIGGER:-PT15M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:d7f9944c4c9a7e0dafce9a93@china-travel-planner
-DTSTAMP:20261209T105552Z
+UID:4596b8aafe81ef85f76633a8@china-travel-planner
+DTSTAMP:20261211T080603Z
 DTSTART;TZID=Asia/Shanghai:20270101T123000
 DTEND;TZID=Asia/Shanghai:20270101T124500
-SUMMARY:⑪ Day 2 【TOP2 现场秒抢】：入园万岁山立刻抢打铁
+SUMMARY:⑩ Day 2 【TOP2 现场秒抢】：入园万岁山立刻抢打铁
  花座位！
 LOCATION:开封万岁山武侠城检票口
 DESCRIPTION:刷身份证过闸机入园第一秒，立刻打开微信浮窗
@@ -273,60 +249,62 @@ DESCRIPTION:刷身份证过闸机入园第一秒，立刻打开微信浮窗
  铁花》打铁花和下午场《三打祝家庄》座位！
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⑪ Day 2 【TOP2 现场秒抢】：入园万岁山立刻抢打
+DESCRIPTION:⑩ Day 2 【TOP2 现场秒抢】：入园万岁山立刻抢打
  铁花座位！
 TRIGGER:-PT30M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⑪ Day 2 【TOP2 现场秒抢】：入园万岁山立刻抢打
+DESCRIPTION:⑩ Day 2 【TOP2 现场秒抢】：入园万岁山立刻抢打
  铁花座位！
 TRIGGER:-PT5M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:d0a30820c056be8d7b281b5d@china-travel-planner
-DTSTAMP:20261209T105552Z
+UID:06a094f342c0b2383fd26ada@china-travel-planner
+DTSTAMP:20261211T080603Z
 DTSTART;TZID=Asia/Shanghai:20270101T204000
 DTEND;TZID=Asia/Shanghai:20270101T212500
-SUMMARY:⑫ Day 2 返郑提醒：离园打车去宋城路站赶城际
-LOCATION:万岁山武侠城 → 开封宋城路站
-DESCRIPTION:看完20:00场打铁花准备出园打车回宋城路站(约10
- 分钟)，赶 21:24 C2893 (21:53抵郑州东)；若看21:00场则赶兜底
-  21:55 C2991 (22:25抵郑州东)。
+SUMMARY:⑪ Day 2 返郑提醒：离园打车去宋城路站赶城际回酒
+ 店
+LOCATION:万岁山武侠城 → 宋城路站 → 农业南路站
+DESCRIPTION:看完20:00场打铁花离园打车去宋城路站(约10分钟)
+ ，赶 21:24 C2893 (21:53抵郑州东)，再坐1号线2站回农业南路
+ 站锦江之星（兜底城际 21:55 C2991）。
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⑫ Day 2 返郑提醒：离园打车去宋城路站赶城际
+DESCRIPTION:⑪ Day 2 返郑提醒：离园打车去宋城路站赶城际
+ 回酒店
 TRIGGER:-PT15M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⑫ Day 2 返郑提醒：离园打车去宋城路站赶城际
+DESCRIPTION:⑪ Day 2 返郑提醒：离园打车去宋城路站赶城际
+ 回酒店
 TRIGGER:-PT5M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:1d86732c8426d4fbdf4739f8@china-travel-planner
-DTSTAMP:20261209T105552Z
-DTSTART;TZID=Asia/Shanghai:20270102T145000
-DTEND;TZID=Asia/Shanghai:20270102T155000
-SUMMARY:⑬ Day 3 返程提醒：回东站酒店取行李进站赶回西安
- 高铁
-LOCATION:郑州东站西广场酒店 → 郑州东站
-DESCRIPTION:别聊太晚！开始回东站酒店取行李进站安检（郑
- 州东站检票口1-15号靠西广场，15-32号靠东广场），提前50
- 分钟进站赶 16:35 G367（若买15:46 G3165请提前至14:00回酒店
- ）。
+UID:b4406058753a03f5c78d0e1e@china-travel-planner
+DTSTAMP:20261211T080603Z
+DTSTART;TZID=Asia/Shanghai:20270102T144000
+DTEND;TZID=Asia/Shanghai:20270102T154000
+SUMMARY:⑫ Day 3 返程提醒：回锦江之星取行李坐1号线去郑
+ 州东站
+LOCATION:锦江之星(农业南路106号) → 郑州东站
+DESCRIPTION:别聊太晚！回农业南路锦江之星取行李，坐1号
+ 线2站(约6分钟，E/D口免安检直通站厅)进郑州东站赶 16:35 
+ G367（若买15:46 G3165请提前至13:50回酒店）。
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⑬ Day 3 返程提醒：回东站酒店取行李进站赶回
- 西安高铁
+DESCRIPTION:⑫ Day 3 返程提醒：回锦江之星取行李坐1号线去
+ 郑州东站
 TRIGGER:-PT30M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⑬ Day 3 返程提醒：回东站酒店取行李进站赶回
- 西安高铁
+DESCRIPTION:⑫ Day 3 返程提醒：回锦江之星取行李坐1号线去
+ 郑州东站
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
