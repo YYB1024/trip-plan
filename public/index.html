@@ -353,6 +353,47 @@
       text-decoration: none;
     }
     .amap-link:hover { background: #d6ecf4; }
+    .inpark-box {
+      margin-top: 12px;
+      background: #faf7f2;
+      border: 1px solid #e7dfd3;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .inpark-box h3 {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+    .inpark-step {
+      position: relative;
+      padding: 6px 0 6px 14px;
+      border-left: 2px solid #dfcbb8;
+      margin-left: 4px;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .inpark-step::before {
+      content: "";
+      position: absolute;
+      left: -5px;
+      top: 13px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .inpark-step strong { color: var(--ink); }
+    .inpark-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-right: 5px;
+    }
     .toggle-row {
       display: flex;
       justify-content: space-between;
@@ -959,11 +1000,15 @@
             </div>
             <div class="stop-meta">✅ 抖音双保险已买（日夜 ¥187 + 夜场 ¥119 · 免预约随时退）· 官方已官宣 12.31 延时至 0:00！· ⚠️ 入园刷证前先退掉不用的那单防误核销</div>
             <p class="stop-body">
-              <strong>先外后内黄金顺序（2026 潮新年官宣：12.31 营业至 0:00，含零点倒计时+城堡大秀+飘雪+特邀嘉宾斯外戈/胡瀚文+欢乐钞互动游戏）：</strong><br>
-              • <strong>13:30–16:30（白天暖和 + 排队少）</strong>：趁天没黑、夜场大军还没进来，先刷室外刺激项<strong>《暴风眼》《极地快车》《大摆锤》《高空飞翔》</strong> + 白天城堡拍照（注：涉水项《逃出恐龙岛》冬季常闭，若偶开须自备雨衣）；<br>
-              • <strong>16:30–20:30（天黑降温）</strong>：全部转战温暖室内王牌<strong>《飞越极限》→《恐龙危机》→《聊斋》→《海螺湾》</strong>，园区餐饮偏贵建议包里自备小零食+保温杯；<br>
-              • <strong>20:30–00:00（跨年高潮）</strong>：晚间巡游、飘雪街区 + 零点跨年倒计时！（凭本人身份证原件+人脸核验，仅可入园 1 次）
+              入园第一步先打开<strong>「方特旅游」App</strong> 看实时排队时间与演出表（凭本人身份证原件+人脸核验，仅可入园 1 次）。
             </p>
+            <div class="inpark-box">
+              <h3>🎯 园内零回头游玩顺序（冬季跨年「先外后内」版）</h3>
+              <div class="inpark-step"><span class="inpark-tag">13:30–16:30</span><strong>趁白天暖和+人少，先刷室外刺激项：</strong>重度刺激连刷<strong>《暴风眼》→《极地快车》→《大摆锤》→《空中飞舞》</strong>；中度顺玩<strong>《高空飞翔》《唐古拉雪山》《海盗船》</strong> + 趁白天光线拍城堡/冰雪街区（涉水项《逃出恐龙岛》冬季常停运，若偶开须自备雨衣）。</div>
+              <div class="inpark-step"><span class="inpark-tag">16:30–19:30</span><strong>天黑降温+夜场人潮进园，全转温暖室内王牌：</strong>进园右转线连刷<strong>《恐龙危机》</strong>（4D 沉浸逃亡）→ <strong>《飞越极限》</strong>（王牌悬空球幕）→ <strong>《聊斋》</strong>（高科技真人演艺，坐着回血）→ <strong>《海螺湾》/《宇宙小勇士》</strong>。</div>
+              <div class="inpark-step"><span class="inpark-tag">19:30–20:30</span><strong>热餐回血 + NPC 互动：</strong>园内德克士/米线出餐快（也可吃自备零食+保温杯热水），顺路找高颜值 NPC 玩「欢乐钞」互动小游戏换小礼品。</div>
+              <div class="inpark-step"><span class="inpark-tag">20:30–00:00</span><strong>跨年狂欢收官：</strong>花车巡游 + 飘雪街区 + 城堡大秀 + 特邀嘉宾（斯外戈/胡瀚文）+ 零点跨年倒计时！</div>
+            </div>
             <a class="amap-link" href="https://uri.amap.com/navigation?from=113.755178,34.762482,%E9%94%A6%E6%B1%9F%E4%B9%8B%E6%98%9F&to=113.932376,34.767309,%E9%83%91%E5%B7%9E%E6%96%B9%E7%89%B9%E6%AC%A2%E4%B9%90%E4%B8%96%E7%95%8C&mode=bus&src=trip&callnative=1" target="_blank" rel="noopener">🚇 高德：酒店→方特地铁</a>
             <a class="amap-link" href="https://uri.amap.com/navigation?from=113.932376,34.767309,%E9%83%91%E5%B7%9E%E6%96%B9%E7%89%B9%E6%AC%A2%E4%B9%90%E4%B8%96%E7%95%8C&to=113.755178,34.762482,%E9%94%A6%E6%B1%9F%E4%B9%8B%E6%98%9F&mode=car&src=trip&callnative=1" target="_blank" rel="noopener">🚗 高德：零点方特→回酒店打车</a>
           </div>
@@ -1011,11 +1056,17 @@
             </div>
             <div class="stop-meta">✅ 门票已购 ¥95/人（双人 ¥190）· 东京大道中段 · 刷身份证原件入园</div>
             <p class="stop-body">
-              <strong>🔥 下午定时支付宝抢座（小红书 2026.12 实核！）：</strong><br>
-              1）必须先刷身份证入园且人在景区定位内，<strong>优先用「支付宝」搜「万岁山武侠城」小程序抢</strong>（微信高峰期极卡进不去，支付宝秒进！1 个号可同时约 2 人、一天两场都能约）；<br>
-              2）常规放票：<strong>14:00 抢《三打祝家庄》</strong>、<strong>14:30 抢《打铁花》</strong>（入园后先看当日实时页面确认）；抢票前离开舞台人多区找空旷处网速快；<br>
-              3）选座首选 <strong>C 区 / D 区（正中间）</strong>，第 1 排拍照有木栏杆遮挡，无坐票选<strong>站票视野反而无遮挡</strong>；均为<strong>对号入座</strong>，不用提前去吹冷风占座！
+              <strong>🔥 下午定时支付宝抢座（小红书 2026.12 实核）：</strong>必须刷证入园且人在景区内，<strong>优先用「支付宝」搜「万岁山武侠城」小程序抢</strong>（微信高峰易卡），1 个号可约 2 人、选 <strong>C/D 中间区</strong>（避第 1 排木栏杆，无坐票选站票视野反而更好，对号入座！）。
             </p>
+            <div class="inpark-box">
+              <h3>🎯 园内零回头游玩顺序（12:30–20:30 江湖环线）</h3>
+              <div class="inpark-step"><span class="inpark-tag">12:30 入园</span><strong>拿纸质节目单 + 开支付宝定位：</strong>推荐从<strong>北门/中门</strong>进，刷身份证核销后先领当日节目单，对照看下午小剧时间。</div>
+              <div class="inpark-step"><span class="inpark-tag">12:30–13:55</span><strong>水浒街 &amp; 武侠路（市井互动）：</strong>逛水浒街、十字坡、快活林，看街头短剧（《李逵断案》《醉打蒋门神》），找 NPC 对暗号玩小游戏赚「银票」换礼品，顺路看<strong>《王婆说媒》</strong>凑热闹！</div>
+              <div class="inpark-step"><span class="inpark-tag">13:55–14:35</span><strong>核心抢票窗口（离开人群找空旷处！）：</strong><strong>14:00</strong> 支付宝抢<strong>《三打祝家庄》</strong>；<strong>14:30</strong> 支付宝必抢<strong>《神州铁花》打铁花</strong>（优先选 C/D 区）。</div>
+              <div class="inpark-step"><span class="inpark-tag">14:40–17:30</span><strong>城寨沙场看马战 + 逛吃回血：</strong>看下午场实景马战<strong>《三打祝家庄》</strong>（真马冲锋+攻城爆破）；园内物价亲民（充电宝 1 元/h、武大郎烧饼/炒凉粉很实惠），边吃边歇脚。</div>
+              <div class="inpark-step"><span class="inpark-tag">17:30–19:45</span><strong>傍晚亮灯直奔「仙侠奇境」：</strong>日落亮灯最出片！打卡飞天桥、桃花竹林、满园红灯笼古风夜景。</div>
+              <div class="inpark-step"><span class="inpark-tag">20:00–20:30</span><strong>城寨沙场压轴《非遗打铁花》：</strong>对号入座不用早吹冷风，提前 15 分钟进场看 1600°C 漫天金雨，演完立刻出园走外围宽路打车去宋城路站！</div>
+            </div>
             <a class="amap-link" href="https://uri.amap.com/marker?position=114.351800,34.819966&name=%E4%B8%87%E5%B2%81%E5%B1%B1%E6%AD%A6%E4%BE%A0%E5%9F%8E&src=trip&callnative=1" target="_blank" rel="noopener">📍 高德：万岁山武侠城定位</a>
             <a class="amap-link" href="https://uri.amap.com/navigation?from=114.351800,34.819966,%E4%B8%87%E5%B2%81%E5%B1%B1%E6%AD%A6%E4%BE%A0%E5%9F%8E&to=114.284025,34.784575,%E5%BC%80%E5%B0%81%E5%AE%8B%E5%9F%8E%E8%B7%AF%E7%AB%99&mode=car&src=trip&callnative=1" target="_blank" rel="noopener">🚕 高德：离园→宋城路站</a>
           </div>
@@ -1059,9 +1110,16 @@
             </div>
             <div class="stop-meta">农业路8号 · 官方开放 09:00–20:30（19:30止入，免费实名预约，提前5日不含当日 16:30 放票）</div>
             <p class="stop-body">
-              <strong>必看镇馆之宝：</strong>贾湖骨笛、妇好鸮尊、莲鹤方壶、武则天金简、云纹铜禁、四神云气图。<br>
-              租个官方语音导览（约 20 元）或现场拼人工讲解（30–50 元/人）；离馆前在一楼文创店挑个<strong>考古盲盒</strong>、盖纪念章留念。
+              进馆先在一层拿楼层导览图 + 租官方语音导览（约 20 元，走到展厅自动讲解，效率最高；或现场拼人工讲解 30–50 元/人）。
             </p>
+            <div class="inpark-box">
+              <h3>🎯 主展馆 2 小时「从 4 楼往下」零回头看齐 9 大镇馆之宝</h3>
+              <div class="inpark-step"><span class="inpark-tag">第1站 · 4F</span><strong>直乘电梯上 4 楼（13 展厅）：</strong>先看春秋青铜失蜡法巅峰<strong>【云纹铜禁】</strong>（禁止出国展览国宝，4 楼关门较早先看最稳）。</div>
+              <div class="inpark-step"><span class="inpark-tag">第2站 · 3F</span><strong>下到 3 楼（10 展厅及唐宋板块）：</strong>看北宋瓷器颜值巅峰<strong>【汝窑天蓝釉刻花鹅颈瓶】</strong>（全球唯一带刻花完整件）+ <strong>【武则天金简】</strong>（唐代唯一金制御用文物）。</div>
+              <div class="inpark-step"><span class="inpark-tag">第3站 · 2F</span><strong>下到 2 楼（5 展厅 · 汉代）：</strong>看西汉壁画<strong>【四神云气图】</strong>（“敦煌之前的敦煌”，色彩极震撼）。</div>
+              <div class="inpark-step"><span class="inpark-tag">第4站 · 1F</span><strong>1 楼 1–4 展厅（全馆精华最密集，5 件国宝连刷！）：</strong>1 展厅<strong>【贾湖骨笛】</strong>（8000 年前乐器）→ 2 展厅<strong>【杜岭方鼎】+【妇好鸮尊】</strong>（萌凶猫头鹰酒器）→ 3 展厅<strong>【玉柄铁剑】</strong>（中华第一剑）→ 4 展厅<strong>【莲鹤方壶】</strong>（春秋青铜颜值天花板）。</div>
+              <div class="inpark-step"><span class="inpark-tag">收尾 · 1F</span><strong>一楼官方文创店：</strong>盖纪念章 + 挑一个爆款<strong>考古盲盒</strong>，轻松出馆吃午饭！</div>
+            </div>
             <a class="amap-link" href="https://uri.amap.com/navigation?from=113.755178,34.762482,%E9%94%A6%E6%B1%9F%E4%B9%8B%E6%98%9F&to=113.672097,34.788263,%E6%B2%B3%E5%8D%97%E5%8D%9A%E7%89%A9%E9%99%A2&mode=car&src=trip&callnative=1" target="_blank" rel="noopener">🚕 高德：酒店→河南博物院</a>
           </div>
           <div class="transit">🚶 博物院旁步行 700m 吃合记（或打车顺路去东区店，更近酒店！）</div>
