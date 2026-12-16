@@ -394,6 +394,91 @@
       color: var(--accent);
       margin-right: 5px;
     }
+    .park-map-wrap {
+      margin-top: 12px;
+      background: linear-gradient(180deg, #fffdf9 0%, #f8f3eb 100%);
+      border: 1px solid #e7dfd3;
+      border-radius: 14px;
+      padding: 12px 10px 10px;
+    }
+    .park-map-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 4px 8px;
+    }
+    .park-map-head h3 {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+    .park-map-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .park-stat {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .park-reset {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .park-reset:hover { color: var(--accent); border-color: var(--accent); }
+    .park-svg {
+      display: block;
+      width: 100%;
+      max-width: 500px;
+      height: auto;
+      margin: 0 auto;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    @keyframes parkDashFlow {
+      from { stroke-dashoffset: 36; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes nodePulse {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.1; transform: scale(1.22); }
+    }
+    .flow-path {
+      stroke-dasharray: 8 6;
+      animation: parkDashFlow 1.4s linear infinite;
+    }
+    .park-node { cursor: pointer; transition: opacity 0.15s ease; }
+    .park-node:hover { opacity: 0.92; }
+    .park-node .node-card {
+      fill: #ffffff;
+      stroke-width: 1.6;
+      transition: fill 0.2s ease, stroke 0.2s ease;
+    }
+    .park-node .node-circle { transition: fill 0.2s ease; }
+    .park-node .check-badge { opacity: 0; transition: opacity 0.2s ease; }
+    .park-node.checked .node-card {
+      fill: #eefaf2;
+      stroke: #2f855a !important;
+    }
+    .park-node.checked .node-circle { fill: #2f855a !important; }
+    .park-node.checked .check-badge { opacity: 1; }
+    .park-map-tip {
+      margin: 6px 0 0;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
     .toggle-row {
       display: flex;
       justify-content: space-between;
@@ -1002,6 +1087,74 @@
             <p class="stop-body">
               入园第一步先打开<strong>「方特旅游」App</strong> 看实时排队时间与演出表（凭本人身份证原件+人脸核验，仅可入园 1 次）。
             </p>
+            <div class="park-map-wrap">
+              <div class="park-map-head">
+                <h3>🗺️ 方特跨年动态打卡路线图（先外后内）</h3>
+                <div class="park-map-tools">
+                  <span class="park-stat" id="stat-fangte">已打卡 0 / 5 站</span>
+                  <button class="park-reset" type="button" onclick="resetPark('fangte')">重置</button>
+                </div>
+              </div>
+              <svg class="park-svg" viewBox="0 0 360 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="郑州方特欢乐世界动态游玩打卡路线图">
+                <defs>
+                  <filter id="p-sh" x="-8%" y="-8%" width="116%" height="122%">
+                    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1f2428" flood-opacity="0.08"/>
+                  </filter>
+                </defs>
+                <path d="M 64 52 C 64 93, 296 93, 296 134 C 296 175, 64 175, 64 216 C 64 257, 296 257, 296 298 C 296 339, 64 339, 64 380" fill="none" stroke="#f0d7c4" stroke-width="6" stroke-linecap="round"/>
+                <path id="path-fangte" class="flow-path" d="M 64 52 C 64 93, 296 93, 296 134 C 296 175, 64 175, 64 216 C 64 257, 296 257, 296 298 C 296 339, 64 339, 64 380" fill="none" stroke="#c85a27" stroke-width="3" stroke-linecap="round"/>
+                <circle r="6" fill="#ff7a2f" stroke="#fff" stroke-width="2">
+                  <animateMotion dur="7s" repeatCount="indefinite" path="M 64 52 C 64 93, 296 93, 296 134 C 296 175, 64 175, 64 216 C 64 257, 296 257, 296 298 C 296 339, 64 339, 64 380"/>
+                </circle>
+
+                <!-- 1 -->
+                <g class="park-node" data-park="fangte" data-step="ft1" filter="url(#p-sh)">
+                  <rect class="node-card" x="102" y="21" width="244" height="62" rx="12" stroke="#e4b898"/>
+                  <circle class="node-circle" cx="64" cy="52" r="20" fill="#c85a27"/>
+                  <text x="64" y="57" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">1</text>
+                  <text x="114" y="42" font-size="13" font-weight="700" fill="#1f2428">🎫 13:30 检票入园</text>
+                  <text x="114" y="62" font-size="11" fill="#646c75">刷本人身份证+人脸 · 开方特App看排队</text>
+                  <text class="check-badge" x="336" y="41" font-size="11" font-weight="700" fill="#2f855a" text-anchor="end">✓ 已打卡</text>
+                </g>
+                <!-- 2 -->
+                <g class="park-node" data-park="fangte" data-step="ft2" filter="url(#p-sh)">
+                  <rect class="node-card" x="14" y="103" width="244" height="62" rx="12" stroke="#e4b898"/>
+                  <circle class="node-circle" cx="296" cy="134" r="20" fill="#c85a27"/>
+                  <text x="296" y="139" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">2</text>
+                  <text x="26" y="124" font-size="13" font-weight="700" fill="#1f2428">🎢 13:30–16:30 室外刺激区</text>
+                  <text x="26" y="144" font-size="11" fill="#646c75">暴风眼→极地快车→大摆锤→空中飞舞</text>
+                  <text class="check-badge" x="248" y="123" font-size="11" font-weight="700" fill="#2f855a" text-anchor="end">✓ 已打卡</text>
+                </g>
+                <!-- 3 -->
+                <g class="park-node" data-park="fangte" data-step="ft3" filter="url(#p-sh)">
+                  <rect class="node-card" x="102" y="185" width="244" height="62" rx="12" stroke="#d99464"/>
+                  <circle class="node-circle" cx="64" cy="216" r="20" fill="#b85d2b"/>
+                  <text x="64" y="221" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">3</text>
+                  <text x="114" y="206" font-size="13" font-weight="700" fill="#1f2428">🏠 16:30–19:30 温暖室内王牌</text>
+                  <text x="114" y="226" font-size="11" fill="#646c75">恐龙危机→飞越极限→聊斋→海螺湾</text>
+                  <text class="check-badge" x="336" y="205" font-size="11" font-weight="700" fill="#2f855a" text-anchor="end">✓ 已打卡</text>
+                </g>
+                <!-- 4 -->
+                <g class="park-node" data-park="fangte" data-step="ft4" filter="url(#p-sh)">
+                  <rect class="node-card" x="14" y="267" width="244" height="62" rx="12" stroke="#d99464"/>
+                  <circle class="node-circle" cx="296" cy="298" r="20" fill="#b85d2b"/>
+                  <text x="296" y="303" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">4</text>
+                  <text x="26" y="288" font-size="13" font-weight="700" fill="#1f2428">🍔 19:30–20:30 热餐+NPC互动</text>
+                  <text x="26" y="308" font-size="11" fill="#646c75">德克士/米线回血 · 玩欢乐钞换礼品</text>
+                  <text class="check-badge" x="248" y="287" font-size="11" font-weight="700" fill="#2f855a" text-anchor="end">✓ 已打卡</text>
+                </g>
+                <!-- 5 -->
+                <g class="park-node" data-park="fangte" data-step="ft5" filter="url(#p-sh)">
+                  <rect class="node-card" x="102" y="349" width="244" height="62" rx="12" stroke="#c85a27"/>
+                  <circle class="node-circle" cx="64" cy="380" r="20" fill="#25293e"/>
+                  <text x="64" y="385" font-size="14" font-weight="800" fill="#f6c478" text-anchor="middle">5</text>
+                  <text x="114" y="370" font-size="13" font-weight="700" fill="#1f2428">🎆 20:30–00:00 城堡跨年</text>
+                  <text x="114" y="390" font-size="11" fill="#646c75">花车巡游·飘雪·零点倒计时→避堵打车</text>
+                  <text class="check-badge" x="336" y="369" font-size="11" font-weight="700" fill="#2f855a" text-anchor="end">✓ 已打卡</text>
+                </g>
+              </svg>
+              <p class="park-map-tip">👆 玩完一站直接点卡片打卡变绿（自动保存在手机本地）</p>
+            </div>
             <div class="inpark-box">
               <h3>🎯 园内零回头游玩顺序（冬季跨年「先外后内」版）</h3>
               <div class="inpark-step"><span class="inpark-tag">13:30–16:30</span><strong>趁白天暖和+人少，先刷室外刺激项：</strong>重度刺激连刷<strong>《暴风眼》→《极地快车》→《大摆锤》→《空中飞舞》</strong>；中度顺玩<strong>《高空飞翔》《唐古拉雪山》《海盗船》</strong> + 趁白天光线拍城堡/冰雪街区（涉水项《逃出恐龙岛》冬季常停运，若偶开须自备雨衣）。</div>
@@ -1058,6 +1211,78 @@
             <p class="stop-body">
               <strong>🔥 下午定时支付宝抢座（小红书 2026.12 实核）：</strong>必须刷证入园且人在景区内，<strong>优先用「支付宝」搜「万岁山武侠城」小程序抢</strong>（微信高峰易卡），1 个号可约 2 人、选 <strong>C/D 中间区</strong>（避第 1 排木栏杆，无坐票选站票视野反而更好，对号入座！）。
             </p>
+            <div class="park-map-wrap">
+              <div class="park-map-head">
+                <h3>🗺️ 万岁山武侠城动态打卡路线图（江湖环线）</h3>
+                <div class="park-map-tools">
+                  <span class="park-stat" id="stat-wss">已打卡 0 / 6 站</span>
+                  <button class="park-reset" type="button" onclick="resetPark('wss')">重置</button>
+                </div>
+              </div>
+              <svg class="park-svg" viewBox="0 0 360 522" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="开封万岁山武侠城动态游玩打卡路线图">
+                <path d="M 64 52 C 64 93, 296 93, 296 134 C 296 175, 64 175, 64 216 C 64 257, 296 257, 296 298 C 296 339, 64 339, 64 380 C 64 421, 296 421, 296 462" fill="none" stroke="#f5cccc" stroke-width="6" stroke-linecap="round"/>
+                <path class="flow-path" d="M 64 52 C 64 93, 296 93, 296 134 C 296 175, 64 175, 64 216 C 64 257, 296 257, 296 298 C 296 339, 64 339, 64 380 C 64 421, 296 421, 296 462" fill="none" stroke="#c53030" stroke-width="3" stroke-linecap="round"/>
+                <circle r="6" fill="#e53e3e" stroke="#fff" stroke-width="2">
+                  <animateMotion dur="8.5s" repeatCount="indefinite" path="M 64 52 C 64 93, 296 93, 296 134 C 296 175, 64 175, 64 216 C 64 257, 296 257, 296 298 C 296 339, 64 339, 64 380 C 64 421, 296 421, 296 462"/>
+                </circle>
+
+                <!-- 1 -->
+                <g class="park-node" data-park="wss" data-step="ws1" filter="url(#p-sh)">
+                  <rect class="node-card" x="102" y="21" width="244" height="62" rx="12" stroke="#eab5b5"/>
+                  <circle class="node-circle" cx="64" cy="52" r="20" fill="#c53030"/>
+                  <text x="64" y="57" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">1</text>
+                  <text x="114" y="42" font-size="13" font-weight="700" fill="#1f2428">🏮 12:30 北门/中门入园</text>
+                  <text x="114" y="62" font-size="11" fill="#646c75">刷身份证核销 · 领当日纸质节目单</text>
+                  <text class="check-badge" x="336" y="41" font-size="11" font-weight="700" fill="#2f855a" text-anchor="end">✓ 已打卡</text>
+                </g>
+                <!-- 2 -->
+                <g class="park-node" data-park="wss" data-step="ws2" filter="url(#p-sh)">
+                  <rect class="node-card" x="14" y="103" width="244" height="62" rx="12" stroke="#eab5b5"/>
+                  <circle class="node-circle" cx="296" cy="134" r="20" fill="#c53030"/>
+                  <text x="296" y="139" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">2</text>
+                  <text x="26" y="124" font-size="13" font-weight="700" fill="#1f2428">⚔️ 12:30–13:55 水浒街·武侠路</text>
+                  <text x="26" y="144" font-size="11" fill="#646c75">街头短剧·NPC赚银票·王婆说媒</text>
+                  <text class="check-badge" x="248" y="123" font-size="11" font-weight="700" fill="#2f855a" text-anchor="end">✓ 已打卡</text>
+                </g>
+                <!-- 3 -->
+                <g class="park-node" data-park="wss" data-step="ws3" filter="url(#p-sh)">
+                  <rect class="node-card" x="102" y="185" width="244" height="62" rx="12" stroke="#dd6b20"/>
+                  <circle class="node-circle" cx="64" cy="216" r="20" fill="#dd6b20"/>
+                  <text x="64" y="221" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">3</text>
+                  <text x="114" y="206" font-size="13" font-weight="700" fill="#c05621">📱 14:00 / 14:30 支付宝抢座</text>
+                  <text x="114" y="226" font-size="11" fill="#646c75">空旷处抢祝家庄+打铁花(选C/D区!)</text>
+                  <text class="check-badge" x="336" y="205" font-size="11" font-weight="700" fill="#2f855a" text-anchor="end">✓ 已打卡</text>
+                </g>
+                <!-- 4 -->
+                <g class="park-node" data-park="wss" data-step="ws4" filter="url(#p-sh)">
+                  <rect class="node-card" x="14" y="267" width="244" height="62" rx="12" stroke="#eab5b5"/>
+                  <circle class="node-circle" cx="296" cy="298" r="20" fill="#c53030"/>
+                  <text x="296" y="303" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">4</text>
+                  <text x="26" y="288" font-size="13" font-weight="700" fill="#1f2428">🐎 下午 城寨沙场·三打祝家庄</text>
+                  <text x="26" y="308" font-size="11" fill="#646c75">实景马战攻城 · 园内平价小吃回血</text>
+                  <text class="check-badge" x="248" y="287" font-size="11" font-weight="700" fill="#2f855a" text-anchor="end">✓ 已打卡</text>
+                </g>
+                <!-- 5 -->
+                <g class="park-node" data-park="wss" data-step="ws5" filter="url(#p-sh)">
+                  <rect class="node-card" x="102" y="349" width="244" height="62" rx="12" stroke="#eab5b5"/>
+                  <circle class="node-circle" cx="64" cy="380" r="20" fill="#9b2c2c"/>
+                  <text x="64" y="385" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">5</text>
+                  <text x="114" y="370" font-size="13" font-weight="700" fill="#1f2428">✨ 17:30–19:45 仙侠奇境夜景</text>
+                  <text x="114" y="390" font-size="11" fill="#646c75">日落亮灯最出片 · 飞天桥/红灯笼</text>
+                  <text class="check-badge" x="336" y="369" font-size="11" font-weight="700" fill="#2f855a" text-anchor="end">✓ 已打卡</text>
+                </g>
+                <!-- 6 -->
+                <g class="park-node" data-park="wss" data-step="ws6" filter="url(#p-sh)">
+                  <rect class="node-card" x="14" y="431" width="244" height="62" rx="12" stroke="#c53030"/>
+                  <circle class="node-circle" cx="296" cy="462" r="20" fill="#25293e"/>
+                  <text x="296" y="467" font-size="14" font-weight="800" fill="#f6c478" text-anchor="middle">6</text>
+                  <text x="26" y="452" font-size="13" font-weight="700" fill="#1f2428">🔥 20:00–20:30 非遗打铁花</text>
+                  <text x="26" y="472" font-size="11" fill="#646c75">1600°C金雨→走外围宽路打车返郑</text>
+                  <text class="check-badge" x="248" y="451" font-size="11" font-weight="700" fill="#2f855a" text-anchor="end">✓ 已打卡</text>
+                </g>
+              </svg>
+              <p class="park-map-tip">👆 玩完一站直接点卡片打卡变绿（自动保存在手机本地）</p>
+            </div>
             <div class="inpark-box">
               <h3>🎯 园内零回头游玩顺序（12:30–20:30 江湖环线）</h3>
               <div class="inpark-step"><span class="inpark-tag">12:30 入园</span><strong>拿纸质节目单 + 开支付宝定位：</strong>推荐从<strong>北门/中门</strong>进，刷身份证核销后先领当日节目单，对照看下午小剧时间。</div>
@@ -1112,6 +1337,69 @@
             <p class="stop-body">
               进馆先在一层拿楼层导览图 + 租官方语音导览（约 20 元，走到展厅自动讲解，效率最高；或现场拼人工讲解 30–50 元/人）。
             </p>
+            <div class="park-map-wrap">
+              <div class="park-map-head">
+                <h3>🗺️ 河南博物院动态楼层寻宝图（4F → 1F）</h3>
+                <div class="park-map-tools">
+                  <span class="park-stat" id="stat-museum">已打卡 0 / 5 站</span>
+                  <button class="park-reset" type="button" onclick="resetPark('museum')">重置</button>
+                </div>
+              </div>
+              <svg class="park-svg" viewBox="0 0 360 426" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="河南博物院从4楼往下动态寻宝路线图">
+                <line x1="52" y1="48" x2="52" y2="376" stroke="#c3e2e6" stroke-width="6" stroke-linecap="round"/>
+                <path class="flow-path" d="M 52 48 L 52 376" fill="none" stroke="#1f6f78" stroke-width="3" stroke-linecap="round"/>
+                <circle r="6" fill="#26929e" stroke="#fff" stroke-width="2">
+                  <animateMotion dur="6s" repeatCount="indefinite" path="M 52 48 L 52 376"/>
+                </circle>
+
+                <!-- 4F -->
+                <g class="park-node" data-park="museum" data-step="ms1" filter="url(#p-sh)">
+                  <rect class="node-card" x="92" y="18" width="254" height="60" rx="12" stroke="#a8d5db"/>
+                  <circle class="node-circle" cx="52" cy="48" r="21" fill="#1f6f78"/>
+                  <text x="52" y="53" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">4F</text>
+                  <text x="104" y="39" font-size="13" font-weight="700" fill="#1f2428">直乘电梯上 4 楼 · 13 展厅</text>
+                  <text x="104" y="58" font-size="11" fill="#646c75">镇馆之宝：云纹铜禁（失蜡法黑科技）</text>
+                  <text class="check-badge" x="336" y="38" font-size="11" font-weight="700" fill="#2f855a" text-anchor="end">✓ 已打卡</text>
+                </g>
+                <!-- 3F -->
+                <g class="park-node" data-park="museum" data-step="ms2" filter="url(#p-sh)">
+                  <rect class="node-card" x="92" y="100" width="254" height="60" rx="12" stroke="#a8d5db"/>
+                  <circle class="node-circle" cx="52" cy="130" r="21" fill="#1f6f78"/>
+                  <text x="52" y="135" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">3F</text>
+                  <text x="104" y="121" font-size="13" font-weight="700" fill="#1f2428">3 楼 · 10 展厅 &amp; 唐宋板块</text>
+                  <text x="104" y="140" font-size="11" fill="#646c75">汝窑天蓝釉鹅颈瓶 + 武则天金简</text>
+                  <text class="check-badge" x="336" y="120" font-size="11" font-weight="700" fill="#2f855a" text-anchor="end">✓ 已打卡</text>
+                </g>
+                <!-- 2F -->
+                <g class="park-node" data-park="museum" data-step="ms3" filter="url(#p-sh)">
+                  <rect class="node-card" x="92" y="182" width="254" height="60" rx="12" stroke="#a8d5db"/>
+                  <circle class="node-circle" cx="52" cy="212" r="21" fill="#1f6f78"/>
+                  <text x="52" y="217" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">2F</text>
+                  <text x="104" y="203" font-size="13" font-weight="700" fill="#1f2428">2 楼 · 5 展厅（西汉壁画）</text>
+                  <text x="104" y="222" font-size="11" fill="#646c75">四神云气图（“敦煌之前的敦煌”）</text>
+                  <text class="check-badge" x="336" y="202" font-size="11" font-weight="700" fill="#2f855a" text-anchor="end">✓ 已打卡</text>
+                </g>
+                <!-- 1F -->
+                <g class="park-node" data-park="museum" data-step="ms4" filter="url(#p-sh)">
+                  <rect class="node-card" x="92" y="264" width="254" height="60" rx="12" stroke="#1f6f78"/>
+                  <circle class="node-circle" cx="52" cy="294" r="21" fill="#175961"/>
+                  <text x="52" y="299" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">1F</text>
+                  <text x="104" y="285" font-size="13" font-weight="700" fill="#1f2428">1 楼 · 1–4 展厅（5 大国宝连刷）</text>
+                  <text x="104" y="304" font-size="10.5" fill="#646c75">贾湖骨笛·杜岭方鼎·妇好鸮尊·玉柄铁剑·莲鹤方壶</text>
+                  <text class="check-badge" x="336" y="284" font-size="11" font-weight="700" fill="#2f855a" text-anchor="end">✓ 已打卡</text>
+                </g>
+                <!-- 文创 -->
+                <g class="park-node" data-park="museum" data-step="ms5" filter="url(#p-sh)">
+                  <rect class="node-card" x="92" y="346" width="254" height="60" rx="12" stroke="#a8d5db"/>
+                  <circle class="node-circle" cx="52" cy="376" r="21" fill="#25293e"/>
+                  <text x="52" y="381" font-size="11.5" font-weight="800" fill="#f6c478" text-anchor="middle">文创</text>
+                  <text x="104" y="367" font-size="13" font-weight="700" fill="#1f2428">🎁 1 楼文创店盖章 &amp; 出馆</text>
+                  <text x="104" y="386" font-size="11" fill="#646c75">挑考古盲盒→步行吃合记或打车吃葛记</text>
+                  <text class="check-badge" x="336" y="366" font-size="11" font-weight="700" fill="#2f855a" text-anchor="end">✓ 已打卡</text>
+                </g>
+              </svg>
+              <p class="park-map-tip">👆 每看完一层点一下即可打卡变绿（自动保存在手机本地）</p>
+            </div>
             <div class="inpark-box">
               <h3>🎯 主展馆 2 小时「从 4 楼往下」零回头看齐 9 大镇馆之宝</h3>
               <div class="inpark-step"><span class="inpark-tag">第1站 · 4F</span><strong>直乘电梯上 4 楼（13 展厅）：</strong>先看春秋青铜失蜡法巅峰<strong>【云纹铜禁】</strong>（禁止出国展览国宝，4 楼关门较早先看最稳）。</div>
@@ -1582,6 +1870,48 @@
 
     renderChecklist();
     renderPacking();
+
+    // 景区动态路线图：点击站点实时打卡（本地持久保存）
+    const PARK_KEY = 'zz_kf_newyear_2026_park_checkins_v1';
+    let parkSaved = {};
+    try { parkSaved = JSON.parse(localStorage.getItem(PARK_KEY) || '{}'); } catch (e) {}
+
+    function refreshParkMaps() {
+      const counts = { fangte: [0, 0], wss: [0, 0], museum: [0, 0] };
+      document.querySelectorAll('.park-node[data-park]').forEach(node => {
+        const p = node.dataset.park;
+        const s = node.dataset.step;
+        const done = !!parkSaved[s];
+        node.classList.toggle('checked', done);
+        if (counts[p]) {
+          counts[p][1] += 1;
+          if (done) counts[p][0] += 1;
+        }
+      });
+      Object.entries(counts).forEach(([p, [done, total]]) => {
+        const el = document.getElementById('stat-' + p);
+        if (el) el.textContent = `已打卡 ${done} / ${total} 站`;
+      });
+    }
+
+    document.querySelectorAll('.park-node[data-park]').forEach(node => {
+      node.addEventListener('click', () => {
+        const s = node.dataset.step;
+        parkSaved[s] = !parkSaved[s];
+        try { localStorage.setItem(PARK_KEY, JSON.stringify(parkSaved)); } catch (e) {}
+        refreshParkMaps();
+      });
+    });
+
+    function resetPark(parkId) {
+      document.querySelectorAll(`.park-node[data-park="${parkId}"]`).forEach(n => {
+        delete parkSaved[n.dataset.step];
+      });
+      try { localStorage.setItem(PARK_KEY, JSON.stringify(parkSaved)); } catch (e) {}
+      refreshParkMaps();
+    }
+
+    refreshParkMaps();
   </script>
 </body>
 </html>
