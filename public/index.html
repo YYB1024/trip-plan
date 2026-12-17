@@ -166,14 +166,79 @@
       align-items: center;
       gap: 8px;
     }
-    .alert {
+    /* 按日期查当天要做的事 */
+    .daily-notes {
+      margin: 0 0 14px;
+      padding: 0 16px;
       background: var(--warn-bg);
       border: 1px solid var(--warn-border);
-      border-left: 4px solid #d9822b;
-      border-radius: 10px;
-      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      break-inside: avoid;
+    }
+    .daily-notes > div {
+      display: grid;
+      grid-template-columns: 152px 1fr;
+      padding: 10px 0;
+    }
+    .daily-notes > div + div { border-top: 1px solid #eedfbd; }
+    .daily-notes dt, .daily-notes strong { font-weight: 700; }
+    .daily-notes time { color: #9c4414; font-variant-numeric: tabular-nums; }
+    .daily-notes dt time { display: inline-block; width: 54px; }
+    .daily-notes dd { margin: 0; }
+    .daily-notes small { display: block; font-size: 13px; color: #655641; }
+    .daily-notes small span { display: inline-block; margin-right: 8px; }
+    .show-times { display: flex; flex-wrap: wrap; gap: 0 14px; }
+    .show-times > span { font-size: 13px; }
+
+    /* 酒店预订与车站换乘 */
+    .stay h2 { justify-content: space-between; }
+    .stay-price { color: #276749; font-size: 14px; white-space: nowrap; }
+    .stay-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr;
+      gap: 18px;
       font-size: 13.5px;
-      margin-bottom: 14px;
+    }
+    .stay dl {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 12px;
+      margin: 0;
+    }
+    .stay dt { color: var(--muted); }
+    .stay dd { margin: 0; }
+    .stay strong { color: #a34317; }
+    .stay-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .stay-links a { margin: 0; padding: 6px 10px; }
+    .transfer { border-left: 1px solid var(--border); padding-left: 18px; }
+    .metro {
+      display: grid;
+      grid-template-columns: auto 1fr auto 1fr auto;
+      text-align: center;
+      align-items: center;
+      gap: 6px;
+      margin: 0 0 10px;
+      padding: 10px;
+      border-radius: 8px;
+      background: var(--teal-soft);
+      color: #175d65;
+      line-height: 1.5;
+    }
+    .metro span { display: flex; flex-direction: column; font-size: 12px; white-space: nowrap; }
+    .metro span::before {
+      content: "";
+      display: block;
+      order: 1;
+      border-top: 2px solid var(--teal);
+      margin: 3px 0;
+    }
+    .metro .walk::before { border-top-style: dashed; }
+    .metro span b { order: 2; }
+    .transfer dt { color: var(--teal); font-weight: 600; }
+    @media (max-width: 800px) {
+      .stay-grid { grid-template-columns: 1fr; gap: 14px; }
+      .transfer { border: 0; padding: 0; }
     }
     .grid-2 {
       display: grid;
@@ -683,11 +748,14 @@
         margin-bottom: 10px;
         flex-wrap: wrap;
       }
-      .alert {
-        padding: 10px 12px;
-        font-size: 13px;
-        margin-bottom: 12px;
-      }
+      .daily-notes { padding: 0 12px; font-size: 13.5px; }
+      .daily-notes > div { grid-template-columns: 1fr; gap: 2px; }
+      .daily-notes dt { font-size: 14px; }
+      .daily-notes dt time { width: 50px; }
+      .show-times { gap: 0 8px; }
+      .stay h2 { gap: 4px; }
+      .stay dl { column-gap: 9px; }
+      .metro { padding: 9px 6px; gap: 4px; font-size: 13px; }
       .grid-2 { grid-template-columns: 1fr; gap: 10px; }
       .mini-box { padding: 11px 12px; font-size: 13px; }
       .mini-box h3 { font-size: 14.5px; }
@@ -755,6 +823,13 @@
       .footer-note { font-size: 12px; text-align: left; }
     }
 
+    @media (max-width: 360px) {
+      .stay h2 span:first-child b { display: block; }
+      .metro { gap: 2px; padding-inline: 3px; font-size: 12px; }
+      .metro span { word-spacing: -1px; }
+      .stay dl { font-size: 13px; }
+    }
+
     @media print {
       body { background: #fff; }
       .tabs, .seg, .back-top, .hero-actions { display: none !important; }
@@ -803,12 +878,30 @@
 
     <!-- 总览 -->
     <section id="tab-overview" class="panel active">
-      <div class="alert">
-        <strong>⚠️ 三个必看核心防坑点：</strong><br>
-        1）<strong>方特双保险已买（¥187 日夜 + ¥119 夜场 ✅）</strong>：均免预约随时退！看天气/到店时间二选一，<strong>刷本人身份证入园前务必先在抖音退掉不用的那单，防止闸机误核销！</strong><br>
-        2）<strong>万岁山打铁花抢座（小红书实核神技）</strong>：1月1日必须刷身份证入园且人在景区内，<strong>优先用「支付宝」搜「万岁山武侠城」小程序抢</strong>（微信高峰易卡），常规 <strong>14:00 抢《三打祝家庄》、14:30 抢《打铁花》</strong>（选 C/D 中间区、避第 1 排栏杆，对号入座）；<br>
-        3）<strong>已定好 2 晚连住 + Day 3 弹性返程</strong>：锦江之星(郑东万象城店，¥436含双早)距地铁 1 号线仅 370m、2 站直达东站；Day 3 河南博物院视体力决定，不想跑可直接睡懒觉返西安！
-      </div>
+      <dl class="daily-notes" aria-label="每天的关键提醒">
+        <div>
+          <dt><time datetime="2026-12-31">12.31</time>方特退票</dt>
+          <dd>
+            <strong>先在抖音退掉不用的票，再刷本人身份证入园</strong>
+            <small><span>日夜 ¥187 / 夜场 ¥119 · 免预约，随时退。</span><span>按天气和到店时间二选一。</span></small>
+          </dd>
+        </div>
+        <div>
+          <dt><time datetime="2027-01-01">01.01</time>万岁山抢座</dt>
+          <dd>
+            <div class="show-times">
+              <strong><time>14:00</time> 三打祝家庄</strong>
+              <strong><time>14:30</time> 打铁花</strong>
+              <span>选 C/D 区中间，避开首排栏杆，按号入座</span>
+            </div>
+            <small><span>须刷身份证入园并留在园内。</span><span>支付宝搜「万岁山武侠城」小程序。</span><span>以当天放票时间为准。</span></small>
+          </dd>
+        </div>
+        <div>
+          <dt><time datetime="2027-01-02">01.02</time>返程安排</dt>
+          <dd><strong>逛河南博物院，或睡醒后直返西安</strong></dd>
+        </div>
+      </dl>
 
       <div class="card">
         <h2>🗺️ 3天2晚路线总览图（以郑州东站为圆心，零折返）</h2>
@@ -1020,22 +1113,39 @@
         </table>
       </div>
 
-      <div class="card">
-        <h2>🏨 已预订住宿信息（2晚连住 ¥436 · 均价 ¥218/晚）</h2>
-        <div class="grid-2">
-          <div class="mini-box" style="border-color:#9ae6b4; background:#f4fbf6;">
-            <h3 style="color:#276749;">✅ 锦江之星酒店(郑州高铁东站郑东万象城店)</h3>
-            <p><strong>详细地址：</strong>郑州市金水区农业南路 106 号（2024 年新装修 · 飞猪 <strong>4.8 分</strong> · 高德 <strong>4.7 分</strong>）<br>
-            <strong>已定价格：</strong>12.31 + 1.1 共 2 晚 <strong>¥436</strong>（白金卡享<strong>免费双早</strong>，12.30 12:00前可免费取消！）<br>
-            <strong>地铁接驳：</strong>步行 <strong>370 米（约 5 分钟）</strong>到地铁 1 号线「农业南路站 C 口」，坐 <strong>2 站（约 6 分钟）</strong>直达郑州东站；紧邻郑东万象城，吃喝逛极方便。</p>
-            <a class="amap-link" href="https://uri.amap.com/marker?position=113.755178,34.762482&name=%E9%94%A6%E6%B1%9F%E4%B9%8B%E6%98%9F%28%E9%83%91%E5%B7%9E%E9%AB%98%E9%93%81%E4%B8%9C%E7%AB%99%E9%83%91%E4%B8%9C%E4%B8%87%E8%B1%A1%E5%9F%8E%E5%BA%97%29&src=trip&callnative=1" target="_blank" rel="noopener">📍 高德地图导航酒店</a>
-            <a class="amap-link" href="https://uri.amap.com/navigation?from=113.755178,34.762482,%E9%94%A6%E6%B1%9F%E4%B9%8B%E6%98%9F&to=113.779558,34.759081,%E9%83%91%E5%B7%9E%E4%B8%9C%E7%AB%99&mode=bus&src=trip&callnative=1" target="_blank" rel="noopener">🚇 高德：酒店→郑州东站</a>
+      <div class="card stay">
+        <h2>
+          <span>锦江之星酒店<b>（郑州高铁东站郑东万象城店）</b></span>
+          <span class="stay-price">✓ 已订 2 晚 · ¥436（¥218/晚）</span>
+        </h2>
+        <div class="stay-grid">
+          <div>
+            <dl aria-label="预订信息">
+              <dt>住宿</dt><dd>12.31 入住 → 1.2 退房 · 白金卡含双早</dd>
+              <dt>取消</dt><dd><strong>12.30 12:00 前免费取消</strong></dd>
+              <dt>房间</dt><dd>提前致电备注高层内侧房，不临农业南路</dd>
+              <dt>地址</dt><dd>郑州市金水区农业南路 106 号<br>紧邻郑东万象城</dd>
+              <dt>酒店</dt><dd>2024 年装修 · 飞猪 4.8 分 · 高德 4.7 分</dd>
+            </dl>
+            <div class="stay-links">
+              <a class="amap-link" href="https://uri.amap.com/marker?position=113.755178,34.762482&name=%E9%94%A6%E6%B1%9F%E4%B9%8B%E6%98%9F%28%E9%83%91%E5%B7%9E%E9%AB%98%E9%93%81%E4%B8%9C%E7%AB%99%E9%83%91%E4%B8%9C%E4%B8%87%E8%B1%A1%E5%9F%8E%E5%BA%97%29&src=trip&callnative=1" target="_blank" rel="noopener">📍 高德导航到酒店</a>
+              <a class="amap-link" href="https://uri.amap.com/navigation?from=113.755178,34.762482,%E9%94%A6%E6%B1%9F%E4%B9%8B%E6%98%9F&to=113.779558,34.759081,%E9%83%91%E5%B7%9E%E4%B8%9C%E7%AB%99&mode=bus&src=trip&callnative=1" target="_blank" rel="noopener">🚇 酒店 → 郑州东站</a>
+            </div>
           </div>
-          <div class="mini-box">
-            <h3>💡 入住前小贴士</h3>
-            <p>• <strong>提前致电备注</strong>：请前台安排<strong>高楼层、不临农业南路主干道</strong>的内侧安静房。<br>
-            • <strong>去东站别步行（注意单向免安检！）</strong>：步行到东站 2.57 km 需 40 分钟，一律坐 1 号线（2 站 6 分钟）。⚠️ <strong>高铁出站转地铁走 E/D 口免安检；反过来坐地铁进高铁站仍需重新过铁路安检</strong>，务必提前 40–50 分钟到站！<br>
-            • <strong>郑州东站检票口规律</strong>：1–15 号靠西广场，15–32 号靠东广场。</p>
+          <div class="transfer">
+            <div class="metro" role="img" aria-label="酒店步行 370 米约 5 分钟到农业南路站 C 口，乘地铁 1 号线 2 站约 6 分钟到郑州东站">
+              <b>酒店</b>
+              <span class="walk">步行 370 米<b>约 5 分钟</b></span>
+              <b>农业南路站<br>C 口</b>
+              <span>1 号线 · 2 站<b>约 6 分钟</b></span>
+              <b>郑州东站</b>
+            </div>
+            <dl aria-label="郑州东站换乘">
+              <dt>抵郑</dt><dd>高铁 → 地铁 · 走 E/D 口免二次安检</dd>
+              <dt>离郑</dt><dd>地铁 → 高铁 · 需铁路安检<br><strong>提前 40–50 分钟到郑州东站</strong></dd>
+              <dt>检票口</dt><dd>西广场 1–15 号 · 东广场 15–32 号</dd>
+              <dt>步行</dt><dd>全程 2.57 公里约 40 分钟，推荐地铁</dd>
+            </dl>
           </div>
         </div>
       </div>
