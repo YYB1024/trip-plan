@@ -254,121 +254,133 @@
       font-weight: 600;
       white-space: nowrap;
     }
-    .timeline {
-      position: relative;
-      padding-left: 18px;
-      border-left: 2px solid #e6d7c8;
-      margin-left: 6px;
-    }
-    .stop {
-      position: relative;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
-    }
-    .stop::before {
-      content: "";
-      position: absolute;
-      left: -25px;
-      top: 18px;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid var(--bg);
-    }
-    .stop-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 6px;
-      margin-bottom: 6px;
-    }
-    .stop-time {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-    .stop-title {
-      font-size: 16px;
-      font-weight: 700;
-    }
-    .stop-meta {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .stop-body {
-      font-size: 13.8px;
-      margin: 0;
-    }
-    .departure dl {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      margin: 10px 0 0;
-      font-size: 13.5px;
-    }
-    .departure dt {
-      color: var(--teal);
-      font-weight: 700;
+    /* 每日行程 */
+    .trip-day {
+      --tone: #98401f;
+      --wash: #fff2e6;
+      --sky: #aa482b;
+      --horizon: #e88a41;
+      font-size: 14px;
+      line-height: 1.55;
       font-variant-numeric: tabular-nums;
-      padding-right: 15px;
     }
-    .departure dd {
-      position: relative;
-      margin: 0;
-      padding: 0 0 8px 15px;
-    }
-    .departure dd:not(:last-child)::before {
-      content: "";
-      position: absolute;
-      top: 11px;
-      bottom: -11px;
-      left: 0;
-      border-left: 2px solid #b8dce0;
-    }
-    .departure dd::after {
-      content: "";
-      position: absolute;
-      top: 7px;
-      left: -3px;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--teal);
-    }
-    .departure dd:last-child { padding-bottom: 0; }
-    .departure small { display: block; font-size: 12.5px; color: var(--muted); }
-    .transit {
-      display: inline-flex;
+    #tab-day2 { --tone: #88304a; --wash: #fff0f2; --sky: #822f4d; --horizon: #cf5c50; }
+    #tab-day3 { --tone: #16635f; --wash: #e6f5f1; --sky: #176165; --horizon: #499c8b; }
+    .day-cover {
+      display: flex;
       align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(110deg, var(--sky) 24%, var(--horizon));
+      border-radius: 15px 15px 0 0;
+      padding: 0 0 0 22px;
+      color: white;
+      overflow: hidden;
+    }
+    .day-cover h2 { margin: 2px 0 0; font-size: 23px; letter-spacing: .03em; }
+    .day-cover small { font-size: 13px; font-weight: 600; letter-spacing: .06em; }
+    .day-cover svg { width: 250px; max-width: 40%; align-self: end; }
+    .day-cover > div { padding: 16px 0; }
+    .day-focus {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 24px;
+      padding: 14px 20px;
+      background: var(--wash);
+      border-radius: 0 0 15px 15px;
+      margin-bottom: 14px;
+    }
+    .day-focus strong span { white-space: nowrap; }
+    .day-focus strong { display: block; color: var(--tone); font-size: 15px; margin-bottom: 3px; }
+    .day-focus > div:last-child { border-left: 1px solid #0002; padding-left: 18px; }
+    .day-columns { display: grid; grid-template-columns: 1.08fr 1fr; grid-template-rows: auto 1fr; gap: 14px; align-items: start; }
+    .trip-day .card { margin: 0; padding: 16px; min-width: 0; }
+    .trip-day h3 { margin: 0; font-size: 16px; }
+    .day-path { margin: 12px 0 0; }
+    .day-path > div { display: grid; grid-template-columns: 4em 1fr; gap: 13px; }
+    .day-path dt { color: var(--tone); font-weight: 700; text-align: right; }
+    .day-path dd { position: relative; margin: 0; padding: 0 0 13px 16px; }
+    .day-path dd::before {
+      content: "";
+      position: absolute;
+      top: .45em;
+      left: -4px;
+      border-radius: 50%;
+      border: 2px solid var(--tone);
+      background: white;
+      width: 6px;
+      height: 6px;
+    }
+    .day-path > div:not(:last-child) dd::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: calc(.45em + 10px);
+      bottom: -.45em;
+      border-left: 2px solid var(--border);
+    }
+    .day-path > div:last-child dd { padding-bottom: 0; }
+    .day-path dd > b { display: block; }
+    .day-path p, .trip-day details p { margin: 3px 0; font-size: 13px; color: #4b535d; }
+    .trip-day details { border-top: 1px solid var(--border); }
+    .trip-day summary { cursor: pointer; color: var(--tone); font-weight: 600; padding: 9px 0; }
+    .trip-day details p { margin: 0 0 9px; }
+    .trip-day .day-path details { border: 0; }
+    .trip-day .day-path summary { padding: 4px 0; font-size: 13px; }
+    .trip-day .day-path details p { margin-bottom: 4px; }
+    .trip-day .amap-link { margin: 5px 4px 0 0; padding: 5px 9px; }
+    .trip-day .amap-link::before { content: "↗"; font-size: 14px; line-height: 1; }
+    .day-return { background: var(--wash); border-radius: 10px; grid-area: 2 / 1; padding: 14px 16px; }
+    .day-return h3 { color: var(--tone); font-size: 15px; }
+    .day-return p { margin: 5px 0 0; font-size: 13px; }
+    .train-list { margin: 8px 0 0; border-block: 1px solid #0002; padding: 5px 0; }
+    .train-list div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 3px 8px; padding: 3px 0; }
+    .train-list dd { margin: 0; }
+    .route-options {
+      display: flex;
+      border: 0;
       gap: 6px;
-      margin: -4px 0 12px 2px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--teal-soft);
-      color: var(--teal);
-      font-size: 12.5px;
-      font-weight: 600;
+      padding: 0;
+      margin: 0 0 14px;
+      min-width: 0;
     }
-    details.planb {
-      background: #f7f9fa;
-      border: 1px dashed #b9cdd0;
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-top: 8px;
-      font-size: 13.5px;
-    }
-    details.planb summary {
+    .route-options button {
+      flex: 1;
       cursor: pointer;
+      font: inherit;
       font-weight: 600;
-      color: var(--teal);
+      color: var(--tone);
+      border: 1px solid #b5d4d0;
+      background: white;
+      padding: 9px 4px;
+      border-radius: 10px;
+    }
+    .route-options button[aria-pressed="true"] { color: white; background: var(--tone); border-color: var(--tone); }
+    .route-options button[aria-pressed="true"]::before { content: "✓ "; }
+    @media screen {
+      #tab-day3.direct .museum-only, #tab-day3:not(.direct) .direct-only { display: none; }
+      #tab-day3.direct .day-columns { grid-template-columns: 1fr; }
+    }
+    @media screen and (max-width: 760px) {
+      .day-columns, .day-focus { grid-template-columns: 1fr; }
+      .day-focus { padding: 12px 15px; gap: 9px; font-size: 13px; }
+      .day-focus > div:last-child { border: 0; border-top: 1px solid #0002; padding: 9px 0 0; }
+      .day-cover { padding-left: 15px; }
+      .day-cover > div { padding: 12px 0; }
+      .day-cover svg { max-width: 38%; }
+      .day-cover h2 { font-size: 18px; }
+      .day-cover small { font-size: 12px; }
+      .trip-day .card { padding: 13px; }
+      .day-path > div { grid-template-columns: 3.25em 1fr; gap: 10px; }
+      .day-path dd { padding-left: 12px; }
+    }
+    .day-columns > aside { grid-area: 1 / 2 / 3 / 3; }
+    .day-cover > div, .day-focus, .day-path dd, .day-return { text-wrap: pretty; }
+    @media screen and (max-width: 760px) {
+      .day-columns { grid-template-rows: auto; }
+      .day-columns > aside, .day-return { grid-area: auto; }
+      .day-return { order: 1; }
+      .trip-day .park-map-wrap { margin-inline: -8px; }
+      .trip-day .park-map-head { margin-inline: 8px; }
     }
     .check-header {
       display: flex;
@@ -436,61 +448,13 @@
       text-decoration: none;
     }
     .amap-link:hover { background: #d6ecf4; }
-    .inpark-box {
-      margin-top: 12px;
-      background: #faf7f2;
-      border: 1px solid #e7dfd3;
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-    .inpark-box h3 {
-      margin: 0 0 8px;
-      font-size: 14.5px;
-      color: var(--ink);
-    }
-    .inpark-step {
-      position: relative;
-      padding: 6px 0 6px 14px;
-      border-left: 2px solid #dfcbb8;
-      margin-left: 4px;
-      font-size: 13.5px;
-      line-height: 1.6;
-    }
-    .inpark-step::before {
-      content: "";
-      position: absolute;
-      left: -5px;
-      top: 13px;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-    .inpark-step strong { color: var(--ink); }
-    .inpark-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 4px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      margin-right: 5px;
-    }
-    .park-map-wrap {
-      margin-top: 12px;
-      background: linear-gradient(180deg, #fffdf9 0%, #f8f3eb 100%);
-      border: 1px solid #e7dfd3;
-      border-radius: 14px;
-      padding: 12px 10px 10px;
-    }
     .park-map-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 6px;
-      margin: 0 4px 8px;
+      margin: 0 0 5px;
     }
     .park-map-head h3 {
       margin: 0;
@@ -515,7 +479,7 @@
       background: #fff;
       color: var(--muted);
       font-size: 11.5px;
-      padding: 2px 8px;
+      padding: 5px 10px;
       border-radius: 999px;
       cursor: pointer;
     }
@@ -533,16 +497,16 @@
       from { stroke-dashoffset: 36; }
       to { stroke-dashoffset: 0; }
     }
-    @keyframes nodePulse {
-      0%, 100% { opacity: 0.45; transform: scale(1); }
-      50% { opacity: 0.1; transform: scale(1.22); }
-    }
     .flow-path {
       stroke-dasharray: 8 6;
       animation: parkDashFlow 1.4s linear infinite;
     }
     .park-node { cursor: pointer; transition: opacity 0.15s ease; }
-    .park-node:hover { opacity: 0.92; }
+    .park-node:hover .node-card, .park-node:focus-visible .node-card { stroke: var(--tone); stroke-width: 2.5; }
+    @media (prefers-reduced-motion: reduce) {
+      .flow-path { animation: none; }
+      .park-svg > circle { display: none; }
+    }
     .park-node .node-card {
       fill: #ffffff;
       stroke-width: 1.6;
@@ -557,7 +521,7 @@
     .park-node.checked .node-circle { fill: #2f855a !important; }
     .park-node.checked .check-badge { opacity: 1; }
     .park-map-tip {
-      margin: 6px 0 0;
+      margin: 0 0 10px;
       text-align: center;
       font-size: 12px;
       color: var(--muted);
@@ -606,16 +570,6 @@
       height: 100%;
       border-radius: 999px;
       background: var(--accent);
-    }
-    .food-tag {
-      display: inline-block;
-      font-size: 11.5px;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: #eef7ee;
-      color: #276749;
-      font-weight: 600;
-      margin-left: 4px;
     }
     .footer-note {
       font-size: 12.5px;
@@ -805,21 +759,6 @@
       }
       tbody td br { content: " "; }
 
-      .timeline { padding-left: 14px; margin-left: 4px; }
-      .stop { padding: 12px; margin-bottom: 10px; }
-      .stop::before { left: -21px; top: 15px; width: 10px; height: 10px; }
-      .stop-head { flex-direction: column; align-items: flex-start; gap: 4px; }
-      .stop-title { font-size: 15px; line-height: 1.35; }
-      .stop-meta { font-size: 12px; }
-      .stop-body { font-size: 13.5px; }
-      .transit {
-        display: block;
-        margin: -2px 0 10px 0;
-        padding: 7px 11px;
-        border-radius: 10px;
-        font-size: 12.5px;
-        line-height: 1.5;
-      }
       .toggle-row { gap: 8px; }
       .bar-label {
         flex-wrap: wrap;
@@ -852,7 +791,21 @@
       body { background: #fff; }
       .tabs, .seg, .back-top, .hero-actions { display: none !important; }
       .panel { display: block !important; }
-      .card, .stop { box-shadow: none; break-inside: avoid; }
+      .card { box-shadow: none; break-inside: avoid; }
+      .trip-day { break-before: page; }
+      .trip-day .card { break-inside: auto; padding: 10px; }
+      .trip-day .amap-link { display: none; }
+      .trip-day .day-path dd { padding-bottom: 7px; }
+      .trip-day .day-cover > div, .trip-day summary { padding-block: 4px; }
+      .trip-day .day-focus, .trip-day .day-return { padding: 9px 12px; }
+      .trip-day .day-focus { margin-bottom: 8px; }
+      .trip-day .day-columns { gap: 8px; }
+      .trip-day .direct-only h3 { margin-top: 10px; }
+      .trip-day .day-path { margin-top: 6px; }
+      .day-cover { background: none; color: var(--ink); padding: 0; }
+      .direct-note, .day-cover svg, .route-options, .park-reset, .park-map-tip { display: none; }
+      .day-path > div, .day-return, .park-map-wrap { break-inside: avoid; }
+      .day-columns { grid-template-columns: 1.08fr 1fr; }
     }
   </style>
 </head>
@@ -1189,421 +1142,405 @@
     </section>
 
     <!-- Day 1 -->
-    <section id="tab-day1" class="panel">
-      <div class="card">
-        <h2>Day 1（12月31日 周四）｜西安出发 → 郑州方特跨年（至 0:00）</h2>
-        <div class="timeline">
-          <div class="stop departure">
-            <div class="stop-head">
-              <span class="stop-title">金光门 → 西安北站</span>
-              <span class="stop-time">06:05 出发 · 换乘 1 次</span>
-            </div>
-            <dl aria-label="12 月 31 日早晨出发计划">
-              <dt>05:40</dt><dd>起床，核对两人身份证原件和行李</dd>
-              <dt>06:05</dt><dd><strong>出门去金光门站</strong><small>步行和进站预留 10–15 分钟</small></dd>
-              <dt>约 06:20</dt><dd><strong>金光门 · 8 号线内环</strong><small>下一站土门，坐 9 站</small></dd>
-              <dt>约 06:45</dt><dd><strong>青少年中心 · 换 2 号线</strong><small>往草滩方向坐 5 站</small></dd>
-              <dt>约 07:10</dt><dd><strong>西安北站</strong>下车，过铁路安检</dd>
-              <dt>07:30</dt><dd>进候车厅，看大屏核对检票口</dd>
-              <dt>08:00</dt><dd>吃完早餐，到检票口等候</dd>
-            </dl>
-          </div>
-
-          <div class="stop">
-            <div class="stop-head">
-              <span class="stop-title">T2238 · 西安北 → 郑州东</span>
-              <span class="stop-time">08:20 – 10:06</span>
-            </div>
-            <div class="stop-meta">✅ 已购 · 1 小时 46 分 · 二等座 ¥243/人 · 两人实付 ¥486</div>
-          </div>
-
-          <div class="stop">
-            <div class="stop-head">
-              <span class="stop-title">郑州东站 → 锦江之星寄存行李</span>
-              <span class="stop-time">10:06 – 11:30</span>
-            </div>
-            <p class="stop-body">抵达郑州东站后坐<strong>地铁 1 号线 2 站（约 6 分钟）至「农业南路站 C 口」</strong>，步行 370 米即到已定好的<strong>锦江之星（郑东万象城店）</strong>。若房间还没准备好，先在前台寄存行李。</p>
-          </div>
-
-          <div class="stop">
-            <div class="stop-head">
-              <span class="stop-title">本地平价热乎午饭 → 12:45 舒服早进出发</span>
-              <span class="stop-time">11:30 – 12:45</span>
-            </div>
-            <div class="stop-meta">人均 ¥38 <span class="food-tag">清鲜不辣 · 零网红溢价</span></div>
-            <p class="stop-body">推荐距酒店仅 1.8km（打车 6 分钟）的<strong>萧记三鲜烩面（心怡路店 · 高德 4.5 分）</strong>，海参/鱿鱼/鸡丝清汤鲜甜完全不辣；或就在酒店旁<strong>郑东万象城</strong>快吃热汤面。穿好防风羽绒服、贴暖宝宝、灌满热水，<strong>12:45 出发趁白天暖和+人少早进园</strong>！（若当天大风降温/来迟，则回房午休到 15:00 改用 ¥119 夜场票 16:00 进园）</p>
-            <a class="amap-link" href="https://uri.amap.com/navigation?from=113.755178,34.762482,%E9%94%A6%E6%B1%9F%E4%B9%8B%E6%98%9F&to=113.771085,34.772253,%E8%90%A7%E8%AE%B0%E4%B8%89%E9%B2%9C%E7%83%A9%E9%9D%A2%28%E5%BF%83%E6%80%A1%E8%B7%AF%E5%BA%97%29&mode=car&src=trip&callnative=1" target="_blank" rel="noopener">🍜 高德：萧记三鲜烩面(心怡路店)</a>
-            <a class="amap-link" href="https://uri.amap.com/navigation?from=113.755178,34.762482,%E9%94%A6%E6%B1%9F%E4%B9%8B%E6%98%9F&to=113.764341,34.765592,%E9%83%91%E5%B7%9E%E9%83%91%E4%B8%9C%E4%B8%87%E8%B1%A1%E5%9F%8E&mode=walk&src=trip&callnative=1" target="_blank" rel="noopener">🚶 高德：郑东万象城</a>
-          </div>
-          <div class="transit">🚇 12:45 农业南路站坐 1 号线（2 站 6m）→ 郑州东站换 8 号线（8 站 22m）→ 绿博园站 C/D 口步行 669m（10m）约 13:30 前直达方特检票口！</div>
-
-          <div class="stop">
-            <div class="stop-head">
-              <span class="stop-title">郑州方特欢乐世界 · 跨年狂欢（先外后内）</span>
-              <span class="stop-time">13:30 – 00:00（夜场版 16:00 – 00:00）</span>
-            </div>
-            <div class="stop-meta">✅ 抖音双保险已买（日夜 ¥187 + 夜场 ¥119 · 免预约随时退）· 官方已官宣 12.31 延时至 0:00！· ⚠️ 入园刷证前先退掉不用的那单防误核销</div>
-            <p class="stop-body">
-              入园第一步先打开<strong>「方特旅游」App</strong> 看实时排队时间与演出表（凭本人身份证原件+人脸核验，仅可入园 1 次）。
-            </p>
-            <div class="park-map-wrap">
-              <div class="park-map-head">
-                <h3>🗺️ 方特跨年动态打卡路线图（先外后内）</h3>
-                <div class="park-map-tools">
-                  <span class="park-stat" id="stat-fangte">已打卡 0 / 5 站</span>
-                  <button class="park-reset" type="button" onclick="resetPark('fangte')">重置</button>
-                </div>
+    <section id="tab-day1" class="panel trip-day">
+      <header class="day-cover">
+        <div><small>DAY 1　12.31 周四</small><h2>郑州 · 方特跨年</h2></div>
+        <svg viewBox="0 0 250 96" fill="none" stroke="#fff1c9" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="143" cy="66" r="54" fill="#ffdc92" fill-opacity=".26" stroke="none"/>
+          <path d="M4 90Q45 64 86 81T169 78T254 80V99H4" fill="#632844" fill-opacity=".34" stroke="none"/>
+          <path d="M92 98V60H110V74H124V51H136V30H151V51H163V74H177V60H195V98M87 60L101 34L115 60ZM129 30L143 6L158 30ZM172 60L186 34L200 60ZM143 7V1L155 4L143 6M134 97V85Q143 66 153 85V97M101 69V77M186 69V77M143 39V45"/>
+          <path d="M49 13V3M49 41V51M35 27H25M63 27H73M39 17L32 10M59 17L66 10M39 37L32 44M59 37L66 44M220 23V14M220 37V46M213 30H204M227 30H236M215 25L209 19M225 35L231 41M215 35L209 41M225 25L231 19" stroke-linecap="round"/>
+          <path d="M20 58l2 6 6 2-6 2-2 6-2-6-6-2 6-2ZM81 20l2 4 4 2-4 2-2 4-2-4-4-2 4-2Z" fill="#fff1c9"/>
+        </svg>
+      </header>
+      <div class="day-focus">
+        <div><strong>刷证前，先在抖音退掉不用的票</strong>两票已购。身份证原件＋刷脸，限入园一次。</div>
+        <div><strong>日夜票 ¥187　或　夜场票 ¥119</strong>晴好 13:30 入园。降温或晚到，改 16:00 夜场。</div>
+      </div>
+      <div class="day-columns">
+        <article class="card">
+          <h3>西安北 → 郑州东 → 方特欢乐世界</h3>
+          <dl class="day-path">
+            <div><dt>05:40</dt><dd>起床，带好两人身份证原件和行李</dd></div>
+            <div><dt>06:05</dt><dd><b>出门去金光门站</b>
+              <p>步行进站 10–15 分钟。8 号线内环 → 青少年中心换 2 号线往草滩。</p>
+              <details><summary>换乘时间与铁路安检</summary>
+                <p>约 06:20 上车，下一站土门。坐 9 站，约 06:45 在青少年中心（原市图书馆）换乘，再坐 5 站。</p>
+                <p>约 07:10 到西安北站，过铁路安检。看大屏核对检票口，再吃早餐。</p>
+              </details>
+            </dd></div>
+            <div><dt>08:20</dt><dd><b>T2238 已购 · 10:06 抵郑州东</b>
+              <p>07:30 进候车厅，08:00 到检票口。<br>二等座 ¥243 × 2，实付 ¥486。</p>
+            </dd></div>
+            <div><dt>10:06</dt><dd><b>锦江之星 · 入住或寄存行李</b>
+              <p>东站 E/D 口转地铁可免二次安检，按现场指引走。1 号线 2 站到农业南路，C 口步行 370 米。</p>
+            </dd></div>
+            <div><dt>11:30</dt><dd><b>午饭 · 萧记三鲜烩面或万象城</b>
+              <p>约 ¥38/人。备羽绒服、暖贴、热水和零食。</p>
+              <a class="amap-link" href="https://uri.amap.com/navigation?from=113.755178,34.762482,%E9%94%A6%E6%B1%9F%E4%B9%8B%E6%98%9F&to=113.771085,34.772253,%E8%90%A7%E8%AE%B0%E4%B8%89%E9%B2%9C%E7%83%A9%E9%9D%A2%28%E5%BF%83%E6%80%A1%E8%B7%AF%E5%BA%97%29&mode=car&src=trip&callnative=1" target="_blank" rel="noopener">萧记 · 心怡路店</a> <a class="amap-link" href="https://uri.amap.com/navigation?from=113.755178,34.762482,%E9%94%A6%E6%B1%9F%E4%B9%8B%E6%98%9F&to=113.764341,34.765592,%E9%83%91%E5%B7%9E%E9%83%91%E4%B8%9C%E4%B8%87%E8%B1%A1%E5%9F%8E&mode=walk&src=trip&callnative=1" target="_blank" rel="noopener">郑东万象城</a>
+            </dd></div>
+            <div><dt>12:45</dt><dd><b>日场出发 · 预计 13:30 到方特</b>
+              <p>农业南路 1 号线 → 郑州东换 8 号线（8 站）→ 绿博园 C/D 口，步行约 670 米。</p>
+              <a class="amap-link" href="https://uri.amap.com/navigation?from=113.755178,34.762482,%E9%94%A6%E6%B1%9F%E4%B9%8B%E6%98%9F&to=113.932376,34.767309,%E9%83%91%E5%B7%9E%E6%96%B9%E7%89%B9%E6%AC%A2%E4%B9%90%E4%B8%96%E7%95%8C&mode=bus&src=trip&callnative=1" target="_blank" rel="noopener">酒店 → 方特</a>
+            </dd></div>
+          </dl>
+        </article>
+        <section class="day-return">
+          <h3>00:00 散场 · 先查 8 号线是否延时</h3>
+          <p>查清末班和换乘。赶不上就往绿博园站或主路走 500–800 米再叫车，避开正门。车程约 40 分钟，另留堵车时间。</p>
+          <a class="amap-link" href="https://uri.amap.com/navigation?from=113.932376,34.767309,%E9%83%91%E5%B7%9E%E6%96%B9%E7%89%B9%E6%AC%A2%E4%B9%90%E4%B8%96%E7%95%8C&to=113.755178,34.762482,%E9%94%A6%E6%B1%9F%E4%B9%8B%E6%98%9F&mode=car&src=trip&callnative=1" target="_blank" rel="noopener">方特 → 酒店</a>
+        </section>
+        <aside class="card">
+          <div class="park-map-wrap">
+            <div class="park-map-head">
+              <h3>方特 · 先室外后室内</h3>
+              <div class="park-map-tools">
+                <span class="park-stat" id="stat-fangte">已打卡 0 / 5 站</span>
+                <button class="park-reset" type="button" onclick="resetPark('fangte')">重置</button>
               </div>
-              <svg class="park-svg" viewBox="0 0 360 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="郑州方特欢乐世界动态游玩打卡路线图">
-                <defs>
-                  <filter id="p-sh" x="-8%" y="-8%" width="116%" height="122%">
-                    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1f2428" flood-opacity="0.08"/>
-                  </filter>
-                </defs>
-                <path d="M 64 52 C 64 93, 296 93, 296 134 C 296 175, 64 175, 64 216 C 64 257, 296 257, 296 298 C 296 339, 64 339, 64 380" fill="none" stroke="#f0d7c4" stroke-width="6" stroke-linecap="round"/>
-                <path id="path-fangte" class="flow-path" d="M 64 52 C 64 93, 296 93, 296 134 C 296 175, 64 175, 64 216 C 64 257, 296 257, 296 298 C 296 339, 64 339, 64 380" fill="none" stroke="#c85a27" stroke-width="3" stroke-linecap="round"/>
-                <circle r="6" fill="#ff7a2f" stroke="#fff" stroke-width="2">
-                  <animateMotion dur="7s" repeatCount="indefinite" path="M 64 52 C 64 93, 296 93, 296 134 C 296 175, 64 175, 64 216 C 64 257, 296 257, 296 298 C 296 339, 64 339, 64 380"/>
-                </circle>
+            </div>
+            <svg class="park-svg" viewBox="0 0 360 440" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="郑州方特欢乐世界动态游玩打卡路线图">
+              <defs>
+                <filter id="p-sh" x="-8%" y="-8%" width="116%" height="122%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1f2428" flood-opacity="0.08"/>
+                </filter>
+              </defs>
+              <path d="M 64 52 C 64 93, 296 93, 296 134 C 296 175, 64 175, 64 216 C 64 257, 296 257, 296 298 C 296 339, 64 339, 64 380" fill="none" stroke="#f0d7c4" stroke-width="6" stroke-linecap="round"/>
+              <path id="path-fangte" class="flow-path" d="M 64 52 C 64 93, 296 93, 296 134 C 296 175, 64 175, 64 216 C 64 257, 296 257, 296 298 C 296 339, 64 339, 64 380" fill="none" stroke="#c85a27" stroke-width="3" stroke-linecap="round"/>
+              <circle r="6" fill="#ff7a2f" stroke="#fff" stroke-width="2">
+                <animateMotion dur="7s" repeatCount="indefinite" path="M 64 52 C 64 93, 296 93, 296 134 C 296 175, 64 175, 64 216 C 64 257, 296 257, 296 298 C 296 339, 64 339, 64 380"/>
+              </circle>
 
-                <!-- 1 -->
-                <g class="park-node" data-park="fangte" data-step="ft1" filter="url(#p-sh)">
-                  <rect class="node-card" x="102" y="21" width="244" height="62" rx="12" stroke="#e4b898"/>
-                  <circle class="node-circle" cx="64" cy="52" r="20" fill="#c85a27"/>
-                  <text x="64" y="57" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">1</text>
-                  <text x="114" y="42" font-size="13" font-weight="700" fill="#1f2428">🎫 13:30 检票入园</text>
-                  <text x="114" y="62" font-size="11" fill="#646c75">刷本人身份证+人脸 · 开方特App看排队</text>
-                  <text class="check-badge" x="336" y="41" font-size="11" font-weight="700" fill="#2f855a" text-anchor="end">✓ 已打卡</text>
-                </g>
-                <!-- 2 -->
-                <g class="park-node" data-park="fangte" data-step="ft2" filter="url(#p-sh)">
-                  <rect class="node-card" x="14" y="103" width="244" height="62" rx="12" stroke="#e4b898"/>
-                  <circle class="node-circle" cx="296" cy="134" r="20" fill="#c85a27"/>
-                  <text x="296" y="139" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">2</text>
-                  <text x="26" y="124" font-size="13" font-weight="700" fill="#1f2428">🎢 13:30–16:30 室外刺激区</text>
-                  <text x="26" y="144" font-size="11" fill="#646c75">暴风眼→极地快车→大摆锤→空中飞舞</text>
-                  <text class="check-badge" x="248" y="123" font-size="11" font-weight="700" fill="#2f855a" text-anchor="end">✓ 已打卡</text>
-                </g>
-                <!-- 3 -->
-                <g class="park-node" data-park="fangte" data-step="ft3" filter="url(#p-sh)">
-                  <rect class="node-card" x="102" y="185" width="244" height="62" rx="12" stroke="#d99464"/>
-                  <circle class="node-circle" cx="64" cy="216" r="20" fill="#b85d2b"/>
-                  <text x="64" y="221" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">3</text>
-                  <text x="114" y="206" font-size="13" font-weight="700" fill="#1f2428">🏠 16:30–19:30 温暖室内王牌</text>
-                  <text x="114" y="226" font-size="11" fill="#646c75">恐龙危机→飞越极限→聊斋→海螺湾</text>
-                  <text class="check-badge" x="336" y="205" font-size="11" font-weight="700" fill="#2f855a" text-anchor="end">✓ 已打卡</text>
-                </g>
-                <!-- 4 -->
-                <g class="park-node" data-park="fangte" data-step="ft4" filter="url(#p-sh)">
-                  <rect class="node-card" x="14" y="267" width="244" height="62" rx="12" stroke="#d99464"/>
-                  <circle class="node-circle" cx="296" cy="298" r="20" fill="#b85d2b"/>
-                  <text x="296" y="303" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">4</text>
-                  <text x="26" y="288" font-size="13" font-weight="700" fill="#1f2428">🍔 19:30–20:30 热餐+NPC互动</text>
-                  <text x="26" y="308" font-size="11" fill="#646c75">德克士/米线回血 · 玩欢乐钞换礼品</text>
-                  <text class="check-badge" x="248" y="287" font-size="11" font-weight="700" fill="#2f855a" text-anchor="end">✓ 已打卡</text>
-                </g>
-                <!-- 5 -->
-                <g class="park-node" data-park="fangte" data-step="ft5" filter="url(#p-sh)">
-                  <rect class="node-card" x="102" y="349" width="244" height="62" rx="12" stroke="#c85a27"/>
-                  <circle class="node-circle" cx="64" cy="380" r="20" fill="#25293e"/>
-                  <text x="64" y="385" font-size="14" font-weight="800" fill="#f6c478" text-anchor="middle">5</text>
-                  <text x="114" y="370" font-size="13" font-weight="700" fill="#1f2428">🎆 20:30–00:00 城堡跨年</text>
-                  <text x="114" y="390" font-size="11" fill="#646c75">花车巡游·飘雪·零点倒计时→避堵打车</text>
-                  <text class="check-badge" x="336" y="369" font-size="11" font-weight="700" fill="#2f855a" text-anchor="end">✓ 已打卡</text>
-                </g>
-              </svg>
-              <p class="park-map-tip">👆 玩完一站直接点卡片打卡变绿（自动保存在手机本地）</p>
-            </div>
-            <div class="inpark-box">
-              <h3>🎯 园内零回头游玩顺序（冬季跨年「先外后内」版）</h3>
-              <div class="inpark-step"><span class="inpark-tag">13:30–16:30</span><strong>趁白天暖和+人少，先刷室外刺激项：</strong>重度刺激连刷<strong>《暴风眼》→《极地快车》→《大摆锤》→《空中飞舞》</strong>；中度顺玩<strong>《高空飞翔》《唐古拉雪山》《海盗船》</strong> + 趁白天光线拍城堡/冰雪街区（涉水项《逃出恐龙岛》冬季常停运，若偶开须自备雨衣）。</div>
-              <div class="inpark-step"><span class="inpark-tag">16:30–19:30</span><strong>天黑降温+夜场人潮进园，全转温暖室内王牌：</strong>进园右转线连刷<strong>《恐龙危机》</strong>（4D 沉浸逃亡）→ <strong>《飞越极限》</strong>（王牌悬空球幕）→ <strong>《聊斋》</strong>（高科技真人演艺，坐着回血）→ <strong>《海螺湾》/《宇宙小勇士》</strong>。</div>
-              <div class="inpark-step"><span class="inpark-tag">19:30–20:30</span><strong>热餐回血 + NPC 互动：</strong>园内德克士/米线出餐快（也可吃自备零食+保温杯热水），顺路找高颜值 NPC 玩「欢乐钞」互动小游戏换小礼品。</div>
-              <div class="inpark-step"><span class="inpark-tag">20:30–00:00</span><strong>跨年狂欢收官：</strong>花车巡游 + 飘雪街区 + 城堡大秀 + 特邀嘉宾（斯外戈/胡瀚文）+ 零点跨年倒计时！</div>
-            </div>
-            <a class="amap-link" href="https://uri.amap.com/navigation?from=113.755178,34.762482,%E9%94%A6%E6%B1%9F%E4%B9%8B%E6%98%9F&to=113.932376,34.767309,%E9%83%91%E5%B7%9E%E6%96%B9%E7%89%B9%E6%AC%A2%E4%B9%90%E4%B8%96%E7%95%8C&mode=bus&src=trip&callnative=1" target="_blank" rel="noopener">🚇 高德：酒店→方特地铁</a>
-            <a class="amap-link" href="https://uri.amap.com/navigation?from=113.932376,34.767309,%E9%83%91%E5%B7%9E%E6%96%B9%E7%89%B9%E6%AC%A2%E4%B9%90%E4%B8%96%E7%95%8C&to=113.755178,34.762482,%E9%94%A6%E6%B1%9F%E4%B9%8B%E6%98%9F&mode=car&src=trip&callnative=1" target="_blank" rel="noopener">🚗 高德：零点方特→回酒店打车</a>
+              <!-- 1 -->
+              <g class="park-node" tabindex="0" role="button" aria-label="1 · 13:30 日场 / 16:00 夜场，方特旅游 App 查开放项目、排队和演出" data-park="fangte" data-step="ft1" filter="url(#p-sh)">
+                <rect class="node-card" x="102" y="21" width="244" height="62" rx="12" stroke="#e4b898"/>
+                <circle class="node-circle" cx="64" cy="52" r="20" fill="#c85a27"/>
+                <text x="64" y="57" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">1</text>
+                <text x="114" y="42" font-size="13" font-weight="700" fill="#1f2428">13:30 日场 / 16:00 夜场</text>
+                <text x="114" y="62" font-size="11.5" fill="#4b535d">方特旅游 App 查开放项目、排队和演出</text>
+                <text class="check-badge" x="336" y="41" font-size="16" font-weight="700" fill="#2f855a" text-anchor="end">✓</text>
+              </g>
+              <!-- 2 -->
+              <g class="park-node" tabindex="0" role="button" aria-label="2 · 13:30–16:30 室外项目，暴风眼 → 极地快车 → 大摆锤 → 空中飞舞" data-park="fangte" data-step="ft2" filter="url(#p-sh)">
+                <rect class="node-card" x="14" y="103" width="244" height="62" rx="12" stroke="#e4b898"/>
+                <circle class="node-circle" cx="296" cy="134" r="20" fill="#c85a27"/>
+                <text x="296" y="139" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">2</text>
+                <text x="26" y="124" font-size="13" font-weight="700" fill="#1f2428">13:30–16:30 室外项目</text>
+                <text x="26" y="144" font-size="11.5" fill="#4b535d">暴风眼 → 极地快车 → 大摆锤 → 空中飞舞</text>
+                <text class="check-badge" x="248" y="123" font-size="16" font-weight="700" fill="#2f855a" text-anchor="end">✓</text>
+              </g>
+              <!-- 3 -->
+              <g class="park-node" tabindex="0" role="button" aria-label="3 · 16:30–19:30 转室内，恐龙危机 → 飞越极限 → 聊斋 → 海螺湾" data-park="fangte" data-step="ft3" filter="url(#p-sh)">
+                <rect class="node-card" x="102" y="185" width="244" height="62" rx="12" stroke="#d99464"/>
+                <circle class="node-circle" cx="64" cy="216" r="20" fill="#b85d2b"/>
+                <text x="64" y="221" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">3</text>
+                <text x="114" y="206" font-size="13" font-weight="700" fill="#1f2428">16:30–19:30 转室内</text>
+                <text x="114" y="226" font-size="11.5" fill="#4b535d">恐龙危机 → 飞越极限 → 聊斋 → 海螺湾</text>
+                <text class="check-badge" x="336" y="205" font-size="16" font-weight="700" fill="#2f855a" text-anchor="end">✓</text>
+              </g>
+              <!-- 4 -->
+              <g class="park-node" tabindex="0" role="button" aria-label="4 · 19:30–20:30 吃晚饭，热餐休息，找 NPC 玩欢乐钞换礼品" data-park="fangte" data-step="ft4" filter="url(#p-sh)">
+                <rect class="node-card" x="14" y="267" width="244" height="62" rx="12" stroke="#d99464"/>
+                <circle class="node-circle" cx="296" cy="298" r="20" fill="#b85d2b"/>
+                <text x="296" y="303" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">4</text>
+                <text x="26" y="288" font-size="13" font-weight="700" fill="#1f2428">19:30–20:30 吃晚饭</text>
+                <text x="26" y="308" font-size="11.5" fill="#4b535d">热餐休息，找 NPC 玩欢乐钞换礼品</text>
+                <text class="check-badge" x="248" y="287" font-size="16" font-weight="700" fill="#2f855a" text-anchor="end">✓</text>
+              </g>
+              <!-- 5 -->
+              <g class="park-node" tabindex="0" role="button" aria-label="5 · 20:30–00:00 城堡跨年，花车巡游 → 飘雪街区 → 城堡大秀与倒计时" data-park="fangte" data-step="ft5" filter="url(#p-sh)">
+                <rect class="node-card" x="102" y="349" width="244" height="62" rx="12" stroke="#c85a27"/>
+                <circle class="node-circle" cx="64" cy="380" r="20" fill="#25293e"/>
+                <text x="64" y="385" font-size="14" font-weight="800" fill="#f6c478" text-anchor="middle">5</text>
+                <text x="114" y="370" font-size="13" font-weight="700" fill="#1f2428">20:30–00:00 城堡跨年</text>
+                <text x="114" y="390" font-size="11.5" fill="#4b535d">花车巡游 → 飘雪街区 → 城堡大秀与倒计时</text>
+                <text class="check-badge" x="336" y="369" font-size="16" font-weight="700" fill="#2f855a" text-anchor="end">✓</text>
+              </g>
+            </svg>
+            <p class="park-map-tip">点站点打卡，进度保存在当前设备</p>
           </div>
-          <div class="transit">🚗 零点散场防堵秘籍：先查 8 号线是否延时；若打车<strong>千万别在正门口死等</strong>（必堵死），往绿博园站/主干道外走 500–800 米再叫车回锦江之星（实测 19.5 km · 约 40–43 分钟）</div>
-        </div>
-        <details class="planb">
-          <summary>🔄 Plan B：若 12.31 遇极端雨雪大风不想去户外乐园</summary>
-          <p style="margin:8px 0 0;">Day 1 下午轻松逛东区/二七老城吃老字号，晚上去免费又开阔的<strong>【如意湖 & 大玉米楼】</strong>看跨年灯光秀（距东站地铁仅 3 站），预算立省 200–500 元！</p>
-        </details>
+          <details><summary>怕刺激、遇停运或只玩夜场</summary>
+            <p>室外可换高空飞翔、唐古拉雪山或海盗船。逃出恐龙岛冬季可能停运，开放时备雨衣。</p>
+            <p>夜场可午休至 15:00 再出发，从室内项目开始，可加宇宙小勇士。晚饭选德克士或米线。巡游、飘雪与城堡演出按当天场次安排。</p>
+          </details>
+          <details><summary>雨雪大风 · 不去方特的备选</summary>
+            <p>先核对抖音订单退票条件。下午逛郑东万象城或二七老城，天气允许再到如意湖、大玉米楼看夜景。</p>
+          </details>
+        </aside>
       </div>
     </section>
 
     <!-- Day 2 -->
-    <section id="tab-day2" class="panel">
-      <div class="card">
-        <h2>Day 2（1月1日 周五）｜轻装开封一日游 · 万岁山武侠城 & 非遗打铁花</h2>
-        <div class="timeline">
-          <div class="stop">
-            <div class="stop-head">
-              <span class="stop-title">睡到自然醒 → 地铁 2 站到东站转郑开城际</span>
-              <span class="stop-time">09:00 – 10:30</span>
-            </div>
-            <div class="stop-meta">农业南路站 1 号线 2 站到东站（⚠️ 地铁转高铁需过铁路安检，留足 40–45 分钟）· 城际推荐 09:55–10:30 班次（如 C2854 09:55–10:23，刚好衔接宋园 11:00 开门！）</div>
-            <p class="stop-body">跨年熬夜后不赶早！轻装只背个小包（带身份证、暖宝宝、保温杯、充电宝），坐 2 站地铁进郑州东站坐 21–28 分钟城际直达开封宋城路站。</p>
-          </div>
-          <div class="transit">🚕 宋城路站打车吃开封老字号早午餐（约 10–15 分钟，10–15 元）</div>
-
-          <div class="stop">
-            <div class="stop-head">
-              <span class="stop-title">开封本地平价老店：宋园灌汤小笼包 / 邢家锅贴</span>
-              <span class="stop-time">11:00 – 12:15</span>
-            </div>
-            <div class="stop-meta">避开游客扎堆的 4.1 分第一楼 & 鼓楼高价夜市 · 人均 ¥35–58 <span class="food-tag">鲜美酸甜 · 完全不辣</span></div>
-            <p class="stop-body">• <strong>⭐ 最推荐首选：宋园灌汤小笼包（黄河路店 · 高德 4.7 分）</strong>，卡在宋城路站→万岁山直线正中间（总计 9.6km 零绕路）！本地人高复购直营老店，纯水馅现包现蒸不腻，一顿吃齐<strong>鲜肉灌汤包</strong>（趁热吃、蘸香醋姜丝）+ <strong>糖醋鲤鱼焙面 + 杏仁茶</strong>。<br>
-            • <strong>备选锅贴：邢家锅贴老店（大梁门总店 · 高德 4.6 分）</strong>，中华老字号，底焦脆、鲜肉/三鲜馅完全不辣（总计 10.2km，在老城口略慢 5–8 分钟），偏爱酥脆煎锅贴可选它。</p>
-            <a class="amap-link" href="https://uri.amap.com/navigation?from=114.284025,34.784575,%E5%BC%80%E5%B0%81%E5%AE%8B%E5%9F%8E%E8%B7%AF%E7%AB%99&to=114.322881,34.807145,%E5%AE%8B%E5%9B%AD%E7%81%8C%E6%B1%A4%E5%B0%8F%E7%AC%BC%E5%8C%85%28%E9%BB%84%E6%B2%B3%E8%B7%AF%E5%BA%97%29&mode=car&src=trip&callnative=1" target="_blank" rel="noopener">🥟 高德：宋城路站→宋园(4.7分)</a>
-            <a class="amap-link" href="https://uri.amap.com/navigation?from=114.284025,34.784575,%E5%BC%80%E5%B0%81%E5%AE%8B%E5%9F%8E%E8%B7%AF%E7%AB%99&to=114.335170,34.801001,%E9%82%A2%E5%AE%B6%E9%94%85%E8%B4%B4%E8%80%81%E5%BA%97%28%E5%A4%A7%E6%A2%81%E9%97%A8%E6%80%BB%E5%BA%97%29&mode=car&src=trip&callnative=1" target="_blank" rel="noopener">🥟 高德：宋城路站→邢家锅贴(4.6分)</a>
-          </div>
-          <div class="transit">🚕 宋园打车前往万岁山武侠城（高德实测 3.9 km，约 12–14 分钟）</div>
-
-          <div class="stop">
-            <div class="stop-head">
-              <span class="stop-title">万岁山武侠城 · 实景江湖演艺 + 非遗《神州铁花》</span>
-              <span class="stop-time">12:30 – 20:30</span>
-            </div>
-            <div class="stop-meta">✅ 门票已购 ¥95/人（双人 ¥190）· 东京大道中段 · 刷身份证原件入园</div>
-            <p class="stop-body">
-              <strong>🔥 下午定时支付宝抢座（小红书 2026.12 实核）：</strong>必须刷证入园且人在景区内，<strong>优先用「支付宝」搜「万岁山武侠城」小程序抢</strong>（微信高峰易卡），1 个号可约 2 人、选 <strong>C/D 中间区</strong>（避第 1 排木栏杆，无坐票选站票视野反而更好，对号入座！）。
-            </p>
-            <div class="park-map-wrap">
-              <div class="park-map-head">
-                <h3>🗺️ 万岁山武侠城动态打卡路线图（江湖环线）</h3>
-                <div class="park-map-tools">
-                  <span class="park-stat" id="stat-wss">已打卡 0 / 6 站</span>
-                  <button class="park-reset" type="button" onclick="resetPark('wss')">重置</button>
-                </div>
+    <section id="tab-day2" class="panel trip-day">
+      <header class="day-cover">
+        <div><small>DAY 2　01.01 周五</small><h2>开封 · 万岁山打铁花</h2></div>
+        <svg viewBox="0 0 250 96" fill="none" stroke="#ffe6b3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="152" cy="56" r="43" fill="#ffd397" fill-opacity=".34" stroke="none"/>
+          <path d="M0 96Q47 60 98 80T190 75T254 79V98" fill="#49203d" fill-opacity=".42" stroke="none"/>
+          <path d="M116 96V73H189V96M107 73Q143 65 152 55Q164 67 199 73L209 69L198 78H107L97 69ZM128 65V49H176V65M120 49Q145 42 152 30Q164 43 184 49L193 45L183 54H121L111 45ZM152 30V19M137 55V64M167 55V64M144 96V89A8 8 0 0 1 160 89V96M123 82V94M182 82V94"/>
+          <path d="M12 76Q42 -12 87 70M86 72Q66 -8 24 40M86 71Q78 7 103 16M87 67Q88 17 122 37M39 17L31 21M15 50L12 56M70 18L77 24M97 43L94 51M190 19L195 14M222 58L226 50M55 72L51 65" stroke-dasharray="3 5"/>
+          <path d="M0 4Q125 61 251 3M215 15V25M208 25H222M207 44H223M215 45V54"/>
+          <ellipse cx="215" cy="34" rx="11" ry="10" fill="#ffd47a" fill-opacity=".3"/>
+        </svg>
+      </header>
+      <div class="day-focus">
+        <div><strong>抢座｜<span>14:00 三打祝家庄</span> · <span>14:30 打铁花</span></strong>先刷证入园，抢座时须在园内。13:55 找空旷处，开定位，支付宝搜「万岁山武侠城」。</div>
+        <div><strong>1 个账号约 2 人 · 首选 C/D 区中间</strong>避开首排栏杆，无座选站票。以当天小程序为准。</div>
+      </div>
+      <div class="day-columns">
+        <article class="card">
+          <h3>郑州东 ⇄ 宋城路 · 城际待购</h3>
+          <dl class="day-path">
+            <div><dt>09:00</dt><dd><b>从酒店出发 · 轻装带身份证</b>
+              <p>农业南路乘 1 号线 2 站。提前 40–45 分钟到东站过铁路安检。</p>
+            </dd></div>
+            <div><dt>09:55</dt><dd><b>参考 C2854 → 10:23 宋城路</b>
+              <p>打车去午餐店约 10–15 分钟，¥10–15。</p>
+            </dd></div>
+            <div><dt>11:00</dt><dd><b>宋园灌汤小笼包 · 黄河路店</b>
+              <p>备选邢家锅贴，人均 ¥35–58。12:15 前离店，打车约 12–14 分钟到万岁山。</p>
+              <a class="amap-link" href="https://uri.amap.com/navigation?from=114.284025,34.784575,%E5%BC%80%E5%B0%81%E5%AE%8B%E5%9F%8E%E8%B7%AF%E7%AB%99&to=114.322881,34.807145,%E5%AE%8B%E5%9B%AD%E7%81%8C%E6%B1%A4%E5%B0%8F%E7%AC%BC%E5%8C%85%28%E9%BB%84%E6%B2%B3%E8%B7%AF%E5%BA%97%29&mode=car&src=trip&callnative=1" target="_blank" rel="noopener">宋园 · 黄河路店</a> <a class="amap-link" href="https://uri.amap.com/navigation?from=114.284025,34.784575,%E5%BC%80%E5%B0%81%E5%AE%8B%E5%9F%8E%E8%B7%AF%E7%AB%99&to=114.335170,34.801001,%E9%82%A2%E5%AE%B6%E9%94%85%E8%B4%B4%E8%80%81%E5%BA%97%28%E5%A4%A7%E6%A2%81%E9%97%A8%E6%80%BB%E5%BA%97%29&mode=car&src=trip&callnative=1" target="_blank" rel="noopener">邢家 · 大梁门店</a>
+              <details><summary>两家店怎么点</summary><p>宋园选鲜肉灌汤包、鲤鱼焙面和杏仁茶。想吃煎锅贴选邢家大梁门总店，路上多留 5–8 分钟。</p></details>
+            </dd></div>
+            <div><dt>12:30</dt><dd><b>万岁山武侠城 · 已购 ¥95 × 2</b>
+              <p>北门或中门刷身份证原件，领节目单。晚上加衣保暖，19:45 到城寨沙场按号入座。</p>
+              <a class="amap-link" href="https://uri.amap.com/marker?position=114.351800,34.819966&name=%E4%B8%87%E5%B2%81%E5%B1%B1%E6%AD%A6%E4%BE%A0%E5%9F%8E&src=trip&callnative=1" target="_blank" rel="noopener">万岁山定位</a>
+            </dd></div>
+          </dl>
+        </article>
+        <section class="day-return">
+          <h3>20:30 散场 · 宋城路 → 郑州东</h3>
+          <p>避开正门，走到东京大道外围宽路叫车。到宋城路站约 20–25 分钟。</p>
+          <a class="amap-link" href="https://uri.amap.com/navigation?from=114.351800,34.819966,%E4%B8%87%E5%B2%81%E5%B1%B1%E6%AD%A6%E4%BE%A0%E5%9F%8E&to=114.284025,34.784575,%E5%BC%80%E5%B0%81%E5%AE%8B%E5%9F%8E%E8%B7%AF%E7%AB%99&mode=car&src=trip&callnative=1" target="_blank" rel="noopener">万岁山 → 宋城路站</a>
+          <dl class="train-list">
+            <div><dt>C2893</dt><dd>21:24 → 21:53</dd></div>
+            <div><dt>C2991</dt><dd>21:55 → 22:25</dd></div>
+          </dl>
+          <p><b>散场到 21:24 仅 54 分钟。</b>含步行、等车和安检，想看完整场选 21:55 更宽裕。</p>
+          <p>抵郑后转 1 号线 2 站回农业南路，提前查末班车。车次及余票以 12306 为准。</p>
+        </section>
+        <aside class="card">
+          <div class="park-map-wrap">
+            <div class="park-map-head">
+              <h3>万岁山 · 游园路线</h3>
+              <div class="park-map-tools">
+                <span class="park-stat" id="stat-wss">已打卡 0 / 6 站</span>
+                <button class="park-reset" type="button" onclick="resetPark('wss')">重置</button>
               </div>
-              <svg class="park-svg" viewBox="0 0 360 522" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="开封万岁山武侠城动态游玩打卡路线图">
-                <defs>
-                  <filter id="p-sh-wss" x="-8%" y="-8%" width="116%" height="122%">
-                    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1f2428" flood-opacity="0.08"/>
-                  </filter>
-                </defs>
-                <path d="M 64 52 C 64 93, 296 93, 296 134 C 296 175, 64 175, 64 216 C 64 257, 296 257, 296 298 C 296 339, 64 339, 64 380 C 64 421, 296 421, 296 462" fill="none" stroke="#f5cccc" stroke-width="6" stroke-linecap="round"/>
-                <path class="flow-path" d="M 64 52 C 64 93, 296 93, 296 134 C 296 175, 64 175, 64 216 C 64 257, 296 257, 296 298 C 296 339, 64 339, 64 380 C 64 421, 296 421, 296 462" fill="none" stroke="#c53030" stroke-width="3" stroke-linecap="round"/>
-                <circle r="6" fill="#e53e3e" stroke="#fff" stroke-width="2">
-                  <animateMotion dur="8.5s" repeatCount="indefinite" path="M 64 52 C 64 93, 296 93, 296 134 C 296 175, 64 175, 64 216 C 64 257, 296 257, 296 298 C 296 339, 64 339, 64 380 C 64 421, 296 421, 296 462"/>
-                </circle>
+            </div>
+            <svg class="park-svg" viewBox="0 0 360 522" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="开封万岁山武侠城动态游玩打卡路线图">
+              <defs>
+                <filter id="p-sh-wss" x="-8%" y="-8%" width="116%" height="122%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1f2428" flood-opacity="0.08"/>
+                </filter>
+              </defs>
+              <path d="M 64 52 C 64 93, 296 93, 296 134 C 296 175, 64 175, 64 216 C 64 257, 296 257, 296 298 C 296 339, 64 339, 64 380 C 64 421, 296 421, 296 462" fill="none" stroke="#f5cccc" stroke-width="6" stroke-linecap="round"/>
+              <path class="flow-path" d="M 64 52 C 64 93, 296 93, 296 134 C 296 175, 64 175, 64 216 C 64 257, 296 257, 296 298 C 296 339, 64 339, 64 380 C 64 421, 296 421, 296 462" fill="none" stroke="#c53030" stroke-width="3" stroke-linecap="round"/>
+              <circle r="6" fill="#e53e3e" stroke="#fff" stroke-width="2">
+                <animateMotion dur="8.5s" repeatCount="indefinite" path="M 64 52 C 64 93, 296 93, 296 134 C 296 175, 64 175, 64 216 C 64 257, 296 257, 296 298 C 296 339, 64 339, 64 380 C 64 421, 296 421, 296 462"/>
+              </circle>
 
-                <!-- 1 -->
-                <g class="park-node" data-park="wss" data-step="ws1" filter="url(#p-sh-wss)">
-                  <rect class="node-card" x="102" y="21" width="244" height="62" rx="12" stroke="#eab5b5"/>
-                  <circle class="node-circle" cx="64" cy="52" r="20" fill="#c53030"/>
-                  <text x="64" y="57" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">1</text>
-                  <text x="114" y="42" font-size="13" font-weight="700" fill="#1f2428">🏮 12:30 北门/中门入园</text>
-                  <text x="114" y="62" font-size="11" fill="#646c75">刷身份证核销 · 领当日纸质节目单</text>
-                  <text class="check-badge" x="336" y="41" font-size="11" font-weight="700" fill="#2f855a" text-anchor="end">✓ 已打卡</text>
-                </g>
-                <!-- 2 -->
-                <g class="park-node" data-park="wss" data-step="ws2" filter="url(#p-sh-wss)">
-                  <rect class="node-card" x="14" y="103" width="244" height="62" rx="12" stroke="#eab5b5"/>
-                  <circle class="node-circle" cx="296" cy="134" r="20" fill="#c53030"/>
-                  <text x="296" y="139" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">2</text>
-                  <text x="26" y="124" font-size="13" font-weight="700" fill="#1f2428">⚔️ 12:30–13:55 水浒街·武侠路</text>
-                  <text x="26" y="144" font-size="11" fill="#646c75">街头短剧·NPC赚银票·王婆说媒</text>
-                  <text class="check-badge" x="248" y="123" font-size="11" font-weight="700" fill="#2f855a" text-anchor="end">✓ 已打卡</text>
-                </g>
-                <!-- 3 -->
-                <g class="park-node" data-park="wss" data-step="ws3" filter="url(#p-sh-wss)">
-                  <rect class="node-card" x="102" y="185" width="244" height="62" rx="12" stroke="#dd6b20"/>
-                  <circle class="node-circle" cx="64" cy="216" r="20" fill="#dd6b20"/>
-                  <text x="64" y="221" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">3</text>
-                  <text x="114" y="206" font-size="13" font-weight="700" fill="#c05621">📱 14:00 / 14:30 支付宝抢座</text>
-                  <text x="114" y="226" font-size="11" fill="#646c75">空旷处抢祝家庄+打铁花(选C/D区!)</text>
-                  <text class="check-badge" x="336" y="205" font-size="11" font-weight="700" fill="#2f855a" text-anchor="end">✓ 已打卡</text>
-                </g>
-                <!-- 4 -->
-                <g class="park-node" data-park="wss" data-step="ws4" filter="url(#p-sh-wss)">
-                  <rect class="node-card" x="14" y="267" width="244" height="62" rx="12" stroke="#eab5b5"/>
-                  <circle class="node-circle" cx="296" cy="298" r="20" fill="#c53030"/>
-                  <text x="296" y="303" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">4</text>
-                  <text x="26" y="288" font-size="13" font-weight="700" fill="#1f2428">🐎 下午 城寨沙场·三打祝家庄</text>
-                  <text x="26" y="308" font-size="11" fill="#646c75">实景马战攻城 · 园内平价小吃回血</text>
-                  <text class="check-badge" x="248" y="287" font-size="11" font-weight="700" fill="#2f855a" text-anchor="end">✓ 已打卡</text>
-                </g>
-                <!-- 5 -->
-                <g class="park-node" data-park="wss" data-step="ws5" filter="url(#p-sh-wss)">
-                  <rect class="node-card" x="102" y="349" width="244" height="62" rx="12" stroke="#eab5b5"/>
-                  <circle class="node-circle" cx="64" cy="380" r="20" fill="#9b2c2c"/>
-                  <text x="64" y="385" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">5</text>
-                  <text x="114" y="370" font-size="13" font-weight="700" fill="#1f2428">✨ 17:30–19:45 仙侠奇境夜景</text>
-                  <text x="114" y="390" font-size="11" fill="#646c75">日落亮灯最出片 · 飞天桥/红灯笼</text>
-                  <text class="check-badge" x="336" y="369" font-size="11" font-weight="700" fill="#2f855a" text-anchor="end">✓ 已打卡</text>
-                </g>
-                <!-- 6 -->
-                <g class="park-node" data-park="wss" data-step="ws6" filter="url(#p-sh-wss)">
-                  <rect class="node-card" x="14" y="431" width="244" height="62" rx="12" stroke="#c53030"/>
-                  <circle class="node-circle" cx="296" cy="462" r="20" fill="#25293e"/>
-                  <text x="296" y="467" font-size="14" font-weight="800" fill="#f6c478" text-anchor="middle">6</text>
-                  <text x="26" y="452" font-size="13" font-weight="700" fill="#1f2428">🔥 20:00–20:30 非遗打铁花</text>
-                  <text x="26" y="472" font-size="11" fill="#646c75">1600°C金雨→走外围宽路打车返郑</text>
-                  <text class="check-badge" x="248" y="451" font-size="11" font-weight="700" fill="#2f855a" text-anchor="end">✓ 已打卡</text>
-                </g>
-              </svg>
-              <p class="park-map-tip">👆 玩完一站直接点卡片打卡变绿（自动保存在手机本地）</p>
-            </div>
-            <div class="inpark-box">
-              <h3>🎯 园内零回头游玩顺序（12:30–20:30 江湖环线）</h3>
-              <div class="inpark-step"><span class="inpark-tag">12:30 入园</span><strong>拿纸质节目单 + 开支付宝定位：</strong>推荐从<strong>北门/中门</strong>进，刷身份证核销后先领当日节目单，对照看下午小剧时间。</div>
-              <div class="inpark-step"><span class="inpark-tag">12:30–13:55</span><strong>水浒街 &amp; 武侠路（市井互动）：</strong>逛水浒街、十字坡、快活林，看街头短剧（《李逵断案》《醉打蒋门神》），找 NPC 对暗号玩小游戏赚「银票」换礼品，顺路看<strong>《王婆说媒》</strong>凑热闹！</div>
-              <div class="inpark-step"><span class="inpark-tag">13:55–14:35</span><strong>核心抢票窗口（离开人群找空旷处！）：</strong><strong>14:00</strong> 支付宝抢<strong>《三打祝家庄》</strong>；<strong>14:30</strong> 支付宝必抢<strong>《神州铁花》打铁花</strong>（优先选 C/D 区）。</div>
-              <div class="inpark-step"><span class="inpark-tag">14:40–17:30</span><strong>城寨沙场看马战 + 逛吃回血：</strong>看下午场实景马战<strong>《三打祝家庄》</strong>（真马冲锋+攻城爆破）；园内物价亲民（充电宝 1 元/h、武大郎烧饼/炒凉粉很实惠），边吃边歇脚。</div>
-              <div class="inpark-step"><span class="inpark-tag">17:30–19:45</span><strong>傍晚亮灯直奔「仙侠奇境」：</strong>日落亮灯最出片！打卡飞天桥、桃花竹林、满园红灯笼古风夜景。</div>
-              <div class="inpark-step"><span class="inpark-tag">20:00–20:30</span><strong>城寨沙场压轴《非遗打铁花》：</strong>对号入座不用早吹冷风，提前 15 分钟进场看 1600°C 漫天金雨，演完立刻出园走外围宽路打车去宋城路站！</div>
-            </div>
-            <a class="amap-link" href="https://uri.amap.com/marker?position=114.351800,34.819966&name=%E4%B8%87%E5%B2%81%E5%B1%B1%E6%AD%A6%E4%BE%A0%E5%9F%8E&src=trip&callnative=1" target="_blank" rel="noopener">📍 高德：万岁山武侠城定位</a>
-            <a class="amap-link" href="https://uri.amap.com/navigation?from=114.351800,34.819966,%E4%B8%87%E5%B2%81%E5%B1%B1%E6%AD%A6%E4%BE%A0%E5%9F%8E&to=114.284025,34.784575,%E5%BC%80%E5%B0%81%E5%AE%8B%E5%9F%8E%E8%B7%AF%E7%AB%99&mode=car&src=trip&callnative=1" target="_blank" rel="noopener">🚕 高德：离园→宋城路站</a>
+              <!-- 1 -->
+              <g class="park-node" tabindex="0" role="button" aria-label="1 · 12:30 北门或中门，领节目单，核对当日演出和放票时间" data-park="wss" data-step="ws1" filter="url(#p-sh-wss)">
+                <rect class="node-card" x="102" y="21" width="244" height="62" rx="12" stroke="#eab5b5"/>
+                <circle class="node-circle" cx="64" cy="52" r="20" fill="#c53030"/>
+                <text x="64" y="57" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">1</text>
+                <text x="114" y="42" font-size="13" font-weight="700" fill="#1f2428">12:30 北门或中门</text>
+                <text x="114" y="62" font-size="11.5" fill="#4b535d">领节目单，核对当日演出和放票时间</text>
+                <text class="check-badge" x="336" y="41" font-size="16" font-weight="700" fill="#2f855a" text-anchor="end">✓</text>
+              </g>
+              <!-- 2 -->
+              <g class="park-node" tabindex="0" role="button" aria-label="2 · 12:30–13:55 水浒街，武侠路 → 街头短剧 → 王婆说媒" data-park="wss" data-step="ws2" filter="url(#p-sh-wss)">
+                <rect class="node-card" x="14" y="103" width="244" height="62" rx="12" stroke="#eab5b5"/>
+                <circle class="node-circle" cx="296" cy="134" r="20" fill="#c53030"/>
+                <text x="296" y="139" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">2</text>
+                <text x="26" y="124" font-size="13" font-weight="700" fill="#1f2428">12:30–13:55 水浒街</text>
+                <text x="26" y="144" font-size="11.5" fill="#4b535d">武侠路 → 街头短剧 → 王婆说媒</text>
+                <text class="check-badge" x="248" y="123" font-size="16" font-weight="700" fill="#2f855a" text-anchor="end">✓</text>
+              </g>
+              <!-- 3 -->
+              <g class="park-node" tabindex="0" role="button" aria-label="3 · 13:55–14:35 留在园内，14:00 抢三打祝家庄，14:30 抢打铁花" data-park="wss" data-step="ws3" filter="url(#p-sh-wss)">
+                <rect class="node-card" x="102" y="185" width="244" height="62" rx="12" stroke="#dd6b20"/>
+                <circle class="node-circle" cx="64" cy="216" r="20" fill="#dd6b20"/>
+                <text x="64" y="221" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">3</text>
+                <text x="114" y="206" font-size="13" font-weight="700" fill="#c05621">13:55–14:35 留在园内</text>
+                <text x="114" y="226" font-size="11.5" fill="#4b535d">14:00 抢三打祝家庄，14:30 抢打铁花</text>
+                <text class="check-badge" x="336" y="205" font-size="16" font-weight="700" fill="#2f855a" text-anchor="end">✓</text>
+              </g>
+              <!-- 4 -->
+              <g class="park-node" tabindex="0" role="button" aria-label="4 · 14:40–17:30 城寨沙场，按预约场次看《三打祝家庄》，吃小吃" data-park="wss" data-step="ws4" filter="url(#p-sh-wss)">
+                <rect class="node-card" x="14" y="267" width="244" height="62" rx="12" stroke="#eab5b5"/>
+                <circle class="node-circle" cx="296" cy="298" r="20" fill="#c53030"/>
+                <text x="296" y="303" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">4</text>
+                <text x="26" y="288" font-size="13" font-weight="700" fill="#1f2428">14:40–17:30 城寨沙场</text>
+                <text x="26" y="308" font-size="11.5" fill="#4b535d">按预约场次看《三打祝家庄》，吃小吃</text>
+                <text class="check-badge" x="248" y="287" font-size="16" font-weight="700" fill="#2f855a" text-anchor="end">✓</text>
+              </g>
+              <!-- 5 -->
+              <g class="park-node" tabindex="0" role="button" aria-label="5 · 17:30–19:45 仙侠奇境，飞天桥 → 桃花竹林 → 红灯笼夜景" data-park="wss" data-step="ws5" filter="url(#p-sh-wss)">
+                <rect class="node-card" x="102" y="349" width="244" height="62" rx="12" stroke="#eab5b5"/>
+                <circle class="node-circle" cx="64" cy="380" r="20" fill="#9b2c2c"/>
+                <text x="64" y="385" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">5</text>
+                <text x="114" y="370" font-size="13" font-weight="700" fill="#1f2428">17:30–19:45 仙侠奇境</text>
+                <text x="114" y="390" font-size="11.5" fill="#4b535d">飞天桥 → 桃花竹林 → 红灯笼夜景</text>
+                <text class="check-badge" x="336" y="369" font-size="16" font-weight="700" fill="#2f855a" text-anchor="end">✓</text>
+              </g>
+              <!-- 6 -->
+              <g class="park-node" tabindex="0" role="button" aria-label="6 · 20:00–20:30 打铁花，城寨沙场《神州铁花》，散场即出园" data-park="wss" data-step="ws6" filter="url(#p-sh-wss)">
+                <rect class="node-card" x="14" y="431" width="244" height="62" rx="12" stroke="#c53030"/>
+                <circle class="node-circle" cx="296" cy="462" r="20" fill="#25293e"/>
+                <text x="296" y="467" font-size="14" font-weight="800" fill="#f6c478" text-anchor="middle">6</text>
+                <text x="26" y="452" font-size="13" font-weight="700" fill="#1f2428">20:00–20:30 打铁花</text>
+                <text x="26" y="472" font-size="11.5" fill="#4b535d">城寨沙场《神州铁花》，散场即出园</text>
+                <text class="check-badge" x="248" y="451" font-size="16" font-weight="700" fill="#2f855a" text-anchor="end">✓</text>
+              </g>
+            </svg>
+            <p class="park-map-tip">点站点打卡，进度保存在当前设备</p>
           </div>
-          <div class="transit">🚕 20:30 出园防堵：别在景区正门口叫车，往东京大道外围宽路走一段再打车（实测 9.8 km · 约 20–25 分钟，或留意直达宋城路站的旅游专线 2 号线）→ 🚄 郑开城际 29 分钟回郑州东站</div>
-
-          <div class="stop">
-            <div class="stop-head">
-              <span class="stop-title">从容返郑回酒店躺平</span>
-              <span class="stop-time">21:24 – 21:53（兜底 21:55）</span>
-            </div>
-            <div class="stop-meta">12306 实测参考：C2893（21:24 宋城路 → 21:53 郑州东，29m）· 兜底 C2991（21:55 → 22:25，30m）</div>
-            <p class="stop-body">如果看完 20:00 场打铁花稍早出园，甚至能坐 20:51 的 C2959；正常坐 21:24 的 C2893（21:53 抵郑州东），再坐 1 号线 2 站到农业南路站（1 号线末班 23:00 后），22:15 前舒服回到锦江之星！</p>
-          </div>
-        </div>
-        <details class="planb">
-          <summary>🏮 备选：如果当天更偏爱宋风古建+水乡灯会拍照</summary>
-          <p style="margin:8px 0 0;">可以把下午换成<strong>【清明上河园】</strong>（门票约 120 元/人，距宋城路站打车约 15–20 分钟），同样看全天街头实景演艺与汴河璀璨夜景，返程城际时刻完全一致。</p>
-        </details>
+          <details><summary>园内小剧、晚餐与散场备选</summary>
+            <p>水浒街沿十字坡、快活林看《李逵断案》《醉打蒋门神》，互动赚银票。下午尝烧饼、炒凉粉。</p>
+            <p>离园到宋城路约 9.8 公里。想乘 20:51 的 C2959 需提前离园。旅游专线 2 号线先查末班车。</p>
+          </details>
+          <details><summary>改看宋风夜景 · 清明上河园</summary>
+            <p>从宋城路站打车约 15–20 分钟，门票参考 ¥120/人。改行程前先核对已购万岁山门票的退改规则。</p>
+          </details>
+        </aside>
       </div>
     </section>
-
     <!-- Day 3 -->
-    <section id="tab-day3" class="panel">
-      <div class="card">
-        <h2>Day 3（1月2日 周六）｜弹性松弛返程日 · [可选] 河南博物院 或 睡醒直返</h2>
-        <div class="timeline">
-          <div class="stop">
-            <div class="stop-head">
-              <span class="stop-title">睡到自然醒 · 免费双早退房（方案二选一）</span>
-              <span class="stop-time">09:00 – 10:00</span>
-            </div>
-            <div class="stop-meta">前两天跨年+开封较耗体力，今天完全看状态灵活选！</div>
-            <p class="stop-body">• <strong>极简直接返程</strong>：睡到自然醒吃锦江之星白金卡免费双早 → 退房顺手逛郑东万象城吃午饭，直接坐 1 号线 2 站（6m）进郑州东站坐午间/下午高铁回西安！<br>
-            • <strong>保留去博物院</strong>：行李免费寄存在酒店前台，直接打车 25 分钟（10.5 km）去河南博物院。</p>
+    <section id="tab-day3" class="panel trip-day">
+      <header class="day-cover">
+        <div><small>DAY 3　01.02 周六</small><h2>郑州 · 返程回西安</h2></div>
+        <svg viewBox="0 0 250 96" fill="none" stroke="#ddf4dc" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="161" cy="50" r="42" fill="#ffeca1" fill-opacity=".35" stroke="none"/>
+          <path d="M0 92Q45 57 94 78T180 72T255 81V98H0" stroke="none" fill="#074047" fill-opacity=".34"/>
+          <path d="M65 92H215M74 92V80H206V92M82 80L116 32H164L198 80M94 80L120 38H160L186 80M109 80L129 45H151L171 80M123 80V65H157V80M140 65V80M111 32H169L162 25H118ZM120 25V19H160V25M115 19L140 7L165 19ZM100 88H180M107 84H173M22 55H70Q72 47 60 49Q48 30 39 49Q22 47 22 55ZM190 32H240M205 26H229"/>
+        </svg>
+      </header>
+      <div class="day-focus">
+        <div class="direct-only direct-note"><strong>直返 · 先核对车次和证件</strong>如已约河南博物院，及时取消。提前看好酒店早餐和退房时间。</div>
+        <div class="museum-only"><strong>12 月 28 日 16:30 · 约 1 月 2 日上午场</strong>「河南博物院」小程序免费实名约 09:00–12:00 场。放票看公告，不去及时取消。</div>
+        <div><strong>提前 45–50 分钟到郑州东站</strong>留出取行李和铁路安检时间。<span class="museum-only">时间紧就缩短午餐或直接返程。</span></div>
+      </div>
+      <div class="route-options" role="group" aria-label="选择返程安排">
+        <button type="button" data-route="museum" aria-pressed="true">逛河南博物院</button>
+        <button type="button" data-route="direct" aria-pressed="false">睡醒直接返程</button>
+      </div>
+      <div class="day-columns">
+        <article class="card">
+          <div class="museum-only">
+            <h3>上午看展 · 下午返程</h3>
+            <dl class="day-path">
+              <div><dt>09:00</dt><dd><b>吃双早，退房寄存行李</b>
+                <p>带身份证原件。约 09:45 从锦江之星打车，10.5 公里，约 25 分钟。</p>
+                <a class="amap-link" href="https://uri.amap.com/navigation?from=113.755178,34.762482,%E9%94%A6%E6%B1%9F%E4%B9%8B%E6%98%9F&to=113.672097,34.788263,%E6%B2%B3%E5%8D%97%E5%8D%9A%E7%89%A9%E9%99%A2&mode=car&src=trip&callnative=1" target="_blank" rel="noopener">酒店 → 博物院</a>
+              </dd></div>
+              <div><dt>10:15</dt><dd><b>河南博物院 · 农业路 8 号</b>
+                <p>一楼领导览图，先上四楼再逐层往下。12:45 前离馆，展品位置以现场为准。</p>
+              </dd></div>
+              <div><dt>13:00</dt><dd><b>午饭 · 就近吃或顺路回酒店</b>
+                <p>步行 700 米到合记博物院店（¥38），或回程吃葛记经一路店（¥39）。避开停业的人民路合记。</p>
+                <a class="amap-link" href="https://uri.amap.com/navigation?from=113.672097,34.788263,%E6%B2%B3%E5%8D%97%E5%8D%9A%E7%89%A9%E9%99%A2&to=113.697732,34.787878,%E8%91%9B%E8%AE%B0%E7%84%96%E9%A5%BC%28%E7%BB%8F%E4%B8%80%E8%B7%AF%E5%BA%97%29&mode=car&src=trip&callnative=1" target="_blank" rel="noopener">葛记焖饼</a> <a class="amap-link" href="https://uri.amap.com/navigation?from=113.672097,34.788263,%E6%B2%B3%E5%8D%97%E5%8D%9A%E7%89%A9%E9%99%A2&to=113.673276,34.794778,%E6%B8%85%E7%9C%9F%C2%B7%E5%90%88%E8%AE%B0%28%E6%B2%B3%E5%8D%97%E5%8D%9A%E7%89%A9%E9%99%A2%E5%BA%97%29&mode=walk&src=trip&callnative=1" target="_blank" rel="noopener">清真合记</a>
+              </dd></div>
+              <div><dt>14:30</dt><dd><b>取好行李，从酒店出发</b><p>若坐 15:46 的车，午饭后记得预留回酒店的车程。</p></dd></div>
+            </dl>
           </div>
-
-          <div class="stop">
-            <div class="stop-head">
-              <span class="stop-title">【可选】河南博物院（免费先约着，不去可取消）</span>
-              <span class="stop-time">10:15 – 12:45</span>
-            </div>
-            <div class="stop-meta">农业路8号 · 官方开放 09:00–20:30（19:30止入，免费实名预约，提前5日不含当日 16:30 放票）</div>
-            <p class="stop-body">
-              进馆先在一层拿楼层导览图 + 租官方语音导览（约 20 元，走到展厅自动讲解，效率最高；或现场拼人工讲解 30–50 元/人）。
-            </p>
-            <div class="park-map-wrap">
-              <div class="park-map-head">
-                <h3>🗺️ 河南博物院动态楼层寻宝图（4F → 1F）</h3>
-                <div class="park-map-tools">
-                  <span class="park-stat" id="stat-museum">已打卡 0 / 5 站</span>
-                  <button class="park-reset" type="button" onclick="resetPark('museum')">重置</button>
-                </div>
+          <div class="direct-only">
+            <h3>睡醒直返 · 午间或下午出发</h3>
+            <dl class="day-path">
+              <div><dt>上午</dt><dd><b>酒店吃双早，办退房</b><p>带齐行李，直接去车站或先逛万象城。</p></dd></div>
+              <div><dt>午间</dt><dd><b>按车次决定是否去郑东万象城</b><p>时间够再逛街吃饭。若选 11:30 的车，建议 10:40 前到东站，午饭放到进站后。</p></dd></div>
+            </dl>
+          </div>
+        </article>
+        <section class="day-return">
+          <h3>郑州东 → 西安北 · 返程待购</h3>
+          <p>酒店步行 370 米到农业南路 C 口 → 1 号线坐 2 站（约 6 分钟）→ 郑州东站。</p>
+          <dl class="train-list">
+            <div><dt>午间直返</dt><dd>11:30–14:00 选车</dd></div>
+            <div><dt>G3165 · <b>14:56</b> 前到站</dt><dd>15:46 → 17:47</dd></div>
+            <div><dt>G367 · <b>15:45</b> 前到站</dt><dd>16:35 → 18:30</dd></div>
+          </dl>
+          <p>按发车前 50 分钟倒推到站时间，车次以 12306 为准。</p>
+          <a class="amap-link" href="https://uri.amap.com/navigation?from=113.755178,34.762482,%E9%94%A6%E6%B1%9F%E4%B9%8B%E6%98%9F&to=113.779558,34.759081,%E9%83%91%E5%B7%9E%E4%B8%9C%E7%AB%99&mode=bus&src=trip&callnative=1" target="_blank" rel="noopener">酒店 → 郑州东站</a>
+        </section>
+        <aside class="card museum-only">
+          <div class="park-map-wrap">
+            <div class="park-map-head">
+              <h3>河南博物院 · 从上往下</h3>
+              <div class="park-map-tools">
+                <span class="park-stat" id="stat-museum">已打卡 0 / 5 站</span>
+                <button class="park-reset" type="button" onclick="resetPark('museum')">重置</button>
               </div>
-              <svg class="park-svg" viewBox="0 0 360 426" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="河南博物院从4楼往下动态寻宝路线图">
-                <defs>
-                  <filter id="p-sh-mus" x="-8%" y="-8%" width="116%" height="122%">
-                    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1f2428" flood-opacity="0.08"/>
-                  </filter>
-                </defs>
-                <line x1="52" y1="48" x2="52" y2="376" stroke="#c3e2e6" stroke-width="6" stroke-linecap="round"/>
-                <path class="flow-path" d="M 52 48 L 52 376" fill="none" stroke="#1f6f78" stroke-width="3" stroke-linecap="round"/>
-                <circle r="6" fill="#26929e" stroke="#fff" stroke-width="2">
-                  <animateMotion dur="6s" repeatCount="indefinite" path="M 52 48 L 52 376"/>
-                </circle>
+            </div>
+            <svg class="park-svg" viewBox="0 0 360 426" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="河南博物院从4楼往下动态寻宝路线图">
+              <defs>
+                <filter id="p-sh-mus" x="-8%" y="-8%" width="116%" height="122%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1f2428" flood-opacity="0.08"/>
+                </filter>
+              </defs>
+              <line x1="52" y1="48" x2="52" y2="376" stroke="#c3e2e6" stroke-width="6" stroke-linecap="round"/>
+              <path class="flow-path" d="M 52 48 L 52 376" fill="none" stroke="#1f6f78" stroke-width="3" stroke-linecap="round"/>
+              <circle r="6" fill="#26929e" stroke="#fff" stroke-width="2">
+                <animateMotion dur="6s" repeatCount="indefinite" path="M 52 48 L 52 376"/>
+              </circle>
 
-                <!-- 4F -->
-                <g class="park-node" data-park="museum" data-step="ms1" filter="url(#p-sh-mus)">
-                  <rect class="node-card" x="92" y="18" width="254" height="60" rx="12" stroke="#a8d5db"/>
-                  <circle class="node-circle" cx="52" cy="48" r="21" fill="#1f6f78"/>
-                  <text x="52" y="53" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">4F</text>
-                  <text x="104" y="39" font-size="13" font-weight="700" fill="#1f2428">直乘电梯上 4 楼 · 13 展厅</text>
-                  <text x="104" y="58" font-size="11" fill="#646c75">镇馆之宝：云纹铜禁（失蜡法黑科技）</text>
-                  <text class="check-badge" x="336" y="38" font-size="11" font-weight="700" fill="#2f855a" text-anchor="end">✓ 已打卡</text>
-                </g>
-                <!-- 3F -->
-                <g class="park-node" data-park="museum" data-step="ms2" filter="url(#p-sh-mus)">
-                  <rect class="node-card" x="92" y="100" width="254" height="60" rx="12" stroke="#a8d5db"/>
-                  <circle class="node-circle" cx="52" cy="130" r="21" fill="#1f6f78"/>
-                  <text x="52" y="135" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">3F</text>
-                  <text x="104" y="121" font-size="13" font-weight="700" fill="#1f2428">3 楼 · 10 展厅 &amp; 唐宋板块</text>
-                  <text x="104" y="140" font-size="11" fill="#646c75">汝窑天蓝釉鹅颈瓶 + 武则天金简</text>
-                  <text class="check-badge" x="336" y="120" font-size="11" font-weight="700" fill="#2f855a" text-anchor="end">✓ 已打卡</text>
-                </g>
-                <!-- 2F -->
-                <g class="park-node" data-park="museum" data-step="ms3" filter="url(#p-sh-mus)">
-                  <rect class="node-card" x="92" y="182" width="254" height="60" rx="12" stroke="#a8d5db"/>
-                  <circle class="node-circle" cx="52" cy="212" r="21" fill="#1f6f78"/>
-                  <text x="52" y="217" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">2F</text>
-                  <text x="104" y="203" font-size="13" font-weight="700" fill="#1f2428">2 楼 · 5 展厅（西汉壁画）</text>
-                  <text x="104" y="222" font-size="11" fill="#646c75">四神云气图（“敦煌之前的敦煌”）</text>
-                  <text class="check-badge" x="336" y="202" font-size="11" font-weight="700" fill="#2f855a" text-anchor="end">✓ 已打卡</text>
-                </g>
-                <!-- 1F -->
-                <g class="park-node" data-park="museum" data-step="ms4" filter="url(#p-sh-mus)">
-                  <rect class="node-card" x="92" y="264" width="254" height="60" rx="12" stroke="#1f6f78"/>
-                  <circle class="node-circle" cx="52" cy="294" r="21" fill="#175961"/>
-                  <text x="52" y="299" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">1F</text>
-                  <text x="104" y="285" font-size="13" font-weight="700" fill="#1f2428">1 楼 · 1–4 展厅（5 大国宝连刷）</text>
-                  <text x="104" y="304" font-size="10.5" fill="#646c75">贾湖骨笛·杜岭方鼎·妇好鸮尊·玉柄铁剑·莲鹤方壶</text>
-                  <text class="check-badge" x="336" y="284" font-size="11" font-weight="700" fill="#2f855a" text-anchor="end">✓ 已打卡</text>
-                </g>
-                <!-- 文创 -->
-                <g class="park-node" data-park="museum" data-step="ms5" filter="url(#p-sh-mus)">
-                  <rect class="node-card" x="92" y="346" width="254" height="60" rx="12" stroke="#a8d5db"/>
-                  <circle class="node-circle" cx="52" cy="376" r="21" fill="#25293e"/>
-                  <text x="52" y="381" font-size="11.5" font-weight="800" fill="#f6c478" text-anchor="middle">文创</text>
-                  <text x="104" y="367" font-size="13" font-weight="700" fill="#1f2428">🎁 1 楼文创店盖章 &amp; 出馆</text>
-                  <text x="104" y="386" font-size="11" fill="#646c75">挑考古盲盒→步行吃合记或打车吃葛记</text>
-                  <text class="check-badge" x="336" y="366" font-size="11" font-weight="700" fill="#2f855a" text-anchor="end">✓ 已打卡</text>
-                </g>
-              </svg>
-              <p class="park-map-tip">👆 每看完一层点一下即可打卡变绿（自动保存在手机本地）</p>
-            </div>
-            <div class="inpark-box">
-              <h3>🎯 主展馆 2 小时「从 4 楼往下」零回头看齐 9 大镇馆之宝</h3>
-              <div class="inpark-step"><span class="inpark-tag">第1站 · 4F</span><strong>直乘电梯上 4 楼（13 展厅）：</strong>先看春秋青铜失蜡法巅峰<strong>【云纹铜禁】</strong>（禁止出国展览国宝，4 楼关门较早先看最稳）。</div>
-              <div class="inpark-step"><span class="inpark-tag">第2站 · 3F</span><strong>下到 3 楼（10 展厅及唐宋板块）：</strong>看北宋瓷器颜值巅峰<strong>【汝窑天蓝釉刻花鹅颈瓶】</strong>（全球唯一带刻花完整件）+ <strong>【武则天金简】</strong>（唐代唯一金制御用文物）。</div>
-              <div class="inpark-step"><span class="inpark-tag">第3站 · 2F</span><strong>下到 2 楼（5 展厅 · 汉代）：</strong>看西汉壁画<strong>【四神云气图】</strong>（“敦煌之前的敦煌”，色彩极震撼）。</div>
-              <div class="inpark-step"><span class="inpark-tag">第4站 · 1F</span><strong>1 楼 1–4 展厅（全馆精华最密集，5 件国宝连刷！）：</strong>1 展厅<strong>【贾湖骨笛】</strong>（8000 年前乐器）→ 2 展厅<strong>【杜岭方鼎】+【妇好鸮尊】</strong>（萌凶猫头鹰酒器）→ 3 展厅<strong>【玉柄铁剑】</strong>（中华第一剑）→ 4 展厅<strong>【莲鹤方壶】</strong>（春秋青铜颜值天花板）。</div>
-              <div class="inpark-step"><span class="inpark-tag">收尾 · 1F</span><strong>一楼官方文创店：</strong>盖纪念章 + 挑一个爆款<strong>考古盲盒</strong>，轻松出馆吃午饭！</div>
-            </div>
-            <a class="amap-link" href="https://uri.amap.com/navigation?from=113.755178,34.762482,%E9%94%A6%E6%B1%9F%E4%B9%8B%E6%98%9F&to=113.672097,34.788263,%E6%B2%B3%E5%8D%97%E5%8D%9A%E7%89%A9%E9%99%A2&mode=car&src=trip&callnative=1" target="_blank" rel="noopener">🚕 高德：酒店→河南博物院</a>
+              <!-- 4F -->
+              <g class="park-node" tabindex="0" role="button" aria-label="4F · 电梯上四楼 · 13 展厅，云纹铜禁 · 留意四楼闭厅时间" data-park="museum" data-step="ms1" filter="url(#p-sh-mus)">
+                <rect class="node-card" x="92" y="18" width="254" height="60" rx="12" stroke="#a8d5db"/>
+                <circle class="node-circle" cx="52" cy="48" r="21" fill="#1f6f78"/>
+                <text x="52" y="53" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">4F</text>
+                <text x="104" y="39" font-size="13" font-weight="700" fill="#1f2428">电梯上四楼 · 13 展厅</text>
+                <text x="104" y="58" font-size="11.5" fill="#4b535d">云纹铜禁 · 留意四楼闭厅时间</text>
+                <text class="check-badge" x="336" y="38" font-size="16" font-weight="700" fill="#2f855a" text-anchor="end">✓</text>
+              </g>
+              <!-- 3F -->
+              <g class="park-node" tabindex="0" role="button" aria-label="3F · 10 展厅及唐宋展区，汝窑天蓝釉刻花鹅颈瓶、武则天金简" data-park="museum" data-step="ms2" filter="url(#p-sh-mus)">
+                <rect class="node-card" x="92" y="100" width="254" height="60" rx="12" stroke="#a8d5db"/>
+                <circle class="node-circle" cx="52" cy="130" r="21" fill="#1f6f78"/>
+                <text x="52" y="135" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">3F</text>
+                <text x="104" y="121" font-size="13" font-weight="700" fill="#1f2428">10 展厅及唐宋展区</text>
+                <text x="104" y="140" font-size="11.5" fill="#4b535d">汝窑天蓝釉刻花鹅颈瓶、武则天金简</text>
+                <text class="check-badge" x="336" y="120" font-size="16" font-weight="700" fill="#2f855a" text-anchor="end">✓</text>
+              </g>
+              <!-- 2F -->
+              <g class="park-node" tabindex="0" role="button" aria-label="2F · 5 展厅 · 西汉壁画，四神云气图" data-park="museum" data-step="ms3" filter="url(#p-sh-mus)">
+                <rect class="node-card" x="92" y="182" width="254" height="60" rx="12" stroke="#a8d5db"/>
+                <circle class="node-circle" cx="52" cy="212" r="21" fill="#1f6f78"/>
+                <text x="52" y="217" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">2F</text>
+                <text x="104" y="203" font-size="13" font-weight="700" fill="#1f2428">5 展厅 · 西汉壁画</text>
+                <text x="104" y="222" font-size="11.5" fill="#4b535d">四神云气图</text>
+                <text class="check-badge" x="336" y="202" font-size="16" font-weight="700" fill="#2f855a" text-anchor="end">✓</text>
+              </g>
+              <!-- 1F -->
+              <g class="park-node" tabindex="0" role="button" aria-label="1F · 1–4 展厅 · 五件馆藏，骨笛、方鼎、鸮尊、玉柄铁剑、莲鹤方壶" data-park="museum" data-step="ms4" filter="url(#p-sh-mus)">
+                <rect class="node-card" x="92" y="264" width="254" height="60" rx="12" stroke="#1f6f78"/>
+                <circle class="node-circle" cx="52" cy="294" r="21" fill="#175961"/>
+                <text x="52" y="299" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">1F</text>
+                <text x="104" y="285" font-size="13" font-weight="700" fill="#1f2428">1–4 展厅 · 五件馆藏</text>
+                <text x="104" y="304" font-size="10.5" fill="#646c75">骨笛、方鼎、鸮尊、玉柄铁剑、莲鹤方壶</text>
+                <text class="check-badge" x="336" y="284" font-size="16" font-weight="700" fill="#2f855a" text-anchor="end">✓</text>
+              </g>
+              <!-- 文创 -->
+              <g class="park-node" tabindex="0" role="button" aria-label="文创 · 一楼文创店，盖纪念章、选考古盲盒，12:45 前出馆" data-park="museum" data-step="ms5" filter="url(#p-sh-mus)">
+                <rect class="node-card" x="92" y="346" width="254" height="60" rx="12" stroke="#a8d5db"/>
+                <circle class="node-circle" cx="52" cy="376" r="21" fill="#25293e"/>
+                <text x="52" y="381" font-size="11.5" font-weight="800" fill="#f6c478" text-anchor="middle">文创</text>
+                <text x="104" y="367" font-size="13" font-weight="700" fill="#1f2428">一楼文创店</text>
+                <text x="104" y="386" font-size="11.5" fill="#4b535d">盖纪念章、选考古盲盒，12:45 前出馆</text>
+                <text class="check-badge" x="336" y="366" font-size="16" font-weight="700" fill="#2f855a" text-anchor="end">✓</text>
+              </g>
+            </svg>
+            <p class="park-map-tip">点站点打卡，进度保存在当前设备</p>
           </div>
-          <div class="transit">🚶 博物院旁步行 700m 吃合记（或打车顺路去东区店，更近酒店！）</div>
-
-          <div class="stop">
-            <div class="stop-head">
-              <span class="stop-title">【可选】本地平价老字号午餐：葛记焖饼 / 清真·合记</span>
-              <span class="stop-time">13:00 – 14:30</span>
-            </div>
-            <div class="stop-meta">人均 ¥38–39 <span class="food-tag">醇厚不辣 · 顺路回酒店</span> · ⚠️ 人民路合记老街店已暂停营业</div>
-            <p class="stop-body">• <strong>顺路回酒店王牌：葛记焖饼（经一路店 · 高德 4.7 分 · ¥39）</strong>，就在农业路回酒店正路上！必点<strong>坛子肉焖饼 + 手工红豆粥</strong>，油润酱香完全不辣，两人七八十块吃撑。<br>
-            • <strong>博物院旁步行 700m：清真·合记（河南博物院店 · 高德 4.5 分 · ¥38）</strong>，不倒辣椒油就是纯鲜羊骨白汤；不去博物院则直接在酒店旁<strong>郑东万象城</strong>舒服解决。</p>
-            <a class="amap-link" href="https://uri.amap.com/navigation?from=113.672097,34.788263,%E6%B2%B3%E5%8D%97%E5%8D%9A%E7%89%A9%E9%99%A2&to=113.697732,34.787878,%E8%91%9B%E8%AE%B0%E7%84%96%E9%A5%BC%28%E7%BB%8F%E4%B8%80%E8%B7%AF%E5%BA%97%29&mode=car&src=trip&callnative=1" target="_blank" rel="noopener">🥘 高德：葛记焖饼(经一路4.7分)</a>
-            <a class="amap-link" href="https://uri.amap.com/navigation?from=113.672097,34.788263,%E6%B2%B3%E5%8D%97%E5%8D%9A%E7%89%A9%E9%99%A2&to=113.673276,34.794778,%E6%B8%85%E7%9C%9F%C2%B7%E5%90%88%E8%AE%B0%28%E6%B2%B3%E5%8D%97%E5%8D%9A%E7%89%A9%E9%99%A2%E5%BA%97%29&mode=walk&src=trip&callnative=1" target="_blank" rel="noopener">🚶 高德：清真·合记(博物院店)</a>
-          </div>
-          <div class="transit">🚇 农业南路锦江之星取行李/退房 → 坐 1 号线 2 站（6m）抵郑州东站（⚠️ 地铁转高铁仍需过铁路安检，请提前 45–50 分钟到站！）</div>
-
-          <div class="stop">
-            <div class="stop-head">
-              <span class="stop-title">郑州东 → 西安北（车次极多，按所买车次出发）</span>
-              <span class="stop-time">午间 11:30–14:00 或 下午 15:46 / 16:35</span>
-            </div>
-            <div class="stop-meta">12306 实测参考：若直接返程可选午间快车；留弹性可选 G3165(15:46–17:47) 或 G367(16:35–18:30)</div>
-            <p class="stop-body">提前 50 分钟到站安检，体力满格轻松回西安吃晚饭！</p>
-            <a class="amap-link" href="https://uri.amap.com/navigation?from=113.755178,34.762482,%E9%94%A6%E6%B1%9F%E4%B9%8B%E6%98%9F&to=113.779558,34.759081,%E9%83%91%E5%B7%9E%E4%B8%9C%E7%AB%99&mode=bus&src=trip&callnative=1" target="_blank" rel="noopener">🚇 高德：酒店→郑州东站</a>
-          </div>
-        </div>
+          <details><summary>开放时间、讲解和一楼展厅</summary>
+            <p>提前录好两人证件。开放时间参考 09:00–20:30，19:30 停止入馆，假期以馆方公告为准。语音导览约 ¥20，拼团讲解约 ¥30–50/人。</p>
+            <p>一楼按展厅逛。1 厅贾湖骨笛，2 厅杜岭方鼎、妇好鸮尊，3 厅玉柄铁剑，4 厅莲鹤方壶。</p>
+          </details>
+          <details><summary>午餐点单 · 少辣</summary>
+            <p>合记选羊肉烩面，不加辣椒油。葛记选坛子肉焖饼配红豆粥。</p>
+          </details>
+        </aside>
       </div>
     </section>
 
@@ -2045,6 +1982,26 @@
     renderChecklist();
     renderPacking();
 
+    // 打印时保留备选路线和细节，结束后恢复原来的展开状态。
+    let printDetails = [];
+    window.addEventListener('beforeprint', () => {
+      printDetails = [...document.querySelectorAll('.trip-day details:not([open])')];
+      printDetails.forEach(item => item.open = true);
+    });
+    window.addEventListener('afterprint', () => {
+      printDetails.forEach(item => item.open = false);
+      printDetails = [];
+    });
+
+    const returnDay = document.getElementById('tab-day3');
+    const routeButtons = returnDay.querySelectorAll('[data-route]');
+    routeButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        returnDay.classList.toggle('direct', button.dataset.route === 'direct');
+        routeButtons.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+      });
+    });
+
     // 景区动态路线图：点击站点实时打卡（本地持久保存）
     const PARK_KEY = 'zz_kf_newyear_2026_park_checkins_v1';
     let parkSaved = {};
@@ -2057,6 +2014,7 @@
         const s = node.dataset.step;
         const done = !!parkSaved[s];
         node.classList.toggle('checked', done);
+        node.setAttribute('aria-pressed', String(done));
         if (counts[p]) {
           counts[p][1] += 1;
           if (done) counts[p][0] += 1;
@@ -2064,11 +2022,17 @@
       });
       Object.entries(counts).forEach(([p, [done, total]]) => {
         const el = document.getElementById('stat-' + p);
-        if (el) el.textContent = `已打卡 ${done} / ${total} 站`;
+        if (el) el.textContent = `打卡 ${done}/${total}`;
       });
     }
 
     document.querySelectorAll('.park-node[data-park]').forEach(node => {
+      node.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          if (!event.repeat) node.dispatchEvent(new MouseEvent('click'));
+        }
+      });
       node.addEventListener('click', () => {
         const s = node.dataset.step;
         parkSaved[s] = !parkSaved[s];
