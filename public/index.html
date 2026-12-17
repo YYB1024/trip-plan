@@ -221,23 +221,6 @@
       .stay-grid { grid-template-columns: 1fr; gap: 14px; }
       .transfer { border: 0; padding: 0; }
     }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
-    }
-    .mini-box {
-      background: #fcfbfa;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 13.5px;
-    }
-    .mini-box h3 {
-      margin: 0 0 6px;
-      font-size: 15px;
-      color: var(--accent);
-    }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -382,55 +365,115 @@
       .trip-day .park-map-wrap { margin-inline: -8px; }
       .trip-day .park-map-head { margin-inline: 8px; }
     }
-    .check-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-    .progress-bar {
-      height: 8px;
-      background: #ece6dd;
-      border-radius: 999px;
-      overflow: hidden;
+    /* 行前速查与清单 */
+    #tab-tips { --tone: #344d81; --wash: #eef3fc; --sky: #27395f; --horizon: #537caa; }
+    #tab-checklist { --tone: #933c39; --wash: #fff0eb; --sky: #863137; --horizon: #d87643; }
+    #tab-packing { --tone: #22634f; --wash: #eaf6ef; --sky: #15524b; --horizon: #509a80; }
+    #tab-food { --tone: #923d1b; --wash: #fff1df; --sky: #923d1b; --horizon: #df8831; }
+    .guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; align-items: start; }
+    .guide h3 { color: var(--tone); }
+    .guide .fine { color: var(--muted); margin: 12px 0 0; font-size: 12px; }
+    .quick-facts { margin: 10px 0 0; font-size: 13px; }
+    .quick-facts div { display: grid; grid-template-columns: 4.5em 1fr; gap: 10px; padding-bottom: 12px; }
+    .quick-facts dt { color: var(--tone); font-weight: 700; }
+    .quick-facts dd { margin: 0; }
+    .list-status, .food-intro {
+      background: var(--wash);
+      padding: 12px 18px;
+      border-radius: 0 0 14px 14px;
       margin-bottom: 14px;
+      font-size: 13px;
     }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent), #e08e45);
-      transition: width 0.2s ease;
+    .list-status > div:first-child, .list-status label, .guide-grid h3 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
+    .list-status b { font-size: 15px; color: var(--tone); }
+    .list-status label { margin-left: auto; cursor: pointer; min-height: 32px; gap: 5px; }
+    .list-status small { color: #525e64; font-size: 12px; }
+    .list-status p { margin: 0; }
+    .progress-bar { height: 6px; background: #0001; border-radius: 4px; overflow: hidden; margin: 6px 0 9px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--tone), var(--horizon)); }
+    .guide input { accent-color: var(--tone); margin: 0; width: 17px; height: 17px; flex: none; }
+    .guide-grid h3 small { margin-left: auto; background: var(--wash); padding: 2px 9px; border-radius: 12px; font-size: 12px; }
     .check-item {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
-      padding: 9px 10px;
-      border-bottom: 1px solid #f2ede6;
-      cursor: pointer;
-      font-size: 14px;
-    }
-    .check-item:last-child { border-bottom: none; }
-    .check-item input {
-      margin-top: 4px;
-      width: 17px;
-      height: 17px;
-      accent-color: var(--accent);
+      gap: 9px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
       cursor: pointer;
     }
-    .check-item.done span {
-      text-decoration: line-through;
-      color: var(--muted);
+    .check-item:last-child { border-bottom: 0; padding-bottom: 3px; }
+    .check-item input { margin-top: 2px; }
+    .check-item small { display: block; margin-top: 2px; color: #505c64; font-size: 13px; font-weight: 400; }
+    .check-item .list-date { color: var(--tone); font-weight: 650; white-space: nowrap; }
+    .check-item:has(:checked) { color: #56665d; }
+    .check-item:has(:checked) .list-date { color: #32715b; }
+    @media (hover: hover) {
+      .check-item:hover { background: var(--wash); }
     }
-    .pill-date {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 1px 7px;
-      border-radius: 6px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      margin-right: 6px;
+    .check-item > span:last-child { font-weight: 550; }
+    #packing-box .check-item { min-height: 40px; }
+    .check-item input:checked { accent-color: #317058; }
+    .all-done { text-align: center; color: var(--tone); font-weight: 600; }
+    .guide .route-options button { border-color: #e9cab5; }
+    .guide .list-status small { margin-left: 3px; }
+    @media screen and (max-width: 360px) {
+      .guide .list-status small { font-size: 11px; }
+    }
+    .guide .dining { padding-block: 0; }
+    .guide .dining .meal-nav a { padding: 7px 10px; }
+    .dining article {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr auto;
+      grid-template-areas: "name dish nav" "name meta nav";
+      column-gap: 18px;
+      row-gap: 3px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      break-inside: avoid;
+    }
+    .dining article:last-child { border-bottom: 0; }
+    .meal-title { grid-area: name; }
+    .meal-title small { color: var(--tone); background: var(--wash); border-radius: 5px; padding: 2px 6px; font-weight: 600; }
+    .meal-title h3 { display: inline; color: var(--ink); margin-left: 5px; }
+    .meal-title span { display: block; margin-top: 4px; }
+    .meal-choice { grid-area: dish; }
+    .meal-choice p, .meal-title span, .meal-meta { color: #505c64; font-size: 13px; margin: 1px 0; }
+    .meal-meta { grid-area: meta; }
+    .meal-meta span { font-weight: 600; color: var(--tone); }
+    .meal-nav { grid-area: nav; text-align: right; }
+    .meal-nav b { color: var(--tone); display: block; font-size: 16px; }
+    .meal-nav small { font-weight: 400; font-size: 12px; }
+    .meal-nav .amap-link { margin-right: 0; }
+    @media screen {
+      .guide.pending .check-item:has(input:checked), .guide.pending .complete, .dining .filtered { display: none; }
+    }
+    @media screen and (max-width: 760px) {
+      .guide-grid { grid-template-columns: 1fr; gap: 10px; }
+      .guide .day-path > div { grid-template-columns: 3.4em 1fr; }
+      .list-status, .food-intro { padding: 10px 12px; margin-bottom: 10px; }
+      .list-status > div:first-child { flex-wrap: wrap; gap: 5px; }
+      .check-item { gap: 7px; font-size: 13.5px; padding: 7px 0; }
+      .dining article {
+        grid-template-columns: 1fr auto;
+        grid-template-areas: "name nav" "meta nav" "dish dish";
+        gap: 4px;
+      }
+      .meal-title h3 { margin: 0; font-size: 15px; }
+      .meal-title small { display: inline-block; margin-right: 6px; }
+      .meal-title span { display: inline-block; margin-left: 4px; }
+      .meal-meta, .meal-title span { font-size: 12px; }
+      .meal-choice { font-size: 13px; }
+    }
+    @media print {
+      .guide .list-status label, .guide .list-status small, .guide .all-done { display: none; }
+      .guide .guide-grid { align-items: start; }
+      .guide .meal-nav { white-space: nowrap; }
+      .guide .dining article { padding-block: 9px; }
     }
     .amap-link {
       display: inline-flex;
@@ -720,10 +763,6 @@
       .stay h2 { gap: 4px; }
       .stay dl { column-gap: 9px; }
       .metro { padding: 9px 6px; gap: 4px; font-size: 13px; }
-      .grid-2 { grid-template-columns: 1fr; gap: 10px; }
-      .mini-box { padding: 11px 12px; font-size: 13px; }
-      .mini-box h3 { font-size: 14.5px; }
-
       /* 所有表格在手机端自动转成垂直卡片，彻底告别挤成竖条或左右溢出 */
       table, tbody { display: block; width: 100%; }
       thead { display: none; }
@@ -765,7 +804,6 @@
         gap: 2px 8px;
         font-size: 13px;
       }
-      .check-item { padding: 10px 6px; font-size: 13.5px; }
       .route-svg-desktop { display: none; }
       .route-svg-mobile { display: block; }
       .route-map-box { padding: 8px 4px 4px; }
@@ -1545,166 +1583,290 @@
     </section>
 
     <!-- 避坑与技巧 -->
-    <section id="tab-tips" class="panel">
-      <div class="card">
-        <h2>🔥 抢票难度排行 & 精准放票时间（照表定闹钟）</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>难度</th>
-              <th>项目</th>
-              <th>放票 / 抢座时间</th>
-              <th>必胜技巧</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong style="color:#c53030;">★★★★★<br>TOP 1</strong></td>
-              <td><strong>河南博物院</strong><br>（1.2 上午场免费票）</td>
-              <td><strong>提前 5 日（不含当日）16:30</strong><br>即 <strong>12 月 28 日（周一）16:30</strong><br><span style="font-size:12px;color:var(--muted);">（官方小程序实核 · 1个号可约3人）</span></td>
-              <td>提前 5 分钟在「河南博物院」小程序录好两人身份证号，1 个号可约 3 人，选 9:00–12:00；不去及时取消即可（7天内取消3次才限制），<strong>拒买黄牛</strong></td>
-            </tr>
-            <tr>
-              <td><strong style="color:#c05621;">★★★★☆<br>TOP 2</strong></td>
-              <td><strong>万岁山演出预约座</strong><br>（打铁花 + 三打祝家庄）</td>
-              <td><strong>1 月 1 日入园后定时抢</strong><br>常规 <strong>14:00</strong> 祝家庄 / <strong>14:30</strong> 打铁花<br><span style="font-size:12px;color:var(--muted);">（须已刷证入园且在景区内）</span></td>
-              <td><strong>优先用「支付宝」搜「万岁山武侠城」小程序抢</strong>（微信高峰易卡爆）！抢前离开舞台人多区找空旷处信号好，1 个号可约 2 人；选座首选 <strong>C/D 区（避第1排木栏杆）</strong>，没坐票选站票视野更好，对号入座</td>
-            </tr>
-            <tr>
-              <td><strong style="color:#b7791f;">★★★☆☆<br>TOP 3</strong></td>
-              <td><strong>1.2 郑州东 → 西安北（待购）</strong><br>（方特双保险已买 ✅）</td>
-              <td>12.31 去程 T2238 已购 ✅<br>返程郑州东：<strong>12.19 14:15</strong> 起售</td>
-              <td>12306 提前用「购票信息预填」卡点抢 1.2 返程票，未抢到立刻顺手候补；方特已买日夜 ¥187 + 夜场 ¥119 双保险（入园前先退多余单）</td>
-            </tr>
-            <tr>
-              <td><strong style="color:#276749;">★★☆☆☆<br>好买</strong></td>
-              <td><strong>郑开城际往返</strong><br>（万岁山已买 ¥95/人 ✅）</td>
-              <td>郑开城际：<strong>12.18 14:15</strong>（东站）/<br><strong>15:00</strong>（宋城路返程）</td>
-              <td>郑开城际每天 240+ 趟，但元旦提前锁座防无座；去程选 <strong>09:55–10:30</strong>（刚好衔接宋园 11:00 开门），返程锁 C2893 21:24（兜底 C2991 21:55）</td>
-            </tr>
-          </tbody>
-        </table>
+    <section id="tab-tips" class="panel trip-day guide">
+      <header class="day-cover">
+        <div><small>入园 · 换乘 · 散场</small><h2>避坑与实用技巧</h2></div>
+        <svg viewBox="0 0 250 96" fill="none" stroke="#ffefcd" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="148" cy="55" r="43" fill="#ffda8b" stroke="none" opacity=".26"/>
+          <path fill="#172446" fill-opacity=".32" stroke="none" d="M0 94Q54 46 131 76T255 60V100H0Z"/>
+          <path d="M39 79Q37 58 74 68T112 46M184 56Q233 51 216 76T153 90" stroke-dasharray="4 5"/>
+          <path d="M148 9Q163 20 182 22V45Q182 67 148 85Q114 67 114 45V22Q133 20 148 9Z" fill="#243455" fill-opacity=".42"/>
+          <path d="M148 18Q164 28 174 28V45Q174 63 148 76Q122 63 122 45V28Q137 25 148 18Z"/>
+          <path d="M135 45l9 9 17-20" stroke-width="4" stroke-linecap="round"/>
+          <path d="M75 53Q48 23 75 21Q102 23 75 53Z"/><circle cx="75" cy="33" r="5"/>
+          <path d="M92 9v12m-6-6h12m107 10v16m-8-8h16m7-21v8m-4-4h8"/>
+        </svg>
+      </header>
+      <div class="day-focus">
+        <div><strong>方特 · 先退票，再刷证</strong>日夜 ¥187、夜场 ¥119 二选一。先在抖音退掉不用的票，本人身份证＋刷脸限入园一次。</div>
+        <div><strong>万岁山 · 先入园，再抢座</strong>刷证后留在园内。13:55 找空旷处开定位，用支付宝搜「万岁山武侠城」。</div>
       </div>
-
-      <div class="card">
-        <h2>🛡️ 门票 & 景区避坑指南</h2>
-        <div class="grid-2">
-          <div class="mini-box">
-            <h3>🎡 郑州方特：潮新年已官宣 & 避坑</h3>
-            <p>• <strong>跨年夜已官宣营业至 0:00</strong>：2026.12.18–2027.1.3 常规 10:00–21:30，<strong>12.31 延时至 0:00</strong>（零点倒计时、城堡大秀、飘雪、斯外戈/胡瀚文）。<br>
-            • <strong>双保险防误核销</strong>：刷本人身份证+人脸仅可入园 1 次，<strong>进闸机前务必先把不用的那笔抖音订单退掉</strong>！<br>
-            • <strong>冬季贴士</strong>：梦幻王国冬季闭园认准【欢乐世界】；《逃出恐龙岛》冬季常停运（若偶开须自备雨衣）；园内餐饮偏贵建议自备零食+保温杯。</p>
-          </div>
-          <div class="mini-box">
-            <h3>🔥 开封万岁山：支付宝抢座 & 散场防堵</h3>
-            <p>• <strong>支付宝定时抢座</strong>：刷证入园后，常规 <strong>14:00 抢《三打祝家庄》、14:30 抢《打铁花》</strong>，优先用<strong>支付宝小程序</strong>（比微信流畅得多）在空旷处开抢，选 <strong>C/D 中间区</strong>（避第1排栏杆，对号入座不用早吹冷风）。<br>
-            • <strong>散场防堵 & 保暖</strong>：晚上看打铁花极阴冷务必贴足暖宝宝；<strong>20:30 散场千万别在正门口叫车</strong>，往东京大道外围宽路走一段再叫（或看旅游专线 2 号线直达宋城路站）。</p>
-          </div>
-          <div class="mini-box">
-            <h3>🏛️ 河南博物院：预约与讲解</h3>
-            <p>• <strong>免费但极抢手</strong>：实行实名预约制（常规周一闭馆，法定节假日除外），元旦假期务必提前 3–5 天盯官方公众号/小程序放票。<br>
-            • <strong>讲解别乱花钱</strong>：租官方 20 元语音导览或现场拼团人工讲解（30–50 元/人）性价比最高；文创考古盲盒认准馆内官方一楼文创店。</p>
-          </div>
-          <div class="mini-box">
-            <h3>🚇 郑州东站 & 交通防踩坑</h3>
-            <p>• <strong>东站单向免安检（极重要！）</strong>：<strong>高铁出站→转地铁走 E/D 口免安检</strong>；但<strong>坐地铁→进高铁站仍需重新过铁路安检</strong>！检票口 1–15 号靠西、15–32 号靠东，请提前 40–50 分钟到站。<br>
-            • <strong>12.31 方特零点散场</strong>：去程 8 号线最爽（22 分钟+走 669m）；若零点 8 号线未延时，<strong>千万别在正门口叫车</strong>，往绿博园站/主干道外走 500–800 米避开拥堵再叫车。<br>
-            • <strong>郑开城际提前买</strong>：12.18 提前在 12306 锁 1.1 往返城际票（返程选 C2893 21:24 或兜底 C2991 21:55），防元旦临时买成无座。</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>🍜 吃喝避辣 & 冬季穿衣小技巧</h2>
-        <div class="grid-2">
-          <div class="mini-box">
-            <h3>🥢 少辣/清淡点单防踩雷</h3>
-            <p>• <strong>烩面</strong>：合记/萧记本身都是不辣的骨汤/三鲜汤，<strong>别主动加桌上的红油辣椒</strong>即可。<br>
-            • <strong>葛记焖饼</strong>：完全不辣但偏酱香油润，<strong>必配一碗手工红豆粥</strong>解腻。<br>
-            • <strong>避坑胡辣汤</strong>：河南胡辣汤胡椒味偏辛辣，早餐不习惯可直接选<strong>豆腐脑、咸豆浆、油馍头、肉盒</strong>。<br>
-            • <strong>开封灌汤包</strong>：小心烫嘴！记住“轻轻提、慢慢移、先开窗、后喝汤”，搭酸甜口鲤鱼焙面完全不辣。</p>
-          </div>
-          <div class="mini-box">
-            <h3>🧣 跨年防寒保命四件套</h3>
-            <p>• 郑州/开封 12 月底–1 月初典型气温 <strong>-2℃ ~ 7℃ 干冷有风</strong>，连着两晚都有室外夜游（方特跨年 + 万岁山打铁花）。<br>
-            • 必带：<strong>防风羽绒服 + 帽子围巾手套 + 暖宝宝（身体+手机各备几片）+ 保温杯</strong>（景区和地铁站装热水超救命）。<br>
-            • 穿一双防滑保暖的轻便运动鞋，别穿硬底靴子或高跟鞋。</p>
-          </div>
-        </div>
+      <div class="guide-grid">
+        <article class="card">
+          <h3>放票与抢座时间</h3>
+          <dl class="day-path">
+            <div><dt>12.18</dt><dd><b>郑开城际 · 1 月 1 日往返</b>
+              <p>14:15 郑州东 → 宋城路（参考 09:55）<br>15:00 宋城路 → 郑州东</p>
+            </dd></div>
+            <div><dt>12.19</dt><dd><b>14:15 购 1 月 2 日返程票</b>
+              <p>郑州东 → 西安北。12306 提前预填，没票就候补。去程 T2238 已购。</p>
+            </dd></div>
+            <div><dt>12.28</dt><dd><b>16:30 约河南博物院 · 可选</b>
+              <p>小程序提前 5 分钟填两人证件，约 1 月 2 日 09:00–12:00 场。免费实名，不去及时取消。</p>
+            </dd></div>
+            <div><dt>01.01</dt><dd><b>14:00 三打祝家庄<br>14:30 打铁花</b>
+              <p>1 个账号约 2 人。首选 C/D 区中间，避开首排栏杆，没座再看站票。按号入座。</p>
+            </dd></div>
+          </dl>
+          <p class="fine">开售、场次及名额以 12306 和景区当天公告为准。</p>
+        </article>
+        <article class="card">
+          <h3>换乘与散场</h3>
+          <dl class="quick-facts">
+            <div><dt>郑州东站</dt><dd>铁路转地铁看 E/D 口免检指引。<b>地铁转铁路要安检，提前 40–50 分钟到站。</b><br>西广场近 1–15 号口，东广场近 15–32 号口。</dd></div>
+            <div><dt>方特<br>00:00</dt><dd>先查 8 号线延时和换乘末班车。赶不上就往绿博园站或主路走 <b>500–800 米</b>再叫车。</dd></div>
+            <div><dt>万岁山<br>20:30</dt><dd>避开正门，在东京大道外围叫车。赶 <b>21:24 C2893</b> 只有 54 分钟，<b>21:55 C2991</b> 更宽裕。旅游专线 2 号线先查末班。</dd></div>
+          </dl>
+          <details><summary>方特 · 冬季开放项目和跨年演出</summary>
+            <p>去欢乐世界，别走到冬季闭园的梦幻王国。8 号线约 22 分钟到绿博园，步行约 670 米。逃出恐龙岛冬季可能停运，开放时备雨衣。</p>
+            <p>活动期 12.18–1.3，常规 10:00–21:30，12.31 计划至零点。城堡秀、飘雪、倒计时及嘉宾（斯外戈、胡瀚文）看「方特旅游」当天排期。</p>
+          </details>
+          <details><summary>博物院 · 预约规则、讲解与文创</summary>
+            <p>按提前 5 日放票准备，一个账号可约 3 人。周一通常闭馆，节假日另看公告。走官方渠道，留意 7 天内取消 3 次的限制，规则以馆方为准。</p>
+            <p>语音导览约 ¥20，拼团讲解 ¥30–50/人。考古盲盒在一楼文创店。</p>
+          </details>
+          <details><summary>两晚防寒与少辣点单</summary>
+            <p>气温参考 −2 至 7℃，行前查预报。带防风羽绒服、帽子围巾手套、暖贴、保温杯和零食，穿防滑鞋。</p>
+            <p>胡辣汤胡椒味重，可换豆腐脑、咸豆浆、油馍头或肉盒。烩面不加红油，焖饼配红豆粥。灌汤包先开小口散热。</p>
+          </details>
+        </article>
       </div>
     </section>
 
     <!-- 抢票清单 -->
-    <section id="tab-checklist" class="panel">
-      <div class="card">
-        <div class="check-header">
-          <h2 style="margin:0;">✅ 行前订房 & 抢票清单（自动本地保存）</h2>
-          <span id="check-stat" style="font-size:13px; font-weight:700; color:var(--accent);">0 / 9</span>
+    <section id="tab-checklist" class="panel trip-day guide">
+      <header class="day-cover">
+        <div><small>交通 · 门票 · 住宿</small><h2>抢票与预订清单</h2></div>
+        <svg viewBox="0 0 250 96" fill="none" stroke="#fff0ce" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="146" cy="52" r="44" fill="#ffd38d" stroke="none" opacity=".25"/>
+          <path d="M5 87H238M29 76H78M10 67H48M209 25H246M219 35H240"/>
+          <g transform="rotate(-10 144 48)">
+            <path d="M87 17H200V39A10 10 0 0 0 200 59V81H87V59A10 10 0 0 0 87 39Z" fill="#732e34" fill-opacity=".5"/>
+            <path d="M164 17V81" stroke-dasharray="4 4"/>
+            <path d="M174 33H190M174 38H190M174 42H190M174 50H190M174 53H190M174 59H190M174 65H190"/>
+            <rect x="108" y="28" width="35" height="35" rx="7"/>
+            <path d="M108 49H143M114 35H137M125 35V49M117 63L110 72M134 63L141 72M113 69H138"/>
+            <circle cx="116" cy="56" r="1.7"/><circle cx="135" cy="56" r="1.7"/>
+          </g>
+          <path d="M48 15v18m-9-9h18m11 12v10m-5-5h10"/>
+        </svg>
+      </header>
+      <div class="list-status">
+        <div><b>已完成 <span id="check-stat" aria-live="polite">0 / 9</span></b><small>本机自动保存</small>
+          <label><input type="checkbox" class="pending-only"> 只看待办</label>
         </div>
         <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
-        <div id="checklist-box"></div>
+        <p>酒店 12.30 12:00 前可免费取消 · 方特先退票再刷证</p>
       </div>
+      <div class="guide-grid" id="checklist-box">
+        <article class="card">
+          <h3>按日期办理<small></small></h3>
+          <label class="check-item">
+            <input type="checkbox" data-id="t3"><span class="list-date">12.18</span>
+            <span>购 1 月 1 日郑开往返票<small>14:15 抢去程，15:00 抢回程<br>参考 09:55 去，21:24 或 21:55 回</small></span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-id="t5"><span class="list-date">12.19</span>
+            <span>14:15 · 郑州东 → 西安北<small>1 月 2 日直返 11:30–14:00<br>逛馆后选 G3165 15:46 / G367 16:35</small></span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-id="t7"><span class="list-date">12.28</span>
+            <span>16:30 · 河南博物院（可选）<small>1 月 2 日上午场 · 免费实名，可取消</small></span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-id="t8"><span class="list-date">12.30</span>
+            <span>晚间 · 行前确认<small>看天气选方特票、查 8 号线延时<br>致电酒店备注高楼层安静房</small></span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-id="t9"><span class="list-date">01.01</span>
+            <span>万岁山 · 园内开定位，用支付宝<small>14:00 三打祝家庄 / 14:30 打铁花<br>选 C/D 区中间，避开首排</small></span>
+          </label>
+        </article>
+        <article class="card">
+          <h3>车票、酒店与门票<small></small></h3>
+          <label class="check-item">
+            <input type="checkbox" data-id="t2_T2238"><span class="list-date">12.31</span>
+            <span>T2238 · 西安北 → 郑州东<small>08:20–10:06 · 二等座 ¥243 × 2 = ¥486</small></span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-id="t1"><span class="list-date">12.31</span>
+            <span>锦江之星 · 郑东万象城店<small>住到 1 月 2 日 · 两晚 ¥436 含双早</small></span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-id="t4"><span class="list-date">12.31</span>
+            <span>方特欢乐世界 · 抖音两单<small>日夜 ¥187 / 夜场 ¥119 · 免预约</small></span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-id="t6"><span class="list-date">01.01</span>
+            <span>开封万岁山武侠城<small>¥95 × 2 = ¥190 · 收藏景区小程序</small></span>
+          </label>
+        </article>
+      </div>
+      <p class="all-done" hidden>全部完成，取消筛选可查看完整清单。</p>
     </section>
 
     <!-- 必备物品 -->
-    <section id="tab-packing" class="panel">
-      <div class="card">
-        <div class="check-header">
-          <h2 style="margin:0;">🎒 必备物品打包清单（冬季跨年专属 · 可勾选）</h2>
-          <span id="pack-stat" style="font-size:13px; font-weight:700; color:var(--teal);">0 / 15</span>
+    <section id="tab-packing" class="panel trip-day guide">
+      <header class="day-cover">
+        <div><small>3 天 2 晚 · 冬季出行</small><h2>必备物品</h2></div>
+        <svg viewBox="0 0 250 96" fill="none" stroke="#eaffde" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="148" cy="53" r="44" fill="#fcf2a1" stroke="none" opacity=".24"/>
+          <path d="M8 90H247M38 90L65 51L89 78L105 64L114 75M55 66L64 63L72 69L75 62M180 74L202 46L237 89M194 57L203 60L208 54"/>
+          <g fill="#1b4c44" fill-opacity=".5">
+            <path d="M128 37V16Q128 9 134 9H156Q162 9 162 16V37H155V16H135V37Z"/>
+            <rect x="112" y="32" width="66" height="51" rx="9"/>
+            <rect x="90" y="58" width="32" height="29" rx="5"/>
+          </g>
+          <path d="M101 58V53H112V58M98 58V87M114 58V87M128 43V73M139 43V73M150 43V73M161 43V73M70 18V36M62 22L78 32M78 22L62 32M209 9V27M201 13L217 23M217 13L201 23"/>
+          <circle cx="129" cy="87" r="3"/><circle cx="166" cy="87" r="3"/>
+        </svg>
+      </header>
+      <div class="list-status">
+        <div><b>已完成 <span id="pack-stat" aria-live="polite">0 / 15</span></b><small>本机自动保存</small>
+          <label><input type="checkbox" class="pending-only"> 只看未完成</label>
         </div>
-        <div class="progress-bar"><div class="progress-fill" id="pack-progress-fill" style="background:linear-gradient(90deg, var(--teal), #38a3a5);"></div></div>
-        <div id="packing-box"></div>
+        <div class="progress-bar"><div class="progress-fill" id="pack-progress-fill"></div></div>
+        <p>两人身份证原件随身带 · 开封轻装出行</p>
       </div>
+      <div class="guide-grid" id="packing-box">
+        <article class="card">
+          <h3>证件与手机<small></small></h3>
+          <label class="check-item">
+            <input type="checkbox" data-pack-id="p1">
+            <span>两人身份证原件</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-pack-id="p2">
+            <span>学生证或优待证（如有，核对万岁山半价资格）</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-pack-id="p3">
+            <span>登录 12306、方特旅游，开通郑州地铁码<small>收藏万岁山、河南博物院小程序</small></span>
+          </label>
+        </article>
+        <article class="card">
+          <h3>两晚户外保暖<small></small></h3>
+          <label class="check-item">
+            <input type="checkbox" data-pack-id="p4">
+            <span>防风羽绒服＋保暖内衣或毛衣（叠穿）</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-pack-id="p5">
+            <span>帽子、围巾、手套</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-pack-id="p6">
+            <span>暖贴 10–15 片</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-pack-id="p7">
+            <span>防滑运动鞋＋厚袜子</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-pack-id="p8">
+            <span>两套换洗内衣和睡衣</span>
+          </label>
+        </article>
+        <article class="card">
+          <h3>电源与随身物品<small></small></h3>
+          <label class="check-item">
+            <input type="checkbox" data-pack-id="p9">
+            <span>充电宝充满电，带数据线、充电头</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-pack-id="p10">
+            <span>保温杯装好热水</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-pack-id="p11">
+            <span>轻便双肩包或斜挎包</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-pack-id="p12">
+            <span>隔音耳塞（可选）</span>
+          </label>
+        </article>
+        <article class="card">
+          <h3>洗漱与应急<small></small></h3>
+          <label class="check-item">
+            <input type="checkbox" data-pack-id="p13">
+            <span>润唇膏、护手霜、保湿面霜</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-pack-id="p14">
+            <span>纸巾、湿巾、小包装零食或巧克力</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-pack-id="p15">
+            <span>常用感冒药、肠胃药、创可贴、洗漱卸妆用品</span>
+          </label>
+        </article>
+      </div>
+      <p class="all-done" hidden>全部完成，取消筛选可查看完整清单。</p>
     </section>
 
     <!-- 本地美食 -->
-    <section id="tab-food" class="panel">
-      <div class="card">
-        <h2>🍜 郑州 + 开封「少而精」本地高性价比老店（避网红 · 全不辣 · 高德实核）</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>城市 / 店名（高德评分）</th>
-              <th>招牌不辣必点</th>
-              <th>为什么选它 / 顺路动线</th>
-              <th>人均 & 导航</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>郑州 · 萧记三鲜烩面（心怡路店）</strong><br>⭐ 4.5 分 · 09:30–22:30</td>
-              <td>三鲜烩面、爽口凉菜</td>
-              <td>海参/鱿鱼/菌菇清汤，零辣不腻；距锦江之星仅 1.8km（Day 1 午饭极顺路）</td>
-              <td><strong>¥38</strong><br><a class="amap-link" href="https://uri.amap.com/marker?position=113.771085,34.772253&name=%E8%90%A7%E8%AE%B0%E4%B8%89%E9%B2%9C%E7%83%A9%E9%9D%A2%28%E5%BF%83%E6%80%A1%E8%B7%AF%E5%BA%97%29&src=trip&callnative=1" target="_blank" rel="noopener">📍 高德</a></td>
-            </tr>
-            <tr>
-              <td><strong>郑州 · 葛记焖饼（经一路店）</strong><br>⭐ 4.7 分 · 11:00–22:00</td>
-              <td>坛子肉焖饼 + 手工红豆粥</td>
-              <td>郑州独一份非遗焖饼，油润酱香不辣；就在博物院→酒店农业路回程正路上</td>
-              <td><strong>¥39</strong><br><a class="amap-link" href="https://uri.amap.com/marker?position=113.697732,34.787878&name=%E8%91%9B%E8%AE%B0%E7%84%96%E9%A5%BC%28%E7%BB%8F%E4%B8%80%E8%B7%AF%E5%BA%97%29&src=trip&callnative=1" target="_blank" rel="noopener">📍 高德</a></td>
-            </tr>
-            <tr>
-              <td><strong>郑州 · 清真·合记（河南博物院店）</strong><br>⭐ 4.5 分 · 11:00–21:50</td>
-              <td>优质羊肉烩面（免辣）、糖蒜</td>
-              <td>不倒红油辣椒就是纯鲜羊骨白汤；距博物院步行仅 700m（人民路老街店已暂停营业）</td>
-              <td><strong>¥38</strong><br><a class="amap-link" href="https://uri.amap.com/marker?position=113.673276,34.794778&name=%E6%B8%85%E7%9C%9F%C2%B7%E5%90%88%E8%AE%B0%28%E6%B2%B3%E5%8D%97%E5%8D%9A%E7%89%A9%E9%99%A2%E5%BA%97%29&src=trip&callnative=1" target="_blank" rel="noopener">📍 高德</a></td>
-            </tr>
-            <tr>
-              <td><strong>开封 · 宋园灌汤小笼包（黄河路店）</strong><br>⭐ 4.7 分 · 11:00–14:00</td>
-              <td>鲜肉灌汤包、糖醋鲤鱼焙面、杏仁茶</td>
-              <td>本地人高复购老字号直营，吊打游客扎堆的 4.1 分第一楼；卡在宋城路→万岁山直线中间</td>
-              <td><strong>¥45–58</strong><br><a class="amap-link" href="https://uri.amap.com/marker?position=114.322881,34.807145&name=%E5%AE%8B%E5%9B%AD%E7%81%8C%E6%B1%A4%E5%B0%8F%E7%AC%BC%E5%8C%85%28%E9%BB%84%E6%B2%B3%E8%B7%AF%E5%BA%97%29&src=trip&callnative=1" target="_blank" rel="noopener">📍 高德</a></td>
-            </tr>
-            <tr>
-              <td><strong>开封 · 邢家锅贴老店（大梁门总店）</strong><br>⭐ 4.6 分 · 11:00–22:30</td>
-              <td>鲜肉/三鲜锅贴、清汤凉菜</td>
-              <td>中华老字号，底焦脆肉汁足零辣感；宋城路→万岁山顺路，避开鼓楼高价夜市</td>
-              <td><strong>¥35–50</strong><br><a class="amap-link" href="https://uri.amap.com/marker?position=114.335170,34.801001&name=%E9%82%A2%E5%AE%B6%E9%94%85%E8%B4%B4%E8%80%81%E5%BA%97%28%E5%A4%A7%E6%A2%81%E9%97%A8%E6%80%BB%E5%BA%97%29&src=trip&callnative=1" target="_blank" rel="noopener">📍 高德</a></td>
-            </tr>
-          </tbody>
-        </table>
+    <section id="tab-food" class="panel trip-day guide">
+      <header class="day-cover">
+        <div><small>郑州 · 开封　人均 ¥35–58</small><h2>本地美食</h2></div>
+        <svg viewBox="0 0 250 96" fill="none" stroke="#fff1cb" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="144" cy="52" r="44" fill="#ffdb91" stroke="none" opacity=".28"/>
+          <path d="M26 88H237M108 27Q94 16 109 6M125 28Q113 16 128 3M141 27Q131 18 143 9"/>
+          <path d="M90 48Q140 20 190 48L182 60H98Z" fill="#ffe3a8" fill-opacity=".32"/>
+          <path d="M111 47Q118 32 131 47M115 48Q119 39 125 48M144 48Q165 22 177 48M150 48Q164 30 170 48M157 48Q164 40 166 48M160 37L208 5M167 39L219 9"/>
+          <path d="M91 48H192Q181 81 157 82V88H126V82Q100 79 91 48Z" fill="#792f28" fill-opacity=".46"/>
+          <path d="M95 57H188M102 66H180M108 57L116 66L124 57L132 66L140 57L148 66L156 57L164 66L172 57M43 82Q31 72 47 62L59 54L71 62Q87 72 75 82Z M47 81Q41 68 59 54Q75 68 71 81M59 54V82"/>
+        </svg>
+      </header>
+      <div class="food-intro">烩面不加红油 · 宋园午市至 14:00 · 合记选博物院店</div>
+      <div class="route-options" role="group" aria-label="按城市选择餐馆">
+        <button type="button" data-city-filter="全部" aria-pressed="true">全部 5 家</button>
+        <button type="button" data-city-filter="郑州" aria-pressed="false">郑州 3 家</button>
+        <button type="button" data-city-filter="开封" aria-pressed="false">开封 2 家</button>
       </div>
+      <div class="card dining">
+        <article data-city="郑州">
+          <div class="meal-title"><small>Day 1 · 郑州</small><h3>萧记三鲜烩面</h3><span>心怡路店</span></div>
+          <div class="meal-choice"><b>三鲜烩面＋爽口凉菜</b><p>酒店旁 1.8 公里，清汤少辣。</p></div>
+          <div class="meal-meta"><span>★ 4.5</span>　09:30–22:30</div>
+          <div class="meal-nav"><b>¥38<small>/人</small></b><a class="amap-link" href="https://uri.amap.com/marker?position=113.771085,34.772253&name=%E8%90%A7%E8%AE%B0%E4%B8%89%E9%B2%9C%E7%83%A9%E9%9D%A2%28%E5%BF%83%E6%80%A1%E8%B7%AF%E5%BA%97%29&src=trip&callnative=1" target="_blank" rel="noopener" aria-label="高德导航到萧记三鲜烩面心怡路店">导航</a></div>
+        </article>
+        <article data-city="开封">
+          <div class="meal-title"><small>Day 2 · 开封</small><h3>宋园灌汤小笼包</h3><span>黄河路店</span></div>
+          <div class="meal-choice"><b>鲜肉灌汤包、糖醋鲤鱼焙面、杏仁茶</b><p>宋城路站 → 万岁山，灌汤包先开口。</p></div>
+          <div class="meal-meta"><span>★ 4.7</span>　11:00–14:00</div>
+          <div class="meal-nav"><b>¥45–58<small>/人</small></b><a class="amap-link" href="https://uri.amap.com/marker?position=114.322881,34.807145&name=%E5%AE%8B%E5%9B%AD%E7%81%8C%E6%B1%A4%E5%B0%8F%E7%AC%BC%E5%8C%85%28%E9%BB%84%E6%B2%B3%E8%B7%AF%E5%BA%97%29&src=trip&callnative=1" target="_blank" rel="noopener" aria-label="高德导航到宋园灌汤小笼包黄河路店">导航</a></div>
+        </article>
+        <article data-city="开封">
+          <div class="meal-title"><small>Day 2 · 开封</small><h3>邢家锅贴老店</h3><span>大梁门总店</span></div>
+          <div class="meal-choice"><b>鲜肉或三鲜锅贴＋清汤凉菜</b><p>备选，去万岁山多留 5–8 分钟。</p></div>
+          <div class="meal-meta"><span>★ 4.6</span>　11:00–22:30</div>
+          <div class="meal-nav"><b>¥35–50<small>/人</small></b><a class="amap-link" href="https://uri.amap.com/marker?position=114.335170,34.801001&name=%E9%82%A2%E5%AE%B6%E9%94%85%E8%B4%B4%E8%80%81%E5%BA%97%28%E5%A4%A7%E6%A2%81%E9%97%A8%E6%80%BB%E5%BA%97%29&src=trip&callnative=1" target="_blank" rel="noopener" aria-label="高德导航到邢家锅贴老店大梁门总店">导航</a></div>
+        </article>
+        <article data-city="郑州">
+          <div class="meal-title"><small>Day 3 · 郑州</small><h3>清真·合记</h3><span>河南博物院店</span></div>
+          <div class="meal-choice"><b>羊肉烩面＋糖蒜</b><p>博物院步行 700 米，人民路店停业。</p></div>
+          <div class="meal-meta"><span>★ 4.5</span>　11:00–21:50</div>
+          <div class="meal-nav"><b>¥38<small>/人</small></b><a class="amap-link" href="https://uri.amap.com/marker?position=113.673276,34.794778&name=%E6%B8%85%E7%9C%9F%C2%B7%E5%90%88%E8%AE%B0%28%E6%B2%B3%E5%8D%97%E5%8D%9A%E7%89%A9%E9%99%A2%E5%BA%97%29&src=trip&callnative=1" target="_blank" rel="noopener" aria-label="高德导航到清真·合记河南博物院店">导航</a></div>
+        </article>
+        <article data-city="郑州">
+          <div class="meal-title"><small>Day 3 · 郑州</small><h3>葛记焖饼</h3><span>经一路店</span></div>
+          <div class="meal-choice"><b>坛子肉焖饼＋手工红豆粥</b><p>博物院回酒店顺路。</p></div>
+          <div class="meal-meta"><span>★ 4.7</span>　11:00–22:00</div>
+          <div class="meal-nav"><b>¥39<small>/人</small></b><a class="amap-link" href="https://uri.amap.com/marker?position=113.697732,34.787878&name=%E8%91%9B%E8%AE%B0%E7%84%96%E9%A5%BC%28%E7%BB%8F%E4%B8%80%E8%B7%AF%E5%BA%97%29&src=trip&callnative=1" target="_blank" rel="noopener" aria-label="高德导航到葛记焖饼经一路店">导航</a></div>
+        </article>
+      </div>
+      <p class="fine">评分、价格和营业时间供参考，节假日先确认。</p>
     </section>
 
     <p class="footer-note">
@@ -1868,119 +2030,59 @@
     }
     setBudgetMode('pair');
 
-    const STORE_KEY = 'zz_kf_newyear_2026_final_v4';
-    const tasks = [
-      { id: 't1', date: '已预订 ✅', text: '锦江之星(郑州高铁东站郑东万象城店) 2晚已定 ¥436（白金含双早；出发前致电备注高楼层安静房）' },
-      { id: 't4', date: '已购票 ✅', text: '抖音已买【郑州方特欢乐世界】双保险（¥187日夜票 + ¥119夜场票，免预约随时退；入园刷身份证前务必先退掉不用的那单防误核销！）' },
-      { id: 't6', date: '已购票 ✅', text: '已买好 1月1日 开封【万岁山武侠城】门票 ¥95/人（双人 ¥190；提前收藏官方小程序放微信浮窗）' },
-      { id: 't2_T2238', date: '已购票 ✅', text: '12月31日 T2238 西安北 08:20 → 郑州东 10:06，二等座 ¥243 × 2，实付 ¥486' },
-      { id: 't3', date: '12月18日 14:15/15:00', text: '12306 锁 1月1日 郑开城际（14:15东站去程约10:00抵宋城路，15:00宋城路返程 C2893 21:24 / 兜底 C2991 21:55）' },
-      { id: 't5', date: '12月19日 14:15', text: '12306 抢 1月2日 郑州东→西安北 返程高铁（直返可选午间11:30–14:00；留弹性可选 G3165 15:46 / G367 16:35）' },
-      { id: 't7', date: '12月28日 16:30', text: '【可选·免费先约着】抢 1.2 上午场【河南博物院】（官方实核提前5日不含当日，1个号可约3人，不去及时取消即可）' },
-      { id: 't8', date: '12月30日晚', text: '查 12.31 郑州天气决定留日夜票还是夜场票（退掉另一单）+ 查「郑州地铁」12.31 8号线是否延时' },
-      { id: 't9', date: '1月1日 14:00/14:30', text: '刷身份证进万岁山后找空旷处，用「支付宝」搜「万岁山武侠城」小程序 14:00 抢《三打祝家庄》、14:30 抢《打铁花》（选 C/D 区，避第 1 排栏杆）' }
-    ];
-
-    const PACK_STORE_KEY = 'zz_kf_newyear_2026_packing_v1';
-    const packingGroups = [
-      {
-        title: '🪪 证件与手机准备',
-        items: [
-          { id: 'p1', text: '双方二代身份证原件（高铁、酒店、方特、万岁山、河南博物院全需刷原件！）' },
-          { id: 'p2', text: '学生证 / 其他优待证件（如有，万岁山可享半价）' },
-          { id: 'p3', text: '提前下载并登录：铁路12306、方特旅游 App；微信收藏万岁山/河南博物院小程序；开通郑州地铁乘车码' }
-        ]
-      },
-      {
-        title: '🧣 冬季跨年防寒保命（两晚室外必备）',
-        items: [
-          { id: 'p4', text: '防风羽绒服 + 保暖内衣/毛衣（洋葱式叠穿，进博物院/室内剧场好脱）' },
-          { id: 'p5', text: '帽子 + 围巾 + 手套（方特跨年与开封夜看打铁花室外吹风极冷）' },
-          { id: 'p6', text: '暖宝宝贴 10–15 片（贴腰背脚底，再给手机背面贴一片防低温掉电关机）' },
-          { id: 'p7', text: '防滑保暖轻便运动鞋 + 厚袜子（别穿硬底靴子，日均步数较多）' },
-          { id: 'p8', text: '2 套换洗贴身衣物与睡衣' }
-        ]
-      },
-      {
-        title: '🔋 电子与出行好物',
-        items: [
-          { id: 'p9', text: '满电大容量充电宝 + 数据线 + 充电头（低温+拍跨年打铁花耗电极快）' },
-          { id: 'p10', text: '保温杯（高铁站、方特、万岁山、博物院都能接热水，冬天超救命）' },
-          { id: 'p11', text: '轻便双肩包或斜挎包（Day 2 去开封轻装只背小包，装水杯手套零食）' },
-          { id: 'p12', text: '抗噪耳塞（可选，浅眠人群住高铁站旁睡得更香）' }
-        ]
-      },
-      {
-        title: '🧴 护肤洗漱与应急小物',
-        items: [
-          { id: 'p13', text: '润唇膏 + 护手霜 + 保湿面霜（北方干冷+酒店暖气极易干燥起皮）' },
-          { id: 'p14', text: '随身纸巾、湿巾 + 少量独立包装小零食/巧克力（乐园排队垫肚子）' },
-          { id: 'p15', text: '常用应急药（感冒冲剂、肠胃药、创可贴）+ 个人洗漱/卸妆用品' }
-        ]
+    // 继续使用原来的存储键和条目编号，已有勾选无需迁移。
+    function setupList(panelId, storeKey, attribute, defaults = {}) {
+      const panel = document.getElementById(panelId);
+      const filter = panel.querySelector('.pending-only');
+      const items = [...panel.querySelectorAll('input[' + attribute + ']')];
+      const groups = panel.querySelectorAll('article');
+      const saved = { ...defaults };
+      const note = panel.querySelector('.list-status small');
+      try {
+        Object.assign(saved, JSON.parse(localStorage.getItem(storeKey) || '{}'));
+      } catch {
+        note.textContent = '仅本次有效';
       }
-    ];
-
-    const saved = { t1: true, t2_T2238: true, t4: true, t6: true };
-    try { Object.assign(saved, JSON.parse(localStorage.getItem(STORE_KEY) || '{}')); } catch (e) {}
-    let packSaved = {};
-    try { packSaved = JSON.parse(localStorage.getItem(PACK_STORE_KEY) || '{}'); } catch (e) {}
-
-    function renderChecklist() {
-      const box = document.getElementById('checklist-box');
-      box.innerHTML = tasks.map(t => {
-        const checked = !!saved[t.id];
-        return `
-          <label class="check-item ${checked ? 'done' : ''}">
-            <input type="checkbox" data-id="${t.id}" ${checked ? 'checked' : ''} />
-            <span><em class="pill-date">${t.date}</em>${t.text}</span>
-          </label>
-        `;
-      }).join('');
-      const doneCount = tasks.filter(t => saved[t.id]).length;
-      document.getElementById('check-stat').textContent = `${doneCount} / ${tasks.length}`;
-      document.getElementById('progress-fill').style.width = `${Math.round((doneCount / tasks.length) * 100)}%`;
-
-      box.querySelectorAll('input[type="checkbox"]').forEach(inp => {
-        inp.addEventListener('change', () => {
-          saved[inp.dataset.id] = inp.checked;
-          try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch (e) {}
-          renderChecklist();
+      function update() {
+        const done = items.filter(item => item.checked).length;
+        panel.querySelector('.list-status span').textContent = done + ' / ' + items.length;
+        panel.querySelector('.progress-fill').style.width = (100 * done / items.length) + '%';
+        panel.classList.toggle('pending', filter.checked);
+        panel.querySelector('.all-done').hidden = !(filter.checked && done === items.length);
+        groups.forEach(group => {
+          const count = group.querySelectorAll('input:checked').length;
+          const total = group.querySelectorAll('input').length;
+          group.querySelector('h3 small').textContent = count + '/' + total;
+          group.classList.toggle('complete', count === total);
+        });
+      }
+      items.forEach(item => {
+        const key = item.getAttribute(attribute);
+        item.checked = !!saved[key];
+        item.addEventListener('change', () => {
+          saved[key] = item.checked;
+          try { localStorage.setItem(storeKey, JSON.stringify(saved)); }
+          catch { note.textContent = '仅本次有效'; }
+          update();
         });
       });
+      filter.addEventListener('change', update);
+      update();
     }
+    setupList('tab-checklist', 'zz_kf_newyear_2026_final_v4', 'data-id',
+      { t1: true, t2_T2238: true, t4: true, t6: true });
+    setupList('tab-packing', 'zz_kf_newyear_2026_packing_v1', 'data-pack-id');
 
-    function renderPacking() {
-      const box = document.getElementById('packing-box');
-      const allItems = packingGroups.flatMap(g => g.items);
-      box.innerHTML = packingGroups.map(g => `
-        <div style="margin-bottom:12px;">
-          <div style="font-size:13.5px; font-weight:700; color:var(--teal); background:var(--teal-soft); padding:5px 10px; border-radius:8px; margin-bottom:4px;">${g.title}</div>
-          ${g.items.map(it => {
-            const checked = !!packSaved[it.id];
-            return `
-              <label class="check-item ${checked ? 'done' : ''}">
-                <input type="checkbox" data-pack-id="${it.id}" ${checked ? 'checked' : ''} />
-                <span>${it.text}</span>
-              </label>
-            `;
-          }).join('')}
-        </div>
-      `).join('');
-      const doneCount = allItems.filter(it => packSaved[it.id]).length;
-      document.getElementById('pack-stat').textContent = `${doneCount} / ${allItems.length}`;
-      document.getElementById('pack-progress-fill').style.width = `${Math.round((doneCount / allItems.length) * 100)}%`;
-
-      box.querySelectorAll('input[type="checkbox"]').forEach(inp => {
-        inp.addEventListener('change', () => {
-          packSaved[inp.dataset.packId] = inp.checked;
-          try { localStorage.setItem(PACK_STORE_KEY, JSON.stringify(packSaved)); } catch (e) {}
-          renderPacking();
+    const cityButtons = document.querySelectorAll('[data-city-filter]');
+    cityButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const city = button.dataset.cityFilter;
+        cityButtons.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+        document.querySelectorAll('.dining article').forEach(row => {
+          row.classList.toggle('filtered', city !== '全部' && row.dataset.city !== city);
         });
       });
-    }
-
-    renderChecklist();
-    renderPacking();
+    });
 
     // 打印时保留备选路线和细节，结束后恢复原来的展开状态。
     let printDetails = [];
