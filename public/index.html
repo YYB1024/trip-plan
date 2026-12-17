@@ -327,6 +327,43 @@
       font-size: 13.8px;
       margin: 0;
     }
+    .departure dl {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      margin: 10px 0 0;
+      font-size: 13.5px;
+    }
+    .departure dt {
+      color: var(--teal);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding-right: 15px;
+    }
+    .departure dd {
+      position: relative;
+      margin: 0;
+      padding: 0 0 8px 15px;
+    }
+    .departure dd:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      top: 11px;
+      bottom: -11px;
+      left: 0;
+      border-left: 2px solid #b8dce0;
+    }
+    .departure dd::after {
+      content: "";
+      position: absolute;
+      top: 7px;
+      left: -3px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+    .departure dd:last-child { padding-bottom: 0; }
+    .departure small { display: block; font-size: 12.5px; color: var(--muted); }
     .transit {
       display: inline-flex;
       align-items: center;
@@ -1090,7 +1127,7 @@
           <tbody>
             <tr>
               <td><strong>Day 1</strong><br>12.31 周四</td>
-              <td>抵郑早进 → 方特跨年</td>
+              <td><strong>06:05 出发</strong><br>金光门 → 西安北站 → 方特跨年</td>
               <td>T2238 08:20 西安北 → 10:06 郑州东 → 酒店放行李 → 万象城午饭 → <strong>12:45 出发方特跨年</strong>（天冷/来迟切 16:00 夜场）</td>
               <td>萧记三鲜烩面(心怡路店) / 万象城热汤面</td>
               <td>先外后内</td>
@@ -1166,15 +1203,30 @@
     <!-- Day 1 -->
     <section id="tab-day1" class="panel">
       <div class="card">
-        <h2>Day 1（12月31日 周四）｜抵郑舒服早进 → 郑州方特潮新年跨年（官宣至 0:00）</h2>
+        <h2>Day 1（12月31日 周四）｜西安出发 → 郑州方特跨年（至 0:00）</h2>
         <div class="timeline">
+          <div class="stop departure">
+            <div class="stop-head">
+              <span class="stop-title">金光门 → 西安北站</span>
+              <span class="stop-time">06:05 出发 · 换乘 1 次</span>
+            </div>
+            <dl aria-label="12 月 31 日早晨出发计划">
+              <dt>05:40</dt><dd>起床，核对两人身份证原件和行李</dd>
+              <dt>06:05</dt><dd><strong>出门去金光门站</strong><small>步行和进站预留 10–15 分钟</small></dd>
+              <dt>约 06:20</dt><dd><strong>金光门 · 8 号线内环</strong><small>下一站土门，坐 9 站</small></dd>
+              <dt>约 06:45</dt><dd><strong>青少年中心 · 换 2 号线</strong><small>往草滩方向坐 5 站</small></dd>
+              <dt>约 07:10</dt><dd><strong>西安北站</strong>下车，过铁路安检</dd>
+              <dt>07:30</dt><dd>进候车厅，看大屏核对检票口</dd>
+              <dt>08:00</dt><dd>吃完早餐，到检票口等候</dd>
+            </dl>
+          </div>
+
           <div class="stop">
             <div class="stop-head">
               <span class="stop-title">T2238 · 西安北 → 郑州东</span>
               <span class="stop-time">08:20 – 10:06</span>
             </div>
             <div class="stop-meta">✅ 已购 · 1 小时 46 分 · 二等座 ¥243/人 · 两人实付 ¥486</div>
-            <p class="stop-body">建议 <strong>07:30 到西安北站</strong>，带好两人的身份证原件，检票口以车站公告为准。</p>
           </div>
 
           <div class="stop">
@@ -1801,7 +1853,7 @@
         '2. 12月19日 14:15（郑州东起售）：12306抢 1.2 郑州东→西安北 返程高铁（直返选午间11:30-14:00 / 留弹性选G3165/G367）',
         '3. 12月28日 16:30（官方实核提前5日不含当日）：[可选·免费先约着] 准点抢1.2上午场河南博物院（1个号可约3人）',
         '4. 12月30日 20:00：查天气决定留¥187日夜还是¥119夜场（入园前先退不用的那单防误核销）+ 备注锦江高楼层安静房 + 查8号线延时',
-        '5. 12月31日 建议 07:30 到西安北站，带好双方身份证原件。T2238 已购，08:20 西安北 → 10:06 郑州东，12:45 出发去方特。',
+        '5. 12月31日 05:40 起床，06:05 出门，带好两人身份证原件。金光门乘 8 号线内环（下一站土门）→ 青少年中心换 2 号线往草滩 → 西安北站。争取 07:30 进候车厅。T2238 已购，08:20 西安北 → 10:06 郑州东，12:45 出发去方特。',
         '6. 1月1日 14:00：【支付宝抢座】万岁山空旷处打开支付宝「万岁山武侠城」小程序抢《三打祝家庄》',
         '7. 1月1日 14:30：【支付宝必抢】万岁山空旷处打开支付宝抢《打铁花》座位（首选C/D区，避第1排木栏杆，对号入座）',
         '8. 1月1日 20:30：看完打铁花往东京大道外围走一段打车去宋城路站（实测9.8km约20–25分），赶21:24 C2893回东站',

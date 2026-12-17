@@ -121,24 +121,26 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:46fa8559d3bcecc640b0ffdc@china-travel-planner
-DTSTAMP:20261217T062301Z
-SEQUENCE:1
+DTSTAMP:20261217T064827Z
+SEQUENCE:2
 DTSTART;TZID=Asia/Shanghai:20261231T082000
 DTEND;TZID=Asia/Shanghai:20261231T100600
 SUMMARY:⑤ T2238 已购｜08:20 西安北 → 10:06 郑州东
 LOCATION:西安北站 → 郑州东站
-DESCRIPTION:建议 07:30 到西安北站，带好两人身份证原件。
- 检票口以车站公告为准。抵达后乘地铁 1 号线至农业南
- 路站 C 口，到锦江之星寄存行李。12:45 出发去方特，入
- 园前记得退掉不用的票。
+DESCRIPTION:05:40 起床，06:05 出门，带好两人身份证原件。金
+ 光门乘 8 号线内环（下一站土门），9 站到青少年中心，
+ 换 2 号线往草滩坐 5 站到西安北站。争取 07:30 进候车厅
+ 。检票口以车站公告为准。抵达后乘地铁 1 号线至农业
+ 南路站 C 口，到锦江之星寄存行李。12:45 出发去方特，
+ 入园前记得退掉不用的票。
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:出门前核对身份证，建议 07:30 到西安北站
+DESCRIPTION:青少年中心换 2 号线往草滩，西安北站下车
 TRIGGER:-PT90M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:请到站安检，T2238 将于 08:20 发车
+DESCRIPTION:核对检票口，T2238 将于 08:20 发车
 TRIGGER:-PT50M
 END:VALARM
 END:VEVENT
