@@ -16,7 +16,8 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:d628bdc23d1383dc27045ac5@china-travel-planner
-DTSTAMP:20261221T090333Z
+DTSTAMP:20261221T091213Z
+SEQUENCE:1
 DTSTART;TZID=Asia/Shanghai:20261228T163000
 DTEND;TZID=Asia/Shanghai:20261228T170500
 SUMMARY:① 【必抢】约河南博物院 1 月 2 日上午场
@@ -35,30 +36,31 @@ ACTION:DISPLAY
 DESCRIPTION:① 【必抢】约河南博物院 1 月 2 日上午场
 TRIGGER:-PT5M
 END:VALARM
-SEQUENCE:1
 END:VEVENT
 BEGIN:VEVENT
 UID:8054bf51e7ed6bec63142f82@china-travel-planner
-DTSTAMP:20261221T090333Z
+DTSTAMP:20261221T091213Z
+SEQUENCE:1
 DTSTART;TZID=Asia/Shanghai:20261230T200000
 DTEND;TZID=Asia/Shanghai:20261230T203000
 SUMMARY:② 行前终检：退多余方特票 + 酒店备注 + 查1/8号线
  延时
 LOCATION:抖音订单 / 锦江之星(郑东万象城店)
-DESCRIPTION:注意：酒店免费取消截止为当天 12:00（如需取消
- 务必午前处理）。1) 查 12.31 郑州天气及方特设备开放公
- 告，决定留日夜票(¥187×2)还是夜场票(¥111+¥102)，刷证前
- 务必先在抖音退掉不用的那单并确认退款成功；2) 确认
- 两人均已开通支付宝「铁路12306」扫码乘车；3) 致电锦江
- 之星备注高楼层安静房+白金双早（12.31 入住再申请 1.2 14
- :00 延迟退房）；4) 查「郑州地铁」12.31 8号线与1号线是
- 否延时；5) 核对身份证原件、羽绒服、暖宝宝、保温杯
- 、充电宝、小零食、耳机（逛博物院用）。
+DESCRIPTION:⚠️ 酒店免费取消截止为当天 12:00（11:30 闹钟
+ 提前提醒，如需取消务必午前处理）。1) 查 12.31 郑州天
+ 气及方特设备开放公告，决定留日夜票(¥187×2)还是夜场
+ 票(¥111+¥102)，刷证前务必先在抖音退掉不用的那单并确
+ 认退款成功；2) 确认两人均已开通支付宝「铁路12306」扫
+ 码乘车；3) 致电锦江之星备注高楼层安静房+白金双早（1
+ 2.31 入住再申请 1.2 14:00 延迟退房）；4) 查「郑州地铁」1
+ 2.31 1号线与8号线是否延时；5) 核对身份证原件、羽绒服
+ 、暖宝宝、保温杯、充电宝、小零食、耳机（逛博物院
+ 用）。
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:② 行前终检：退多余方特票 + 酒店备注 + 查1/8
  号线延时
-TRIGGER:-PT480M
+TRIGGER:-PT510M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -72,11 +74,11 @@ DESCRIPTION:② 行前终检：退多余方特票 + 酒店备注 + 查1/8
  号线延时
 TRIGGER:-PT5M
 END:VALARM
-SEQUENCE:1
 END:VEVENT
 BEGIN:VEVENT
 UID:41ec988da688cc8c3ad5aec6@china-travel-planner
-DTSTAMP:20261221T090333Z
+DTSTAMP:20261221T091213Z
+SEQUENCE:1
 DTSTART;TZID=Asia/Shanghai:20261231T082000
 DTEND;TZID=Asia/Shanghai:20261231T100600
 SUMMARY:③ T2238 已购｜08:20 西安北 → 10:06 郑州东
@@ -102,11 +104,11 @@ ACTION:DISPLAY
 DESCRIPTION:③ T2238 已购｜08:20 西安北 → 10:06 郑州东
 TRIGGER:-PT30M
 END:VALARM
-SEQUENCE:1
 END:VEVENT
 BEGIN:VEVENT
 UID:3664d129f23da1861701534c@china-travel-planner
-DTSTAMP:20261221T090333Z
+DTSTAMP:20261221T091213Z
+SEQUENCE:1
 DTSTART;TZID=Asia/Shanghai:20270101T140000
 DTEND;TZID=Asia/Shanghai:20270101T141500
 SUMMARY:④ Day 2 【抢座】：14:00 抢万岁山《三打祝家庄》
@@ -126,11 +128,11 @@ DESCRIPTION:④ Day 2 【抢座】：14:00 抢万岁山《三打祝家庄
  》
 TRIGGER:-PT5M
 END:VALARM
-SEQUENCE:1
 END:VEVENT
 BEGIN:VEVENT
 UID:3f4664c8a02f9bd06928d561@china-travel-planner
-DTSTAMP:20261221T090333Z
+DTSTAMP:20261221T091213Z
+SEQUENCE:1
 DTSTART;TZID=Asia/Shanghai:20270101T143000
 DTEND;TZID=Asia/Shanghai:20270101T144500
 SUMMARY:⑤ Day 2 【必抢】：14:30 抢万岁山《打铁花》（优先
@@ -151,47 +153,49 @@ DESCRIPTION:⑤ Day 2 【必抢】：14:30 抢万岁山《打铁花》（
  优先早场）
 TRIGGER:-PT5M
 END:VALARM
-SEQUENCE:1
 END:VEVENT
 BEGIN:VEVENT
-UID:c096669d0fb553258ffda0c9@china-travel-planner
-DTSTAMP:20261221T090333Z
+UID:2f703cf68fd774253b27de31@china-travel-planner
+DTSTAMP:20261221T091213Z
+SEQUENCE:1
 DTSTART;TZID=Asia/Shanghai:20270101T203000
 DTEND;TZID=Asia/Shanghai:20270101T213400
-SUMMARY:⑥ 万岁山返郑提醒（最迟 21:10 离园去宋城路站）
+SUMMARY:⑥ 万岁山返郑（早场 20:30 赶 C109 · 晚场 21:10 赶 C15
+ 91）
 LOCATION:万岁山武侠城 → 宋城路站 → 农业南路站
 DESCRIPTION:散场后走到东京大道外围叫车去宋城路站（约 9.
  8km / 20–25m，打车另算）。城际单程 ¥17–18/人（刷支付
- 宝12306码，进出双向刷码）：推荐 21:34 C109，末班 22:07 C15
- 91 兜底。郑州地铁 1 号线往酒店方向常规末班 23:17（节
- 假日或延至 23:54，以当日公告为准）。
+ 宝12306码，进出双向刷码）：早场 20:30 前离园赶 21:34 C109
+ ；晚场最迟 21:10 离园赶末班 22:07 C1591。郑州地铁 1 号线
+ 往酒店方向常规末班 23:17（节假日或延至 23:54，以当日
+ 公告为准）。
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⑥ 万岁山返郑提醒（最迟 21:10 离园去宋城路站
- ）
+DESCRIPTION:⑥ 万岁山返郑（早场 20:30 赶 C109 · 晚场 21:10 赶
+  C1591）
 TRIGGER:-PT20M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⑥ 万岁山返郑提醒（最迟 21:10 离园去宋城路站
- ）
+DESCRIPTION:⑥ 万岁山返郑（早场 20:30 赶 C109 · 晚场 21:10 赶
+  C1591）
 TRIGGER:-PT5M
 END:VALARM
-SEQUENCE:1
 END:VEVENT
 BEGIN:VEVENT
 UID:829a3ad7278e00cebb704df4@china-travel-planner
-DTSTAMP:20261221T090333Z
+DTSTAMP:20261221T091213Z
+SEQUENCE:1
 DTSTART;TZID=Asia/Shanghai:20270102T145200
 DTEND;TZID=Asia/Shanghai:20270102T164500
 SUMMARY:⑦ T2007 已购｜14:52 郑州东 → 16:45 西安北
 LOCATION:郑州东站 → 西安北站
-DESCRIPTION:上午 08:30 双早 + 回笼觉到 09:30，09:40 打车去河
+DESCRIPTION:上午 08:30 双早；若延迟退房获批则回房睡到 09:3
+ 0（未获批则早餐后直接退房寄存行李）。09:40 打车去河
  南博物院（带耳机听「智慧导览」小程序免费语音，武
  则天金简外展澳门），12:00 前离馆就近午饭，12:55 前打
- 车回酒店（延迟退房未批则早餐后直接退房寄存）。13:40
-  从酒店出发，14:00 前到郑州东站过安检；具体车厢座位
- 与订单号见本机私有记录。
+ 车回酒店。13:40 从酒店出发，13:55 提醒赶进站过安检；
+ 具体车厢座位与订单号见本机私有记录。
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:⑦ T2007 已购｜14:52 郑州东 → 16:45 西安北
@@ -200,13 +204,12 @@ END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:⑦ T2007 已购｜14:52 郑州东 → 16:45 西安北
-TRIGGER:-PT50M
+TRIGGER:-PT57M
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:⑦ T2007 已购｜14:52 郑州东 → 16:45 西安北
 TRIGGER:-PT30M
 END:VALARM
-SEQUENCE:1
 END:VEVENT
 END:VCALENDAR
