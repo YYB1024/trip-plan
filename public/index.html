@@ -600,8 +600,82 @@
     .bar-label {
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      gap: 8px;
       font-size: 13.5px;
       margin-bottom: 4px;
+    }
+    .bar-name {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .bar-price {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .pay-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+    .pay-badge svg { width: 11px; height: 11px; flex: none; }
+    .pay-badge.is-paid {
+      color: #1f6b45;
+      background: #e3f6eb;
+      border: 1px solid #96d8b4;
+    }
+    .pay-badge.is-choice {
+      color: #1b5e68;
+      background: #e6f4f6;
+      border: 1px solid #9cd0d7;
+    }
+    .pay-badge.is-est {
+      color: #6b645b;
+      background: #f3efe9;
+      border: 1px solid #dfd7cc;
+    }
+    .bar-row.is-paid .bar-price { color: #1f6b45; }
+    .budget-summary {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .b-sum-card {
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .b-sum-card small {
+      font-size: 11.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .b-sum-card strong {
+      font-size: 16px;
+      font-variant-numeric: tabular-nums;
+    }
+    .b-sum-card.paid {
+      background: #eefaf3;
+      border: 1px solid #a9dfc0;
+      color: #1f6b45;
+    }
+    .b-sum-card.est {
+      background: #faf7f2;
+      border: 1px solid #e5ddd1;
+      color: #554f47;
     }
     .bar-track {
       height: 10px;
@@ -1180,6 +1254,7 @@
             <button id="btn-single" onclick="setBudgetMode('single')">人均</button>
           </div>
         </div>
+        <div class="budget-summary" id="budget-summary"></div>
         <div id="budget-bars"></div>
         <p style="margin:12px 0 0; font-size:14px; font-weight:700; color:var(--accent);" id="budget-total"></p>
       </div>
@@ -1990,18 +2065,29 @@
     });
 
     const budgetItems = [
-      { name: '🚆 西安北 → 郑州东 T2238 二等座（已付）', min: 486, max: 486, color: '#b85d2b' },
-      { name: '🚆 郑州东 → 西安北 T2007 二等座（已付）', min: 478, max: 478, color: '#b85d2b' },
-      { name: '🚆 郑州东↔开封宋城路 往返城际（¥18/人×2程×2人）', min: 68, max: 72, color: '#8c4a27' },
-      { name: '🎡 12.31 方特双保险已买（¥119夜场 / ¥187日夜二选一）', min: 238, max: 374, color: '#d4823a' },
-      { name: '🔥 1.1 开封万岁山门票（已买 ¥95×2）+ 博物院免费', min: 190, max: 190, color: '#c53030' },
-      { name: '🏨 2晚住宿已定：锦江之星·万象城店（含双早）', min: 436, max: 436, color: '#1f6f78' },
-      { name: '🍜 3天郑州+开封老字号餐饮 & 茶咖（已省2顿早餐）', min: 400, max: 530, color: '#4f8a5b' },
-      { name: '🚕 两地地铁 & 短途打车（含方特/开封接驳）', min: 140, max: 200, color: '#6b7280' }
+      { name: '🚆 西安北 → 郑州东 T2238 二等座', status: 'paid', min: 486, max: 486, color: '#2b8a5a' },
+      { name: '🚆 郑州东 → 西安北 T2007 二等座', status: 'paid', min: 478, max: 478, color: '#2b8a5a' },
+      { name: '🏨 2晚住宿：锦江之星·万象城店（含双早）', status: 'paid', min: 436, max: 436, color: '#1f6f78' },
+      { name: '🔥 1.1 开封万岁山门票（¥95×2）+ 博物院免费', status: 'paid', min: 190, max: 190, color: '#2b8a5a' },
+      { name: '🎡 12.31 方特双保险（¥119夜场 / ¥187日夜）', status: 'choice', min: 238, max: 374, color: '#2b8ca0' },
+      { name: '🚆 郑州东↔开封宋城路 往返城际（¥18×2程×2人）', status: 'est', min: 68, max: 72, color: '#c08457' },
+      { name: '🍜 3天老字号餐饮 & 茶咖（已省2顿早餐）', status: 'est', min: 400, max: 530, color: '#d49a54' },
+      { name: '🚕 两地地铁 & 短途打车（方特/开封接驳）', status: 'est', min: 140, max: 200, color: '#9ca3af' }
     ];
+
+    const BADGE_HTML = {
+      paid: '<span class="pay-badge is-paid"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg>已付</span>',
+      choice: '<span class="pay-badge is-choice"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg>已付·二选一</span>',
+      est: '<span class="pay-badge is-est">待花预估</span>'
+    };
 
     const pairMin = budgetItems.reduce((sum, item) => sum + item.min, 0);
     const pairMax = budgetItems.reduce((sum, item) => sum + item.max, 0);
+    function formatRange(mn, mx, div) {
+      const a = mn / div;
+      const b = mx / div;
+      return a === b ? '¥' + a.toLocaleString('zh-CN') : `¥${a.toLocaleString('zh-CN')} – ¥${b.toLocaleString('zh-CN')}`;
+    }
     function budgetRange(divisor) {
       return [pairMin, pairMax].map(n => '¥' + (n / divisor).toLocaleString('zh-CN')).join(' – ');
     }
@@ -2011,17 +2097,32 @@
       document.getElementById('btn-pair').classList.toggle('active', mode === 'pair');
       document.getElementById('btn-single').classList.toggle('active', mode === 'single');
       const div = mode === 'pair' ? 1 : 2;
+      const paidMin = budgetItems.filter(i => i.status !== 'est').reduce((s, i) => s + i.min, 0);
+      const paidMax = budgetItems.filter(i => i.status !== 'est').reduce((s, i) => s + i.max, 0);
+      const estMin = budgetItems.filter(i => i.status === 'est').reduce((s, i) => s + i.min, 0);
+      const estMax = budgetItems.filter(i => i.status === 'est').reduce((s, i) => s + i.max, 0);
+      document.getElementById('budget-summary').innerHTML = `
+        <div class="b-sum-card paid">
+          <small>✅ 已实付（含方特二选一）</small>
+          <strong>${formatRange(paidMin, paidMax, div)}</strong>
+        </div>
+        <div class="b-sum-card est">
+          <small>🧾 现场待花预估（城际+吃+行）</small>
+          <strong>${formatRange(estMin, estMax, div)}</strong>
+        </div>
+      `;
       const box = document.getElementById('budget-bars');
       box.innerHTML = budgetItems.map(item => {
         const mn = item.min / div;
         const mx = item.max / div;
         const pct = Math.round((item.max / pairMax) * 100);
         const priceStr = mn === mx ? `¥${mn}` : `¥${mn} – ¥${mx}`;
+        const rowCls = item.status === 'paid' ? 'bar-row is-paid' : 'bar-row';
         return `
-          <div class="bar-row">
+          <div class="${rowCls}">
             <div class="bar-label">
-              <span>${item.name}</span>
-              <strong>${priceStr}</strong>
+              <span class="bar-name">${item.name}${BADGE_HTML[item.status]}</span>
+              <strong class="bar-price">${priceStr}</strong>
             </div>
             <div class="bar-track">
               <div class="bar-val" style="width:${pct}%; background:${item.color};"></div>
@@ -2030,7 +2131,7 @@
         `;
       }).join('');
       const label = mode === 'pair' ? '双人 3 天 2 晚总计预估' : '人均 3 天 2 晚预估';
-      document.getElementById('budget-total').textContent = `${label}：${budgetRange(div)}（往返车票+酒店+门票已实付，方特按最终保留票种计算）`;
+      document.getElementById('budget-total').textContent = `${label}：${budgetRange(div)}（大头已全部锁好，稳控 ¥3,000 内！）`;
     }
     setBudgetMode('pair');
 
