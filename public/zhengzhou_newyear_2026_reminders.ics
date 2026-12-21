@@ -58,8 +58,8 @@ DESCRIPTION:⚠️ 酒店免费取消截止为当天 12:00（11:30 闹钟
  用）。
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:② 行前终检：退多余方特票 + 酒店备注 + 查1/8
- 号线延时
+DESCRIPTION:⚠️ 12:00 酒店免费取消截止（11:30 提前提醒，
+ 如需取消务必午前处理）
 TRIGGER:-PT510M
 END:VALARM
 BEGIN:VALARM
