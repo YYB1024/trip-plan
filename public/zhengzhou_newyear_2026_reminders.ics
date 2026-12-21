@@ -18,7 +18,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:1eadd4c08185c23917b37885@china-travel-planner
-DTSTAMP:20261221T064001Z
+DTSTAMP:20261221T074933Z
 DTSTART;TZID=Asia/Shanghai:20261228T163000
 DTEND;TZID=Asia/Shanghai:20261228T170500
 SUMMARY:① 【必抢】约河南博物院 1 月 2 日上午场
@@ -40,7 +40,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:95cecd851796b1326a9eb734@china-travel-planner
-DTSTAMP:20261221T064001Z
+DTSTAMP:20261221T074933Z
 DTSTART;TZID=Asia/Shanghai:20261230T200000
 DTEND;TZID=Asia/Shanghai:20261230T203000
 SUMMARY:② 行前终检：退多余方特票 + 备注酒店安静房 + 查
@@ -50,9 +50,10 @@ DESCRIPTION:1) 查12.31郑州天气决定留日夜票(¥187×2=¥374)还是
  夜场票(¥111+¥102=¥213)，刷身份证进园前务必先退掉不用
  的那单防误核销；2) 确认对象也已开通支付宝「铁路12306
  」扫码乘车（本人已开通）；3) 致电锦江之星备注高楼
- 层安静房+白金双早；4) 查「郑州地铁」12.31 8号线是否延
- 时；5) 核对身份证原件、羽绒服、暖宝宝、保温杯、充
- 电宝、小零食。
+ 层安静房+白金双早（12.31入住时再申请1.2 14:00延迟退房
+ ）；4) 查「郑州地铁」12.31 8号线是否延时；5) 核对身份
+ 证原件、羽绒服、暖宝宝、保温杯、充电宝、小零食、
+ 耳机（逛博物院用）。
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:② 行前终检：退多余方特票 + 备注酒店安静房 +
@@ -68,16 +69,18 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:672723098625caa85a77d25a@china-travel-planner
-DTSTAMP:20261221T064001Z
+DTSTAMP:20261221T074933Z
 DTSTART;TZID=Asia/Shanghai:20261231T082000
 DTEND;TZID=Asia/Shanghai:20261231T100600
 SUMMARY:③ T2238 已购｜08:20 西安北 → 10:06 郑州东
 LOCATION:西安北站 → 郑州东站
 DESCRIPTION:05:40 起床，06:05 出门，带好两人身份证原件。金
- 光门乘 8 号线内环（下一站土门），9 站到青少年中心，
- 换 2 号线往草滩坐 5 站到西安北站。争取 07:30 进候车厅
- 。抵达后走 E/D 口免安检乘 1 号线至农业南路站 C 口，到
- 锦江之星寄存行李。12:45 出发去方特。
+ 光门乘 8 号线内环（顺时针，首班约 06:15，下一站土门
+ ），9 站到青少年中心，换 2 号线往草滩坐 5 站到西安北
+ 站。争取 07:30 进候车厅。抵达后走 E/D 口免安检乘 1 号
+ 线至农业南路站 C 口，到锦江之星寄存行李（顺便申请 1
+ .2 白金卡 14:00 延迟退房）。晴好 11:15 出发去方特（轻松
+  12:45 / 夜场 15:00）。
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:③ T2238 已购｜08:20 西安北 → 10:06 郑州东
@@ -91,7 +94,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2d6d2366e50512f84f154fd1@china-travel-planner
-DTSTAMP:20261221T064001Z
+DTSTAMP:20261221T074933Z
 DTSTART;TZID=Asia/Shanghai:20270101T140000
 DTEND;TZID=Asia/Shanghai:20270101T141500
 SUMMARY:④ Day 2 【支付宝抢座】：14:00 抢万岁山《三打祝家
@@ -115,7 +118,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:af1252855e92933f0dcbc21e@china-travel-planner
-DTSTAMP:20261221T064001Z
+DTSTAMP:20261221T074933Z
 DTSTART;TZID=Asia/Shanghai:20270101T143000
 DTEND;TZID=Asia/Shanghai:20270101T144500
 SUMMARY:⑤ Day 2 【支付宝必抢】：14:30 抢万岁山《打铁花》
@@ -139,7 +142,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:6228d8b0264fe0df574e281c@china-travel-planner
-DTSTAMP:20261221T064001Z
+DTSTAMP:20261221T074933Z
 DTSTART;TZID=Asia/Shanghai:20270101T203000
 DTEND;TZID=Asia/Shanghai:20270101T213400
 SUMMARY:⑥ 20:30 万岁山散场 → 宋城路站
@@ -147,7 +150,8 @@ LOCATION:万岁山武侠城 → 宋城路站 → 农业南路站
 DESCRIPTION:1月1日 20:30 散场后到东京大道外围叫车去宋城路
  站（实测 9.8km 约 20–25 分钟，单程 ¥18/人刷支付宝12306
  码）。推荐 21:34 C109（留足64分钟），末班 22:07 C1591 兜底
- ，提前查郑州地铁末班车。
+ ；郑州地铁 1 号线往河南工业大学（回酒店农业南路）
+ 末班 23:17，很充裕。
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:⑥ 20:30 万岁山散场 → 宋城路站
@@ -161,15 +165,18 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:489a99d5f2e7aadcdaa0eb50@china-travel-planner
-DTSTAMP:20261221T064001Z
+DTSTAMP:20261221T074933Z
 DTSTART;TZID=Asia/Shanghai:20270102T134000
 DTEND;TZID=Asia/Shanghai:20270102T164500
 SUMMARY:⑦ T2007 已购｜14:52 郑州东 → 16:45 西安北（30A口）
 LOCATION:郑州东站 30A 检票口 → 西安北站
-DESCRIPTION:订单 DH67331201：二等座 07车 11D / 11F（¥239×2=¥478
- ，8.4折），检票口 30A（东广场侧，以现场公告为准）。1
- 3:40 从锦江之星取好行李出发，1 号线 2 站（6m）14:00 前
- 到郑州东站过铁路安检！
+DESCRIPTION:上午 08:30 双早+回笼觉到 09:30，09:45 去河南博物
+ 院（带耳机听「智慧导览」小程序免费语音，没带可1F租
+ 导览机约¥20），12:15 就近吃禾珍珠/清真合记（排队去东
+ 站F4萧记兜底）。订单 DH67331201：二等座 07车 11D / 11F（¥2
+ 39×2=¥478，8.4折），检票口 30A（东广场侧，以现场公告
+ 为准）。13:40 从锦江之星取好行李出发，1 号线 2 站（6m
+ ）14:00 前到郑州东站过铁路安检！
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:⑦ T2007 已购｜14:52 郑州东 → 16:45 西安北（30A口
