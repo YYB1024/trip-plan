@@ -236,6 +236,48 @@
       font-weight: 600;
       white-space: nowrap;
     }
+    td[data-label="日期"], td[data-label="节奏"] {
+      white-space: nowrap;
+    }
+    .weather-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 2px 0 14px;
+    }
+    .weather-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--w-bg);
+      border: 1px solid var(--w-bd);
+    }
+    .weather-pill.w-d1 { --w-fg: #b85d2b; --w-bg: #fdf2eb; --w-bd: #efc6ad; }
+    .weather-pill.w-d2 { --w-fg: #c53030; --w-bg: #fff1f1; --w-bd: #f3bcbc; }
+    .weather-pill.w-d3 { --w-fg: #1f6f78; --w-bg: #eaf5f6; --w-bd: #b2d8dc; }
+    .weather-ico {
+      font-size: 24px;
+      line-height: 1;
+      flex: 0 0 auto;
+    }
+    .weather-pill strong {
+      display: block;
+      font-size: 13px;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .weather-pill span {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--w-fg);
+      line-height: 1.35;
+    }
+    @media screen and (max-width: 760px) {
+      .weather-strip { grid-template-columns: 1fr; gap: 8px; }
+    }
     /* 每日行程 */
     .trip-day {
       --tone: #98401f;
@@ -1163,6 +1205,20 @@
 
       <div class="card">
         <h2>📅 3天2晚最终行程总览（三种体验零重样）</h2>
+        <div class="weather-strip" aria-label="三天天气预报（12月28日更新）">
+          <div class="weather-pill w-d1">
+            <span class="weather-ico" aria-hidden="true">🌤️</span>
+            <div><strong>Day 1 · 12.31 周四（中牟）</strong><span>晴转多云 · 6 / -6℃ · 微风</span></div>
+          </div>
+          <div class="weather-pill w-d2">
+            <span class="weather-ico" aria-hidden="true">☁️</span>
+            <div><strong>Day 2 · 1.1 周五（开封）</strong><span>多云 · 1–2 / -4℃ · ❄️ 最冷</span></div>
+          </div>
+          <div class="weather-pill w-d3">
+            <span class="weather-ico" aria-hidden="true">⛅</span>
+            <div><strong>Day 3 · 1.2 周六（郑州）</strong><span>晴间多云 · 6–7 / -1℃</span></div>
+          </div>
+        </div>
         <table>
           <thead>
             <tr>
@@ -1175,21 +1231,21 @@
           </thead>
           <tbody>
             <tr>
-              <td data-label="日期"><strong>Day 1</strong><br>12.31 周四<br><span style="font-size:12px;color:#b85d2b;">🌤️ 晴转多云 6/-6℃</span></td>
+              <td data-label="日期"><strong>Day 1</strong><br>12.31 周四</td>
               <td data-label="核心主题"><strong>06:05 出发</strong><br>地铁 → 西安北站 → 方特跨年</td>
               <td data-label="游玩内容">T2238 08:20 西安北 → 10:06 郑州东 → 酒店存行李 → <strong>默认 12:45 出发方特</strong>（室外确定全开可 11:15 早进 / 夜场 15:00）</td>
               <td data-label="少辣老字号美食">萧记三鲜烩面(心怡路店) / 庄小馆·河南菜</td>
               <td data-label="节奏">先外后内</td>
             </tr>
             <tr>
-              <td data-label="日期"><strong>Day 2</strong><br>1.1 周五<br><span style="font-size:12px;color:#c53030;">☁️ 多云 1/-4℃ 最冷</span></td>
+              <td data-label="日期"><strong>Day 2</strong><br>1.1 周五</td>
               <td data-label="核心主题">轻装开封 · 武侠打铁花</td>
               <td data-label="游玩内容"><strong>支付宝 12306 扫码</strong> · 参考 C146 09:55（<strong>¥18/人</strong>）→ <strong>万岁山（已购 ¥95/人）</strong> → C109 21:34 或末班 C1591 22:07 返郑</td>
               <td data-label="少辣老字号美食">宋园灌汤小笼包(4.7分) / 邢家锅贴(4.6分)</td>
               <td data-label="节奏">充实不累</td>
             </tr>
             <tr>
-              <td data-label="日期"><strong>Day 3</strong><br>1.2 周六<br><span style="font-size:12px;color:#1f6f78;">⛅ 晴间多云 7/-1℃</span></td>
+              <td data-label="日期"><strong>Day 3</strong><br>1.2 周六</td>
               <td data-label="核心主题">博物院 + 轻松返程</td>
               <td data-label="游玩内容"><strong>08:30 双早（获批延迟退房睡到 09:30）</strong> → 09:40 去<strong>河南博物院（已约 09:00–12:00）</strong> → 12:00 离馆就近午餐（13:40 赴东站）→ <strong>T2007 14:52 → 16:45 西安北</strong></td>
               <td data-label="少辣老字号美食">禾珍珠小馆(4.7分) / 清真·合记（东站F4萧记兜底）</td>
