@@ -431,13 +431,18 @@
       column-gap: 18px;
       row-gap: 3px;
       align-items: center;
-      padding: 10px 0;
+      padding: 11px 0 11px 12px;
+      border-left: 4px solid var(--tone);
       border-bottom: 1px solid var(--border);
       break-inside: avoid;
     }
+    .dining article.meal-d1 { --tone: #c85a27; --wash: #fdf2eb; --tag-border: #efc6ad; }
+    .dining article.meal-d2 { --tone: #c53030; --wash: #fff1f1; --tag-border: #f3bcbc; }
+    .dining article.meal-d3 { --tone: #1f6f78; --wash: #eaf5f6; --tag-border: #b2d8dc; }
+    .dining article.meal-backup { border-left-style: dashed; opacity: 0.92; }
     .dining article:last-child { border-bottom: 0; }
     .meal-title { grid-area: name; }
-    .meal-title small { color: var(--tone); background: var(--wash); border-radius: 5px; padding: 2px 6px; font-weight: 600; }
+    .meal-title small { color: var(--tone); background: var(--wash); border: 1px solid var(--tag-border, transparent); border-radius: 5px; padding: 2px 6px; font-weight: 600; }
     .meal-title h3 { display: inline; color: var(--ink); margin-left: 5px; }
     .meal-title span { display: block; margin-top: 4px; }
     .meal-choice { grid-area: dish; }
@@ -461,6 +466,7 @@
         grid-template-columns: 1fr auto;
         grid-template-areas: "name nav" "meta nav" "dish dish";
         gap: 4px;
+        padding: 10px 0 10px 10px;
       }
       .meal-title h3 { margin: 0; font-size: 15px; }
       .meal-title small { display: inline-block; margin-right: 6px; }
@@ -1950,51 +1956,51 @@
         <button type="button" data-city-filter="开封" aria-pressed="false">开封 2 家</button>
       </div>
       <div class="card dining">
-        <article data-city="郑州">
+        <article class="meal-d1" data-city="郑州">
           <div class="meal-title"><small>Day 1 · 郑州</small><h3>萧记三鲜烩面</h3><span>心怡路店</span></div>
           <div class="meal-choice"><b>三鲜烩面＋爽口凉菜</b><p>距酒店约 1.8 公里，清汤不加辣。</p></div>
           <div class="meal-meta"><span>★ 4.5</span>　09:30–22:30</div>
           <div class="meal-nav"><b>¥38<small>/人</small></b><a class="amap-link" href="https://uri.amap.com/marker?position=113.771085,34.772253&name=%E8%90%A7%E8%AE%B0%E4%B8%89%E9%B2%9C%E7%83%A9%E9%9D%A2%28%E5%BF%83%E6%80%A1%E8%B7%AF%E5%BA%97%29&src=trip&callnative=1" target="_blank" rel="noopener" aria-label="高德导航到萧记三鲜烩面心怡路店">导航</a></div>
         </article>
-        <article data-city="郑州">
+        <article class="meal-d1 meal-backup" data-city="郑州">
           <div class="meal-title"><small>Day 1 · 备选</small><h3>庄小馆·河南菜</h3><span>郑东万象城 7F</span></div>
           <div class="meal-choice"><b>清爽豫菜家常热炒</b><p>改夜场不赶时间时慢慢吃，酒店步行可达。</p></div>
           <div class="meal-meta"><span>★ 4.5</span>　11:00–15:00 / 17:00–22:00</div>
           <div class="meal-nav"><b>¥68<small>/人</small></b><a class="amap-link" href="https://uri.amap.com/marker?position=113.761891,34.765820&name=%E5%BA%84%E5%B0%8F%E9%A6%86%C2%B7%E6%B2%B3%E5%8D%97%E8%8F%9C%28%E9%83%91%E4%B8%9C%E4%B8%87%E8%B1%A1%E5%9F%8E%E5%BA%97%29&src=trip&callnative=1" target="_blank" rel="noopener" aria-label="高德导航到庄小馆河南菜郑东万象城店">导航</a></div>
         </article>
-        <article data-city="开封">
+        <article class="meal-d2" data-city="开封">
           <div class="meal-title"><small>Day 2 · 开封</small><h3>宋园灌汤小笼包</h3><span>黄河路店</span></div>
           <div class="meal-choice"><b>鲜肉灌汤包、糖醋鲤鱼焙面、杏仁茶</b><p>宋城路站 → 万岁山，灌汤包先开口。</p></div>
           <div class="meal-meta"><span>★ 4.7</span>　11:00–14:00</div>
           <div class="meal-nav"><b>¥45–58<small>/人</small></b><a class="amap-link" href="https://uri.amap.com/marker?position=114.322881,34.807145&name=%E5%AE%8B%E5%9B%AD%E7%81%8C%E6%B1%A4%E5%B0%8F%E7%AC%BC%E5%8C%85%28%E9%BB%84%E6%B2%B3%E8%B7%AF%E5%BA%97%29&src=trip&callnative=1" target="_blank" rel="noopener" aria-label="高德导航到宋园灌汤小笼包黄河路店">导航</a></div>
         </article>
-        <article data-city="开封">
-          <div class="meal-title"><small>Day 2 · 开封</small><h3>邢家锅贴老店</h3><span>大梁门总店</span></div>
+        <article class="meal-d2 meal-backup" data-city="开封">
+          <div class="meal-title"><small>Day 2 · 备选</small><h3>邢家锅贴老店</h3><span>大梁门总店</span></div>
           <div class="meal-choice"><b>鲜肉或三鲜锅贴＋清汤凉菜</b><p>备选，去万岁山多留 5–8 分钟。</p></div>
           <div class="meal-meta"><span>★ 4.6</span>　11:00–22:30</div>
           <div class="meal-nav"><b>¥35–50<small>/人</small></b><a class="amap-link" href="https://uri.amap.com/marker?position=114.335170,34.801001&name=%E9%82%A2%E5%AE%B6%E9%94%85%E8%B4%B4%E8%80%81%E5%BA%97%28%E5%A4%A7%E6%A2%81%E9%97%A8%E6%80%BB%E5%BA%97%29&src=trip&callnative=1" target="_blank" rel="noopener" aria-label="高德导航到邢家锅贴老店大梁门总店">导航</a></div>
         </article>
-        <article data-city="郑州">
+        <article class="meal-d3" data-city="郑州">
           <div class="meal-title"><small>Day 3 · 郑州</small><h3>清真·合记</h3><span>河南博物院店</span></div>
-          <div class="meal-choice"><b>羊肉烩面＋糖蒜</b><p>博物院步行 700 米，人民路店停业。</p></div>
+          <div class="meal-choice"><b>羊肉烩面＋糖蒜</b><p>博物院步行 700 米，浓羊汤（与萧记三鲜不同），人民路店停业。</p></div>
           <div class="meal-meta"><span>★ 4.5</span>　11:00–21:50</div>
           <div class="meal-nav"><b>¥38<small>/人</small></b><a class="amap-link" href="https://uri.amap.com/marker?position=113.673276,34.794778&name=%E6%B8%85%E7%9C%9F%C2%B7%E5%90%88%E8%AE%B0%28%E6%B2%B3%E5%8D%97%E5%8D%9A%E7%89%A9%E9%99%A2%E5%BA%97%29&src=trip&callnative=1" target="_blank" rel="noopener" aria-label="高德导航到清真·合记河南博物院店">导航</a></div>
         </article>
-        <article data-city="郑州">
+        <article class="meal-d3" data-city="郑州">
           <div class="meal-title"><small>Day 3 · 郑州</small><h3>禾珍珠家常小馆</h3><span>河南博物院店</span></div>
-          <div class="meal-choice"><b>清淡家常热炒下饭</b><p>出博物院过马路约 300 米，不绕路。</p></div>
+          <div class="meal-choice"><b>清淡家常热炒下饭</b><p>出博物院过马路约 300 米，不绕路（想避开烩面首选这家）。</p></div>
           <div class="meal-meta"><span>★ 4.7</span>　11:00–14:30</div>
           <div class="meal-nav"><b>¥49<small>/人</small></b><a class="amap-link" href="https://uri.amap.com/marker?position=113.673420,34.786457&name=%E7%A6%BE%E7%8F%8D%E7%8F%A0%E5%AE%B6%E5%B8%B8%E5%B0%8F%E9%A6%86%28%E6%B2%B3%E5%8D%97%E5%8D%9A%E7%89%A9%E9%99%A2%E5%BA%97%29&src=trip&callnative=1" target="_blank" rel="noopener" aria-label="高德导航到禾珍珠家常小馆河南博物院店">导航</a></div>
         </article>
-        <article data-city="郑州">
-          <div class="meal-title"><small>Day 3 · 郑州</small><h3>葛记焖饼</h3><span>经一路店</span></div>
-          <div class="meal-choice"><b>坛子肉焖饼＋手工红豆粥</b><p>博物院回酒店顺路。</p></div>
+        <article class="meal-d3 meal-backup" data-city="郑州">
+          <div class="meal-title"><small>Day 3 · 顺路</small><h3>葛记焖饼</h3><span>经一路店</span></div>
+          <div class="meal-choice"><b>坛子肉焖饼＋手工红豆粥</b><p>博物院回酒店顺路（非面汤，不重样）。</p></div>
           <div class="meal-meta"><span>★ 4.7</span>　11:00–22:00</div>
           <div class="meal-nav"><b>¥39<small>/人</small></b><a class="amap-link" href="https://uri.amap.com/marker?position=113.697732,34.787878&name=%E8%91%9B%E8%AE%B0%E7%84%96%E9%A5%BC%28%E7%BB%8F%E4%B8%80%E8%B7%AF%E5%BA%97%29&src=trip&callnative=1" target="_blank" rel="noopener" aria-label="高德导航到葛记焖饼经一路店">导航</a></div>
         </article>
-        <article data-city="郑州">
-          <div class="meal-title"><small>Day 3 · 兜底</small><h3>萧记三鲜烩面</h3><span>郑州东站 F4 层</span></div>
-          <div class="meal-choice"><b>三鲜烩面（不辣）</b><p>博物院旁排队超 15 分钟就回东站吃。</p></div>
+        <article class="meal-d3 meal-backup" data-city="郑州">
+          <div class="meal-title"><small>Day 3 · 应急</small><h3>萧记三鲜烩面</h3><span>郑州东站 F4 层</span></div>
+          <div class="meal-choice"><b>三鲜烩面（不辣）</b><p>与 Day 1 同品牌分店，仅博物院旁排队超 15 分钟赶车时应急。</p></div>
           <div class="meal-meta"><span>★ 4.4</span>　06:00–22:00</div>
           <div class="meal-nav"><b>¥35<small>/人</small></b><a class="amap-link" href="https://uri.amap.com/marker?position=113.776647,34.759595&name=%E8%90%A7%E8%AE%B0%E4%B8%89%E9%B2%9C%E7%83%A9%E9%9D%A2%28%E9%83%91%E5%B7%9E%E4%B8%9C%E7%AB%99%E5%BA%97%29&src=trip&callnative=1" target="_blank" rel="noopener" aria-label="高德导航到萧记三鲜烩面郑州东站店">导航</a></div>
         </article>
