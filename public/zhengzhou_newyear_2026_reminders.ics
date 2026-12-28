@@ -16,7 +16,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ae76a264c86d977a49efa6f8@china-travel-planner
-DTSTAMP:20261228T083821Z
+DTSTAMP:20261228T095204Z
 SEQUENCE:1
 DTSTART;TZID=Asia/Shanghai:20261230T200000
 DTEND;TZID=Asia/Shanghai:20261230T203000
@@ -24,15 +24,16 @@ SUMMARY:① 行前终检：退多余方特票 + 酒店备注 + 查1/8号线
  延时
 LOCATION:抖音订单 / 锦江之星(郑东万象城店)
 DESCRIPTION:⚠️ 酒店免费取消截止为当天 12:00（11:30 闹钟
- 提前提醒，如需取消务必午前处理）。1) 查 12.31 郑州天
- 气及方特设备开放公告，决定留日夜票(¥187×2)还是夜场
- 票(¥111+¥102)，刷证前务必先在抖音退掉不用的那单并确
- 认退款成功；2) 确认两人均已开通支付宝「铁路12306」扫
- 码乘车；3) 致电锦江之星备注高楼层安静房+白金双早（1
- 2.31 入住再申请 1.2 14:00 延迟退房）；4) 查「郑州地铁」1
- 2.31 1号线与8号线是否延时；5) 核对身份证原件、羽绒服
- 、暖宝宝、保温杯、充电宝、小零食、耳机（逛博物院
- 用）。
+ 提前提醒，如需取消务必午前处理）。12.28预报：12.31方
+ 特晴转多云6/-6℃(微风)、1.1开封多云1-2/-4℃(最冷)、1.2郑
+ 州晴间多云7/-1℃。1) 查最终天气及方特设备开放公告，
+ 决定留日夜票(¥187×2)还是夜场票(¥111+¥102)，刷证前务必
+ 先在抖音退掉不用的那单并确认退款成功；2) 确认两人
+ 均已开通支付宝「铁路12306」扫码乘车；3) 致电锦江之星
+ 备注高楼层安静房+白金双早（12.31 入住再申请 1.2 14:00 
+ 延迟退房）；4) 查「郑州地铁」12.31 1号线与8号线是否延
+ 时；5) 核对身份证原件、羽绒服、暖宝宝、保温杯、充
+ 电宝、小零食、耳机（逛博物院用）。
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:⚠️ 12:00 酒店免费取消截止（11:30 提前提醒，
@@ -54,7 +55,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:1da218b4c3969e328a2a5282@china-travel-planner
-DTSTAMP:20261228T083821Z
+DTSTAMP:20261228T095204Z
 SEQUENCE:1
 DTSTART;TZID=Asia/Shanghai:20261231T082000
 DTEND;TZID=Asia/Shanghai:20261231T100600
@@ -63,7 +64,8 @@ LOCATION:西安北站 → 郑州东站
 DESCRIPTION:05:40 起床，06:05 出门乘地铁去西安北站（具体站
  点见本机私有记录），争取 07:30 进候车厅。抵郑走 E/D 
  口免二次安检换 1 号线至农业南路 C 口存行李（申请 1.2 
- 14:00 延迟退房）。默认 12:45 轻松出发去方特（坐 8 号线 
+ 14:00 延迟退房）。今日中牟方特晴转多云 6/-6℃（微风，
+ 夜间降温明显）：默认 12:45 轻松出发去方特（坐 8 号线 
  7 站至绿博园）；若 App 确认室外全开可 11:15 早进，夜场
   15:00。
 BEGIN:VALARM
@@ -84,15 +86,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:7bc73c702cb7e6adc8c9e155@china-travel-planner
-DTSTAMP:20261228T083821Z
+DTSTAMP:20261228T095204Z
 SEQUENCE:1
 DTSTART;TZID=Asia/Shanghai:20270101T140000
 DTEND;TZID=Asia/Shanghai:20270101T141500
 SUMMARY:③ Day 2 【抢座】：14:00 抢万岁山《三打祝家庄》
 LOCATION:开封万岁山武侠城（空旷信号好区域）
-DESCRIPTION:须已刷身份证入园且人在景区内！先看当日节目
- 单核对实际放票时间，离开人多区用支付宝或微信公众
- 号小程序抢座（1个号可约2人）。
+DESCRIPTION:今日开封多云 1–2/-4℃ 微风（全行程最冷，注
+ 意保暖）。须已刷身份证入园且人在景区内！先看当日
+ 节目单核对实际放票时间，离开人多区用支付宝或微信
+ 公众号小程序抢座（1个号可约2人）。
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:③ Day 2 【抢座】：14:00 抢万岁山《三打祝家庄
@@ -108,7 +111,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:4f5dc9430b1b87c1c2c61b65@china-travel-planner
-DTSTAMP:20261228T083821Z
+DTSTAMP:20261228T095204Z
 SEQUENCE:1
 DTSTART;TZID=Asia/Shanghai:20270101T143000
 DTEND;TZID=Asia/Shanghai:20270101T144500
@@ -133,7 +136,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:6e3304828c245bb71af769a4@china-travel-planner
-DTSTAMP:20261228T083821Z
+DTSTAMP:20261228T095204Z
 SEQUENCE:1
 DTSTART;TZID=Asia/Shanghai:20270101T203000
 DTEND;TZID=Asia/Shanghai:20270101T213400
@@ -161,7 +164,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d1ad6dc8b0186026209890dd@china-travel-planner
-DTSTAMP:20261228T083821Z
+DTSTAMP:20261228T095204Z
 SEQUENCE:1
 DTSTART;TZID=Asia/Shanghai:20270102T145200
 DTEND;TZID=Asia/Shanghai:20270102T164500
