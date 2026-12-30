@@ -502,9 +502,12 @@
     .dining article.meal-d2 { --tone: #c53030; --wash: #fff1f1; --tag-border: #f3bcbc; }
     .dining article.meal-d3 { --tone: #1f6f78; --wash: #eaf5f6; --tag-border: #b2d8dc; }
     .dining article.meal-backup { border-left-style: dashed; opacity: 0.92; }
+    .dining article.meal-rec { background: #fff6f0; border-left-width: 5px; padding-right: 10px; border-radius: 0 8px 8px 0; }
     .dining article:last-child { border-bottom: 0; }
     .meal-title { grid-area: name; }
     .meal-title small { color: var(--tone); background: var(--wash); border: 1px solid var(--tag-border, transparent); border-radius: 5px; padding: 2px 6px; font-weight: 600; }
+    .meal-title small.is-rec { color: #fff; background: var(--tone); border-color: var(--tone); }
+    .rec-badge { display: inline-block; margin-left: 5px; padding: 1px 7px; border-radius: 999px; background: #c85a27; color: #fff; font-size: 11px; font-weight: 700; line-height: 1.5; vertical-align: 1px; white-space: nowrap; }
     .meal-title h3 { display: inline; color: var(--ink); margin-left: 5px; }
     .meal-title span { display: block; margin-top: 4px; }
     .meal-choice { grid-area: dish; }
@@ -530,6 +533,7 @@
         gap: 4px;
         padding: 10px 0 10px 10px;
       }
+      .dining article.meal-rec { padding-right: 8px; }
       .meal-title h3 { margin: 0; font-size: 15px; }
       .meal-title small { display: inline-block; margin-right: 6px; }
       .meal-title span { display: inline-block; margin-left: 4px; }
@@ -558,6 +562,8 @@
       text-decoration: none;
     }
     .amap-link:hover { background: #d6ecf4; }
+    .amap-link.is-rec { background: #fdf0e6; color: #a84214; border-color: #e4a37c; }
+    .amap-link.is-rec:hover { background: #fae2d0; }
     .park-map-head {
       display: flex;
       justify-content: space-between;
@@ -1255,7 +1261,7 @@
               <td data-label="日期"><strong>Day 1</strong><br>12.31 周四</td>
               <td data-label="核心主题"><strong>06:05 出发</strong><br>地铁 → 西安北站 → 方特跨年</td>
               <td data-label="游玩内容">T2238 08:20 西安北 → 10:06 郑州东 → 酒店存行李 → <strong>默认 12:45 出发方特</strong>（室外确定全开可 11:15 早进 / 夜场 15:00）</td>
-              <td data-label="少辣老字号美食">萧记三鲜烩面(心怡路店) / 庄小馆·河南菜</td>
+              <td data-label="少辣老字号美食"><strong>★ 高群生胡辣汤</strong>（<span style="color:#a84214;font-weight:700;">推荐·点两掺</span>） / 萧记三鲜烩面 / 庄小馆</td>
               <td data-label="节奏">先外后内</td>
             </tr>
             <tr>
@@ -1432,17 +1438,17 @@
             <div><dt>10:06</dt><dd><b>锦江之星 · 入住或寄存行李</b>
               <p>东站 E/D 口转地铁可免二次安检，按现场指引走。1 号线 2 站到农业南路，C 口步行 370 米。</p>
             </dd></div>
-            <div><dt>10:40</dt><dd><b>午饭快吃 · 萧记加肉或万象城</b>
-              <p>约 ¥38/人。<strong>萧记心怡路店 09:30 就营业</strong>，加份牛肉/卤蛋最顶饿，25 分钟解决！若改夜场不赶，再去万象城 7F 庄小馆（河南菜 ¥68）慢慢吃。想喝正宗老店胡辣汤，可先去酒店南边约 1.3km <strong>高群生（4.6 分 ¥11，06:00–13:00）</strong>点「<strong>两掺</strong>」（胡辣汤+豆腐脑，胡椒辣减半）配油馍头。备羽绒服、暖贴、热水和零食。</p>
-              <a class="amap-link" href="https://uri.amap.com/navigation?from=113.755178,34.762482,%E9%94%A6%E6%B1%9F%E4%B9%8B%E6%98%9F&to=113.771085,34.772253,%E8%90%A7%E8%AE%B0%E4%B8%89%E9%B2%9C%E7%83%A9%E9%9D%A2%28%E5%BF%83%E6%80%A1%E8%B7%AF%E5%BA%97%29&mode=car&src=trip&callnative=1" target="_blank" rel="noopener">萧记 · 心怡路店</a> <a class="amap-link" href="https://uri.amap.com/navigation?from=113.755178,34.762482,%E9%94%A6%E6%B1%9F%E4%B9%8B%E6%98%9F&to=113.764341,34.765592,%E9%83%91%E5%B7%9E%E9%83%91%E4%B8%9C%E4%B8%87%E8%B1%A1%E5%9F%8E&mode=walk&src=trip&callnative=1" target="_blank" rel="noopener">郑东万象城</a> <a class="amap-link" href="https://uri.amap.com/navigation?from=113.755178,34.762482,%E9%94%A6%E6%B1%9F%E4%B9%8B%E6%98%9F&to=113.759507,34.751789,%E9%AB%98%E7%BE%A4%E7%94%9F%E9%80%8D%E9%81%A5%E8%83%A1%E8%BE%A3%E6%B1%A4%28%E5%BA%B7%E5%AE%81%E8%A1%97%E5%BA%97%29&mode=car&src=trip&callnative=1" target="_blank" rel="noopener">高群生胡辣汤</a>
+            <div><dt>10:40</dt><dd><b>早午合并 · 首选高群生两掺 <span class="rec-badge">★ 推荐</span></b>
+              <p><strong>高群生逍遥胡辣汤（康宁街店）</strong>：酒店南约 1.5km（驾车 5 分钟，<strong>4.6 分 ¥11，06:00–13:00</strong>）。少辣必点「<strong>两掺</strong>」（胡辣汤＋豆腐脑，胡椒辣减半，别加辣油）配水煎包 / 油馍头 / 肉盒，不和 Day 3 烩面重样。备选：完全不碰胡椒辣去<strong>萧记心怡路店</strong>（09:30 开，驾车 3.1km，¥38 加牛肉/卤蛋最顶饿）；图近省腿或改夜场去万象城 7F <strong>庄小馆</strong>（步行 717m，11:00 开，¥68）。备羽绒服、暖贴、热水和零食。</p>
+              <a class="amap-link is-rec" href="https://uri.amap.com/navigation?from=113.755178,34.762482,%E9%94%A6%E6%B1%9F%E4%B9%8B%E6%98%9F&to=113.759507,34.751789,%E9%AB%98%E7%BE%A4%E7%94%9F%E9%80%8D%E9%81%A5%E8%83%A1%E8%BE%A3%E6%B1%A4%28%E5%BA%B7%E5%AE%81%E8%A1%97%E5%BA%97%29&mode=car&src=trip&callnative=1" target="_blank" rel="noopener">★ 高群生胡辣汤（推荐）</a> <a class="amap-link" href="https://uri.amap.com/navigation?from=113.755178,34.762482,%E9%94%A6%E6%B1%9F%E4%B9%8B%E6%98%9F&to=113.771085,34.772253,%E8%90%A7%E8%AE%B0%E4%B8%89%E9%B2%9C%E7%83%A9%E9%9D%A2%28%E5%BF%83%E6%80%A1%E8%B7%AF%E5%BA%97%29&mode=car&src=trip&callnative=1" target="_blank" rel="noopener">萧记 · 心怡路店</a> <a class="amap-link" href="https://uri.amap.com/navigation?from=113.755178,34.762482,%E9%94%A6%E6%B1%9F%E4%B9%8B%E6%98%9F&to=113.764341,34.765592,%E9%83%91%E5%B7%9E%E9%83%91%E4%B8%9C%E4%B8%87%E8%B1%A1%E5%9F%8E&mode=walk&src=trip&callnative=1" target="_blank" rel="noopener">郑东万象城</a>
             </dd></div>
             <div><dt>12:45</dt><dd><b>默认轻松出发 · 约 13:30 到方特</b>
               <p>农业南路 1 号线 → 郑州东换 8 号线（<strong>7 站</strong>）→ 绿博园 C/D 口步行约 670 米（地铁约 35m + 步行 10m = 45m）。若当天 App 确认室外核心项目全开且精神好，可提前至 <strong>11:15 出发（约 12:00 到）</strong>；若选夜场则 15:00 出发 16:00 入园。</p>
-              <a class="amap-link" href="https://uri.amap.com/navigation?from=113.755178,34.762482,%E9%94%A6%E6%B1%9F%E4%B9%8B%E6%98%9F&to=113.932376,34.767309,%E9%83%91%E5%B7%9E%E6%96%B9%E7%89%B9%E6%AC%A2%E4%B9%90%E4%B8%96%E7%95%8C&mode=bus&src=trip&callnative=1" target="_blank" rel="noopener">酒店 → 方特</a> <a class="amap-link" href="https://uri.amap.com/navigation?from=113.771085,34.772253,%E8%90%A7%E8%AE%B0%E4%B8%89%E9%B2%9C%E7%83%A9%E9%9D%A2%28%E5%BF%83%E6%80%A1%E8%B7%AF%E5%BA%97%29&to=113.932376,34.767309,%E9%83%91%E5%B7%9E%E6%96%B9%E7%89%B9%E6%AC%A2%E4%B9%90%E4%B8%96%E7%95%8C&mode=bus&src=trip&callnative=1" target="_blank" rel="noopener">萧记 → 方特</a> <a class="amap-link" href="https://uri.amap.com/navigation?from=113.759507,34.751789,%E9%AB%98%E7%BE%A4%E7%94%9F%E9%80%8D%E9%81%A5%E8%83%A1%E8%BE%A3%E6%B1%A4%28%E5%BA%B7%E5%AE%81%E8%A1%97%E5%BA%97%29&to=113.932376,34.767309,%E9%83%91%E5%B7%9E%E6%96%B9%E7%89%B9%E6%AC%A2%E4%B9%90%E4%B8%96%E7%95%8C&mode=bus&src=trip&callnative=1" target="_blank" rel="noopener">高群生 → 方特</a>
+              <a class="amap-link" href="https://uri.amap.com/navigation?from=113.755178,34.762482,%E9%94%A6%E6%B1%9F%E4%B9%8B%E6%98%9F&to=113.932376,34.767309,%E9%83%91%E5%B7%9E%E6%96%B9%E7%89%B9%E6%AC%A2%E4%B9%90%E4%B8%96%E7%95%8C&mode=bus&src=trip&callnative=1" target="_blank" rel="noopener">酒店 → 方特</a> <a class="amap-link is-rec" href="https://uri.amap.com/navigation?from=113.759507,34.751789,%E9%AB%98%E7%BE%A4%E7%94%9F%E9%80%8D%E9%81%A5%E8%83%A1%E8%BE%A3%E6%B1%A4%28%E5%BA%B7%E5%AE%81%E8%A1%97%E5%BA%97%29&to=113.932376,34.767309,%E9%83%91%E5%B7%9E%E6%96%B9%E7%89%B9%E6%AC%A2%E4%B9%90%E4%B8%96%E7%95%8C&mode=bus&src=trip&callnative=1" target="_blank" rel="noopener">★ 高群生 → 方特</a> <a class="amap-link" href="https://uri.amap.com/navigation?from=113.771085,34.772253,%E8%90%A7%E8%AE%B0%E4%B8%89%E9%B2%9C%E7%83%A9%E9%9D%A2%28%E5%BF%83%E6%80%A1%E8%B7%AF%E5%BA%97%29&to=113.932376,34.767309,%E9%83%91%E5%B7%9E%E6%96%B9%E7%89%B9%E6%AC%A2%E4%B9%90%E4%B8%96%E7%95%8C&mode=bus&src=trip&callnative=1" target="_blank" rel="noopener">萧记 → 方特</a>
               <details><summary>不回酒店 · 从餐馆直达路线</summary>
-                <p><strong>萧记心怡路店</strong>：步行至<strong>畅和街站</strong>（8 号线）→ 往鲁庙方向 <strong>8 站直达绿博园</strong>（免换乘！）。</p>
-                <p><strong>高群生康宁街店</strong>：步行至<strong>东周站</strong>（3 号线）→ 东南 <strong>2 站至圃田西</strong>（经省骨科医院）→ 换 8 号线 <strong>6 站到绿博园</strong>。</p>
-                <p><strong>庄小馆万象城</strong>：步行至<strong>东风南路/农业南路站</strong>（1 号线）→ 郑州东换 8 号线 <strong>7 站到绿博园</strong>。</p>
+                <p><strong>高群生康宁街店</strong> <span class="rec-badge">★ 推荐</span>：步行 <strong>950 m</strong>（约 14 分钟，驾车 1.5 km）至<strong>东周站</strong>（3 号线）→ 东南 <strong>2 站至圃田西</strong>（经省骨科医院）→ 换 8 号线 <strong>6 站到绿博园</strong>（避开郑州东站换乘）。</p>
+                <p><strong>萧记心怡路店</strong>：步行 <strong>1.24 km</strong>（约 18 分钟，驾车 2.1 km）至<strong>畅和街站</strong>（8 号线）→ 往鲁庙方向 <strong>8 站直达绿博园</strong>（免换乘！）。</p>
+                <p><strong>庄小馆万象城</strong>：步行 <strong>645 m</strong>（约 10 分钟）至<strong>农业南路站</strong>（或 712 m 至东风南路站，1 号线）→ 郑州东换 8 号线 <strong>7 站到绿博园</strong>。</p>
               </details>
             </dd></div>
             <div><dt>00:00</dt><dd><b>跨年散场 · 地铁延至 01:30 ✓</b>
@@ -2064,21 +2070,21 @@
         <button type="button" data-city-filter="开封" aria-pressed="false">开封 2 家</button>
       </div>
       <div class="card dining">
-        <article class="meal-d1 meal-backup" data-city="郑州">
-          <div class="meal-title"><small>Day 1 · 早餐</small><h3>高群生逍遥胡辣汤</h3><span>康宁街店</span></div>
-          <div class="meal-choice"><b>两掺（胡辣汤＋豆腐脑）配油馍头 / 水煎包</b><p>非遗老店，距酒店南约 1.3km（打车 5 分钟）；不吃辣必点两掺加少许醋。</p></div>
+        <article class="meal-d1 meal-rec" data-city="郑州">
+          <div class="meal-title"><small class="is-rec">★ Day 1 · 首选推荐</small><h3>高群生逍遥胡辣汤</h3><span>康宁街店</span></div>
+          <div class="meal-choice"><b>两掺（胡辣汤＋豆腐脑）配水煎包 / 油馍头 / 肉盒</b><p>非遗老店，距酒店南驾车约 1.5km；不重样且避开东站换乘。胡椒味较重，少辣必点两掺、别加辣油。</p></div>
           <div class="meal-meta"><span>★ 4.6</span>　06:00–13:00</div>
-          <div class="meal-nav"><b>¥11<small>/人</small></b><a class="amap-link" href="https://uri.amap.com/marker?position=113.759507,34.751789&name=%E9%AB%98%E7%BE%A4%E7%94%9F%E9%80%8D%E9%81%A5%E8%83%A1%E8%BE%A3%E6%B1%A4%28%E5%BA%B7%E5%AE%81%E8%A1%97%E5%BA%97%29&src=trip&callnative=1" target="_blank" rel="noopener" aria-label="高德导航到高群生逍遥胡辣汤康宁街店">导航</a></div>
+          <div class="meal-nav"><b>¥11<small>/人</small></b><a class="amap-link is-rec" href="https://uri.amap.com/marker?position=113.759507,34.751789&name=%E9%AB%98%E7%BE%A4%E7%94%9F%E9%80%8D%E9%81%A5%E8%83%A1%E8%BE%A3%E6%B1%A4%28%E5%BA%B7%E5%AE%81%E8%A1%97%E5%BA%97%29&src=trip&callnative=1" target="_blank" rel="noopener" aria-label="高德导航到高群生逍遥胡辣汤康宁街店">导航</a></div>
         </article>
-        <article class="meal-d1" data-city="郑州">
-          <div class="meal-title"><small>Day 1 · 郑州</small><h3>萧记三鲜烩面</h3><span>心怡路店</span></div>
-          <div class="meal-choice"><b>三鲜烩面＋爽口凉菜</b><p>距酒店约 1.8 公里，清汤不加辣。</p></div>
+        <article class="meal-d1 meal-backup" data-city="郑州">
+          <div class="meal-title"><small>Day 1 · 不辣备选</small><h3>萧记三鲜烩面</h3><span>心怡路店</span></div>
+          <div class="meal-choice"><b>三鲜烩面＋爽口凉菜</b><p>距酒店驾车约 3.1km，纯清汤完全不辣；改吃这家时 Day 3 优先选禾珍珠或葛记，免连吃烩面。</p></div>
           <div class="meal-meta"><span>★ 4.5</span>　09:30–22:30</div>
           <div class="meal-nav"><b>¥38<small>/人</small></b><a class="amap-link" href="https://uri.amap.com/marker?position=113.771085,34.772253&name=%E8%90%A7%E8%AE%B0%E4%B8%89%E9%B2%9C%E7%83%A9%E9%9D%A2%28%E5%BF%83%E6%80%A1%E8%B7%AF%E5%BA%97%29&src=trip&callnative=1" target="_blank" rel="noopener" aria-label="高德导航到萧记三鲜烩面心怡路店">导航</a></div>
         </article>
         <article class="meal-d1 meal-backup" data-city="郑州">
           <div class="meal-title"><small>Day 1 · 备选</small><h3>庄小馆·河南菜</h3><span>郑东万象城 7F</span></div>
-          <div class="meal-choice"><b>清爽豫菜家常热炒</b><p>改夜场不赶时间时慢慢吃，酒店步行可达。</p></div>
+          <div class="meal-choice"><b>清爽豫菜家常热炒</b><p>距酒店步行 717m，11:00 开；图近省腿或改夜场不赶时间时慢慢吃。</p></div>
           <div class="meal-meta"><span>★ 4.5</span>　11:00–15:00 / 17:00–22:00</div>
           <div class="meal-nav"><b>¥68<small>/人</small></b><a class="amap-link" href="https://uri.amap.com/marker?position=113.761891,34.765820&name=%E5%BA%84%E5%B0%8F%E9%A6%86%C2%B7%E6%B2%B3%E5%8D%97%E8%8F%9C%28%E9%83%91%E4%B8%9C%E4%B8%87%E8%B1%A1%E5%9F%8E%E5%BA%97%29&src=trip&callnative=1" target="_blank" rel="noopener" aria-label="高德导航到庄小馆河南菜郑东万象城店">导航</a></div>
         </article>
